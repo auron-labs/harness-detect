@@ -15443,6 +15443,141 @@
       "expect": {
         "error": "Unknown harness: not-a-harness"
       }
+    },
+    {
+      "id": "check-nanocode-global-config-alias",
+      "operation": "checkHarness",
+      "input": "nanocode-project/nanocode",
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": ""
+      },
+      "setup": [
+        {
+          "type": "file",
+          "path": "${HOME}/.nanocode/nanocode.json",
+          "content": "{}"
+        }
+      ],
+      "expect": {
+        "key": "nanocode",
+        "installed": true,
+        "executablePath": null,
+        "matchedPathIds": ["global-config"],
+        "pathAssertions": [
+          {
+            "id": "global-config",
+            "path": "${HOME}/.nanocode/nanocode.json",
+            "exists": true
+          },
+          {
+            "id": "project-config",
+            "path": "${CWD}/nanocode.json",
+            "exists": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-nanocode-project-config",
+      "operation": "checkHarness",
+      "input": "nanocode",
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": ""
+      },
+      "setup": [
+        {
+          "type": "file",
+          "path": "${CWD}/nanocode.json",
+          "content": "{}"
+        }
+      ],
+      "expect": {
+        "key": "nanocode",
+        "installed": true,
+        "executablePath": null,
+        "matchedPathIds": ["project-config"],
+        "pathAssertions": [
+          {
+            "id": "global-config",
+            "path": "${HOME}/.nanocode/nanocode.json",
+            "exists": false
+          },
+          {
+            "id": "project-config",
+            "path": "${CWD}/nanocode.json",
+            "exists": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-nanocode-ignores-ambiguous-executable-and-shared-home",
+      "operation": "checkHarness",
+      "input": "nanocode",
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": "${BIN}",
+        "ANTHROPIC_API_KEY": "dummy",
+        "ANTHROPIC_AUTH_TOKEN": "dummy",
+        "ANTHROPIC_BASE_URL": "https://example.com",
+        "ANTHROPIC_MODEL": "dummy-model"
+      },
+      "setup": [
+        {
+          "type": "executable",
+          "path": "${BIN}/nanocode",
+          "content": "#!/bin/sh\nexit 0\n"
+        },
+        {
+          "type": "file",
+          "path": "${HOME}/.nanocode/history"
+        },
+        {
+          "type": "file",
+          "path": "${HOME}/.nanocode/config.toml"
+        }
+      ],
+      "expect": {
+        "key": "nanocode",
+        "installed": false,
+        "executablePath": null,
+        "matchedPathIds": []
+      }
+    },
+    {
+      "id": "check-nanocode-ignores-ancestor-project-config",
+      "operation": "checkHarness",
+      "input": "nanocode",
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": ""
+      },
+      "setup": [
+        {
+          "type": "file",
+          "path": "${TMP}/nanocode.json",
+          "content": "{}"
+        }
+      ],
+      "expect": {
+        "key": "nanocode",
+        "installed": false,
+        "executablePath": null,
+        "matchedPathIds": [],
+        "pathAssertions": [
+          {
+            "id": "project-config",
+            "path": "${CWD}/nanocode.json",
+            "exists": false
+          }
+        ]
+      }
     }
   ]
 }
