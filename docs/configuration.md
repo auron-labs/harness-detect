@@ -443,6 +443,7 @@ The following table lists harness-specific env vars that affect path resolution 
 | `holaos` | `HOLABOSS_DESKTOP_USER_DATA_PATH` | `HOLAOS_USER_DATA` | (empty — path resolves to null) |
 | `jcode` | `JCODE_HOME` | `JCODE_ROOT` | `${HOME}/.jcode` |
 | `jcode` | `JCODE_HOME` | `JCODE_EXTERNAL_HOME` | `${JCODE_ROOT}/external` (use) or `${HOME}` |
+| `jev-social` | `JEV_SOCIAL_HOME` | `JEV_SOCIAL_ROOT` | `${HOME}/.jev-social` |
 | `lime` | `XDG_CONFIG_HOME` | `LIME_LINUX_CONFIG_BASE` | `${HOME}/.config` |
 | `lime` | `XDG_DATA_HOME` | `LIME_LINUX_DATA_BASE` | `${HOME}/.local/share` |
 | `lime` | `USERPROFILE` | `LIME_WINDOWS_PROFILE` | `${HOME}` |
@@ -626,7 +627,7 @@ const require = createRequire(import.meta.url);
 const harnesses = require("@auron-labs/harness-detect/data");
 
 console.log(harnesses.version);
-console.log(harnesses.harnesses.length);  // 147
+console.log(harnesses.harnesses.length);  // 148
 ```
 
 <!-- /automd -->

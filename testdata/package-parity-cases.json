@@ -15338,6 +15338,71 @@
       }
     },
     {
+      "id": "check-jev-social-alias-default-root",
+      "operation": "checkHarness",
+      "input": "socai-io/jev-social",
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": ""
+      },
+      "setup": [],
+      "expect": {
+        "key": "jev-social",
+        "installed": false,
+        "executablePath": null,
+        "matchedPathIds": [],
+        "pathAssertions": [
+          {
+            "id": "config",
+            "path": "${HOME}/.jev-social/config.json",
+            "exists": false
+          },
+          {
+            "id": "runs",
+            "path": "${HOME}/.jev-social/runs",
+            "exists": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-jev-social-home-override-config",
+      "operation": "checkHarness",
+      "input": "jev-social",
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "JEV_SOCIAL_HOME": "${TMP}/jev-home",
+        "PATH": ""
+      },
+      "setup": [
+        {
+          "type": "file",
+          "path": "${TMP}/jev-home/config.json",
+          "content": "{}"
+        }
+      ],
+      "expect": {
+        "key": "jev-social",
+        "installed": true,
+        "executablePath": null,
+        "matchedPathIds": ["config"],
+        "pathAssertions": [
+          {
+            "id": "config",
+            "path": "${TMP}/jev-home/config.json",
+            "exists": true
+          },
+          {
+            "id": "runs",
+            "path": "${TMP}/jev-home/runs",
+            "exists": false
+          }
+        ]
+      }
+    },
+    {
       "id": "resolve-template-claude-skills-default",
       "operation": "resolveHarnessTemplate",
       "input": "claude",

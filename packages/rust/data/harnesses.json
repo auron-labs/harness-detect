@@ -42778,6 +42778,204 @@
           }
         }
       }
+    },
+    {
+      "key": "jev-social",
+      "name": "Jev Social",
+      "version": "0.1.13",
+      "aliases": [
+        "socai-io/jev-social"
+      ],
+      "executables": [
+        "jev-social"
+      ],
+      "paths": [
+        {
+          "id": "config",
+          "category": "config",
+          "kind": "file",
+          "template": "${JEV_SOCIAL_ROOT}/config.json"
+        },
+        {
+          "id": "runs",
+          "category": "state",
+          "kind": "dir",
+          "template": "${JEV_SOCIAL_ROOT}/runs"
+        }
+      ],
+      "env": [
+        {
+          "name": "JEV_SOCIAL_HOME",
+          "description": "Overrides the Jev Social home directory used for config.json and recoverable run checkpoints; defaults to ~/.jev-social."
+        },
+        {
+          "name": "SOCAI_BIN",
+          "description": "Selects the external socai browser-control CLI executable; it does not relocate the Jev Social config/state root."
+        }
+      ],
+      "roots": [
+        {
+          "name": "JEV_SOCIAL_ROOT",
+          "env": "JEV_SOCIAL_HOME",
+          "fallback": "${HOME}/.jev-social"
+        }
+      ],
+      "sources": [
+        "https://github.com/socai-io/jev-social/blob/v0.1.13/package.json#L1-L9",
+        "https://github.com/socai-io/jev-social/blob/v0.1.13/src/config.js#L7-L13",
+        "https://github.com/socai-io/jev-social/blob/v0.1.13/src/config.js#L47-L59",
+        "https://github.com/socai-io/jev-social/blob/v0.1.13/src/runs.js#L9-L17",
+        "https://github.com/socai-io/jev-social/blob/v0.1.13/SECURITY.md#L48-L59",
+        "https://github.com/socai-io/jev-social/blob/v0.1.13/README.md#L107-L116",
+        "https://github.com/socai-io/jev-social/blob/v0.1.13/README.md#L152-L162",
+        "https://github.com/socai-io/jev-social/blob/v0.1.13/.env.example#L13-L22",
+        "https://github.com/socai-io/jev-social/releases/tag/v0.1.13"
+      ],
+      "installations": [
+        {
+          "method": "npm",
+          "package": "github:socai-io/jev-social#v0.1.13",
+          "command": "npx github:socai-io/jev-social#v0.1.13 onboard",
+          "url": "https://github.com/socai-io/jev-social/blob/v0.1.13/README.md#L107-L116",
+          "notes": "Documented no-clone onboarding. Because this uses npx with a GitHub specifier, it may not create a persistent jev-social executable on PATH. Requires Node.js 22+ and a compatible external socai CLI; macOS/Windows onboarding can install socai, while Linux requires a separate socai installation."
+        },
+        {
+          "method": "manual",
+          "command": "git clone https://github.com/socai-io/jev-social.git && cd jev-social && npm install && npm start -- onboard",
+          "url": "https://github.com/socai-io/jev-social/blob/v0.1.13/README.md#L152-L162",
+          "notes": "Documented source-checkout flow. macOS/Windows onboarding can install a missing socai CLI; Linux requires a separately installed socai CLI on PATH or selected with SOCAI_BIN."
+        }
+      ],
+      "acp": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
+      },
+      "mcp": {
+        "status": "unsupported",
+        "mcpJson": "unsupported",
+        "global": {
+          "status": "unsupported",
+          "paths": [],
+          "sources": [
+            "https://github.com/socai-io/jev-social/blob/v0.1.13/src/config.js#L15-L24",
+            "https://github.com/socai-io/jev-social/blob/v0.1.13/src/config.js#L37-L59",
+            "https://github.com/socai-io/jev-social/blob/v0.1.13/src/onboard.js#L98-L104"
+          ],
+          "confidence": "source",
+          "notes": "Absence-based v0.1.13 source finding: config.json is read for provider and socai executable settings, onboarding writes only those settings plus updatedAt, and the runtime has no global MCP server-config surface. This does not describe MCP support in the separate socai CLI."
+        },
+        "local": {
+          "status": "unsupported",
+          "paths": [],
+          "sources": [
+            "https://github.com/socai-io/jev-social/blob/v0.1.13/src/config.js#L15-L24",
+            "https://github.com/socai-io/jev-social/blob/v0.1.13/src/config.js#L37-L59",
+            "https://github.com/socai-io/jev-social/blob/v0.1.13/test/distribution-docs.test.js#L689-L700"
+          ],
+          "confidence": "source",
+          "notes": "Absence-based v0.1.13 source finding: the runtime has no project MCP client/config surface, does not read a project-root .mcp.json, and its distribution tests reject a plugin .mcp.json. This does not describe MCP support in the separate socai CLI."
+        },
+        "sources": [
+          "https://github.com/socai-io/jev-social/blob/v0.1.13/src/config.js#L15-L24",
+          "https://github.com/socai-io/jev-social/blob/v0.1.13/src/config.js#L37-L59",
+          "https://github.com/socai-io/jev-social/blob/v0.1.13/src/onboard.js#L98-L104",
+          "https://github.com/socai-io/jev-social/blob/v0.1.13/test/distribution-docs.test.js#L689-L700"
+        ],
+        "confidence": "source",
+        "notes": "Absence-based v0.1.13 source finding: the small runtime reads fixed provider/socai configuration keys and contains no MCP client or MCP server-configuration surface. The external socai browser-control CLI is a separate product."
+      },
+      "support": {
+        "config": {
+          "global": {
+            "status": "supported",
+            "paths": [
+              {
+                "id": "config",
+                "kind": "file",
+                "template": "${JEV_SOCIAL_ROOT}/config.json"
+              }
+            ],
+            "sources": [
+              "https://github.com/socai-io/jev-social/blob/v0.1.13/SECURITY.md#L48-L59",
+              "https://github.com/socai-io/jev-social/blob/v0.1.13/src/config.js#L7-L13"
+            ],
+            "confidence": "official",
+            "notes": "Onboarding stores provider and socai executable settings in config.json under the Jev Social state root."
+          },
+          "local": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown",
+            "notes": "A shared .env can supply runtime environment variables, but no Jev Social-owned project config file is established."
+          }
+        },
+        "skills": {
+          "global": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown",
+            "notes": "The repository ships skills/jev-social/SKILL.md for installation into other agent hosts; that artifact does not establish that the Jev Social runtime discovers skills."
+          },
+          "local": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown",
+            "notes": "The repository ships skills/jev-social/SKILL.md for installation into other agent hosts; that artifact does not establish that the Jev Social runtime discovers project skills."
+          }
+        },
+        "commands": {
+          "global": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown",
+            "notes": "Shipping an Agent Skill for other hosts is not evidence of a Jev Social custom-commands surface."
+          },
+          "local": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown",
+            "notes": "Shipping an Agent Skill for other hosts is not evidence of a Jev Social project-commands surface."
+          }
+        },
+        "agents": {
+          "global": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown",
+            "notes": "Shipping an Agent Skill for other hosts is not evidence of a Jev Social custom-agents surface."
+          },
+          "local": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown",
+            "notes": "Shipping an Agent Skill for other hosts is not evidence of a Jev Social project-agents surface."
+          }
+        },
+        "agentsSkills": {
+          "global": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown",
+            "notes": "The shipped skills/jev-social/SKILL.md is intended for other agent hosts; no default discovery of shared .agents/skills by the Jev Social runtime is established."
+          },
+          "local": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown",
+            "notes": "The shipped skills/jev-social/SKILL.md is intended for other agent hosts; no default discovery of project .agents/skills by the Jev Social runtime is established."
+          }
+        }
+      }
     }
   ]
 }
