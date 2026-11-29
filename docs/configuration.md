@@ -390,6 +390,7 @@ The following table lists harness-specific env vars that affect path resolution 
 | `cc-haha` | `LOCALAPPDATA` | `CC_HAHA_LOCAL_APPDATA` | `${USERPROFILE}/AppData/Local` |
 | `claude-code` | `CLAUDE_CONFIG_DIR` | `CLAUDE_ROOT` | `${HOME}/.claude` |
 | `claude-code` | — | `CLAUDE_JSON_STATE` | `${HOME}/.claude.json` |
+| `claudexor` | `CLAUDEXOR_CONFIG_DIR` | `CLAUDEXOR_ROOT` | `${HOME}/.claudexor/v3` |
 | `cline` | `CLINE_DIR` | `CLINE_ROOT` | `${HOME}/.cline` |
 | `cline` | `CLINE_DATA_DIR` | `CLINE_DATA_ROOT` | `${CLINE_ROOT}/data` |
 | `codebuff` | — | `CODEBUFF_CONFIG_ROOT` | `${HOME}/.config/manicode` |
@@ -626,7 +627,7 @@ const require = createRequire(import.meta.url);
 const harnesses = require("@auron-labs/harness-detect/data");
 
 console.log(harnesses.version);
-console.log(harnesses.harnesses.length);  // 147
+console.log(harnesses.harnesses.length);  // 148
 ```
 
 <!-- /automd -->

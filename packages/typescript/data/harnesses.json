@@ -42778,6 +42778,253 @@
           }
         }
       }
+    },
+    {
+      "key": "claudexor",
+      "name": "Claudexor",
+      "version": "6.6.0",
+      "aliases": [
+        "razzant/claudexor"
+      ],
+      "executables": [
+        "claudexor"
+      ],
+      "paths": [
+        {
+          "id": "config",
+          "category": "config",
+          "kind": "file",
+          "template": "${CLAUDEXOR_ROOT}/config.yaml"
+        },
+        {
+          "id": "project-config",
+          "category": "project",
+          "kind": "file",
+          "template": "${CWD}/.claudexor/config.yaml"
+        },
+        {
+          "id": "project-state",
+          "category": "state",
+          "kind": "dir",
+          "template": "${CLAUDEXOR_ROOT}/projects"
+        },
+        {
+          "id": "macos-runtime",
+          "category": "install",
+          "kind": "dir",
+          "template": "${HOME}/.claudexor/runtime",
+          "platforms": [
+            "darwin"
+          ]
+        },
+        {
+          "id": "macos-app",
+          "category": "install",
+          "kind": "dir",
+          "template": "/Applications/Claudexor.app",
+          "platforms": [
+            "darwin"
+          ]
+        }
+      ],
+      "env": [
+        {
+          "name": "CLAUDEXOR_CONFIG_DIR",
+          "description": "Relocates the whole Claudexor config/state root (default ~/.claudexor/v3); it must be a safe absolute path."
+        }
+      ],
+      "roots": [
+        {
+          "name": "CLAUDEXOR_ROOT",
+          "env": "CLAUDEXOR_CONFIG_DIR",
+          "fallback": "${HOME}/.claudexor/v3"
+        }
+      ],
+      "sources": [
+        "https://github.com/razzant/claudexor/blob/v6.6.0/packages/claudexor/package.json#L1-L10",
+        "https://github.com/razzant/claudexor/blob/v6.6.0/packages/util/src/index.ts#L317-L355",
+        "https://github.com/razzant/claudexor/blob/v6.6.0/packages/config/src/index.ts#L292-L303",
+        "https://github.com/razzant/claudexor/blob/v6.6.0/README.md#L95-L150",
+        "https://github.com/razzant/claudexor/blob/v6.6.0/README.md#L769-L818",
+        "https://github.com/razzant/claudexor/blob/v6.6.0/README.md#L1402-L1435",
+        "https://github.com/razzant/claudexor/releases/tag/v6.6.0"
+      ],
+      "installations": [
+        {
+          "method": "npm",
+          "package": "claudexor",
+          "command": "npm install -g claudexor",
+          "url": "https://github.com/razzant/claudexor/blob/v6.6.0/README.md#L138-L150",
+          "platforms": [
+            "darwin",
+            "linux"
+          ],
+          "notes": "Requires Node.js 24.15 or newer. Windows daemon and vendor-program installation checks are partial, but login and runs are not qualified."
+        },
+        {
+          "method": "binary",
+          "url": "https://github.com/razzant/claudexor/releases/tag/v6.6.0",
+          "platforms": [
+            "darwin"
+          ],
+          "notes": "Claudexor-6.6.0.dmg provides the signed, notarized macOS 26+ desktop app; drag Claudexor.app into Applications. The app bundles its own Node runtime."
+        }
+      ],
+      "acp": {
+        "status": "supported",
+        "launches": [
+          {
+            "command": "claudexor",
+            "args": [
+              "acp",
+              "serve"
+            ],
+            "platforms": [
+              "darwin",
+              "linux"
+            ]
+          }
+        ],
+        "sources": [
+          "https://github.com/razzant/claudexor/blob/v6.6.0/docs/INTEGRATIONS.md#acp",
+          "https://github.com/razzant/claudexor/blob/v6.6.0/README.md#L95-L101"
+        ],
+        "confidence": "official",
+        "notes": "Checked 2026-11-29 against v6.6.0. `claudexor acp serve` is the documented direct ACP server using ACP protocol version 1. The npm CLI/daemon route requires Node.js 24.15+ and is documented for macOS and Linux; Windows runs and login are not qualified. ACP Terminal Auth is experimental and currently offers only Codex subscription login on macOS/Linux when the client advertises that capability."
+      },
+      "mcp": {
+        "status": "unsupported",
+        "mcpJson": "unsupported",
+        "global": {
+          "status": "unsupported",
+          "paths": [],
+          "sources": [
+            "https://github.com/razzant/claudexor/blob/v6.6.0/packages/schema/src/config.ts#L143-L461",
+            "https://github.com/razzant/claudexor/blob/v6.6.0/packages/config/src/index.ts#L292-L303"
+          ],
+          "confidence": "source",
+          "notes": "The strict global config schema has no user-configurable MCP server field or file target."
+        },
+        "local": {
+          "status": "unsupported",
+          "paths": [],
+          "sources": [
+            "https://github.com/razzant/claudexor/blob/v6.6.0/packages/schema/src/config.ts#L49-L102",
+            "https://github.com/razzant/claudexor/blob/v6.6.0/packages/config/src/index.ts#L292-L303"
+          ],
+          "confidence": "source",
+          "notes": "The strict project config schema has no user-configurable MCP server field or file target."
+        },
+        "sources": [
+          "https://github.com/razzant/claudexor/blob/v6.6.0/packages/schema/src/config.ts#L49-L102",
+          "https://github.com/razzant/claudexor/blob/v6.6.0/packages/schema/src/config.ts#L143-L461",
+          "https://github.com/razzant/claudexor/blob/v6.6.0/packages/harness-acp/src/run.ts#L124-L181",
+          "https://github.com/razzant/claudexor/blob/v6.6.0/packages/schema/src/harness.ts#L638-L652",
+          "https://github.com/razzant/claudexor/blob/v6.6.0/docs/ARCHITECTURE.md#L52-L72",
+          "https://github.com/razzant/claudexor/blob/v6.6.0/docs/INTEGRATIONS.md#L2079-L2083"
+        ],
+        "confidence": "source",
+        "notes": "The v6.6.0 strict global and project config schemas contain no MCP server settings. Claudexor is documented as an MCP server for other hosts and injects only engine-owned MCP servers into child harnesses; ACP session mcpServers parameters are shape-validated but not forwarded as Claudexor MCP client configuration."
+      },
+      "support": {
+        "config": {
+          "global": {
+            "status": "supported",
+            "paths": [
+              {
+                "id": "config",
+                "kind": "file",
+                "template": "${CLAUDEXOR_ROOT}/config.yaml"
+              }
+            ],
+            "sources": [
+              "https://github.com/razzant/claudexor/blob/v6.6.0/packages/config/src/index.ts#L292-L303",
+              "https://github.com/razzant/claudexor/blob/v6.6.0/packages/util/src/index.ts#L317-L342"
+            ],
+            "confidence": "source",
+            "notes": "The active v3 global config lives at config.yaml under the effective config root; CLAUDEXOR_CONFIG_DIR replaces the default rather than falling back to it."
+          },
+          "local": {
+            "status": "supported",
+            "paths": [
+              {
+                "id": "project-config",
+                "kind": "file",
+                "template": "${CWD}/.claudexor/config.yaml"
+              }
+            ],
+            "sources": [
+              "https://github.com/razzant/claudexor/blob/v6.6.0/packages/config/src/index.ts#L292-L303"
+            ],
+            "confidence": "source",
+            "notes": "A repository's .claudexor directory is user-owned versioned configuration; Claudexor reads config.yaml from it."
+          }
+        },
+        "skills": {
+          "global": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown",
+            "notes": "Claudexor ships portable Skill packages for other hosts, but no Claudexor-owned global skill discovery path was verified."
+          },
+          "local": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown",
+            "notes": "Claudexor ships portable Skill packages for other hosts, but no Claudexor-owned project skill discovery path was verified."
+          }
+        },
+        "commands": {
+          "global": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown",
+            "notes": "Host-plugin commands are artifacts installed into other harnesses; no Claudexor-native global commands directory was verified."
+          },
+          "local": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown",
+            "notes": "Host-plugin commands are artifacts installed into other harnesses; no Claudexor-native project commands directory was verified."
+          }
+        },
+        "agents": {
+          "global": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown",
+            "notes": "Claudexor orchestrates external harness agents, but no user-defined global agents directory for Claudexor itself was verified."
+          },
+          "local": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown",
+            "notes": "Claudexor orchestrates external harness agents, but no user-defined project agents directory for Claudexor itself was verified."
+          }
+        },
+        "agentsSkills": {
+          "global": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown",
+            "notes": "No evidence that Claudexor itself discovers the shared global .agents/skills directory by default; .agents plugin artifacts are installed for other hosts."
+          },
+          "local": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown",
+            "notes": "No evidence that Claudexor itself discovers the shared project .agents/skills directory by default; .agents plugin artifacts are installed for other hosts."
+          }
+        }
+      }
     }
   ]
 }
