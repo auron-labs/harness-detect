@@ -42778,6 +42778,264 @@
           }
         }
       }
+    },
+    {
+      "key": "pearai",
+      "name": "PearAI",
+      "version": "1.8.9",
+      "aliases": [
+        "trypear/pearai-app"
+      ],
+      "executables": [
+        "pearai"
+      ],
+      "paths": [
+        {
+          "id": "config-json",
+          "category": "config",
+          "kind": "file",
+          "template": "${PEARAI_ROOT}/config.json"
+        },
+        {
+          "id": "config-ts",
+          "category": "config",
+          "kind": "file",
+          "template": "${PEARAI_ROOT}/config.ts"
+        }
+      ],
+      "env": [
+        {
+          "name": "CONTINUE_GLOBAL_DIR",
+          "description": "Overrides the PearAI/Continue-derived global root (default ~/.pearai)."
+        }
+      ],
+      "roots": [
+        {
+          "name": "PEARAI_ROOT",
+          "env": "CONTINUE_GLOBAL_DIR",
+          "fallback": "${HOME}/.pearai"
+        }
+      ],
+      "sources": [
+        "https://github.com/trypear/pearai-submodule/blob/51eceef62a90c29f712b3a9607ea70a9dca657e9/core/util/paths.ts#L11-L20",
+        "https://github.com/trypear/pearai-submodule/blob/51eceef62a90c29f712b3a9607ea70a9dca657e9/core/util/paths.ts#L55-L76",
+        "https://github.com/trypear/pearai-submodule/blob/51eceef62a90c29f712b3a9607ea70a9dca657e9/docs/docs/quickstart.md#L24-L28",
+        "https://github.com/trypear/pear-landing-page/blob/7e52467a58c4b2e7678a8d9aebd1604cfa3494ed/lib/blog/postData.tsx#L1346-L1409",
+        "https://github.com/trypear/pear-landing-page/blob/7e52467a58c4b2e7678a8d9aebd1604cfa3494ed/components/about.tsx#L71-L80",
+        "https://github.com/trypear/pearai-master/releases/tag/v1.8.9",
+        "https://github.com/trypear/pearai-app/releases/tag/v1.8.9-Linux"
+      ],
+      "installations": [
+        {
+          "method": "binary",
+          "platforms": [
+            "darwin"
+          ],
+          "url": "https://github.com/trypear/pear-landing-page/blob/7e52467a58c4b2e7678a8d9aebd1604cfa3494ed/utils/constants.ts#L15-L18",
+          "notes": "Website download constants point to PearAI-Installer.dmg for Apple Silicon and Intel. Do not infer an install directory."
+        },
+        {
+          "method": "binary",
+          "platforms": [
+            "win32"
+          ],
+          "url": "https://github.com/trypear/pear-landing-page/blob/7e52467a58c4b2e7678a8d9aebd1604cfa3494ed/utils/constants.ts#L19-L29",
+          "notes": "Website download constant points to PearAISetup.exe. Do not infer an install directory."
+        },
+        {
+          "method": "binary",
+          "platforms": [
+            "linux"
+          ],
+          "url": "https://github.com/trypear/pearai-app/releases/tag/v1.8.9-Linux",
+          "notes": "Linux releases provide PearAI-linux.tar.gz. The extraction and install locations are user-chosen, so no install directory is inferred."
+        }
+      ],
+      "acp": {
+        "status": "unknown",
+        "sources": [
+          "https://github.com/trypear/PearAI-Roo-Code/blob/0b6df736c9b2799c38b9ee629668407521a7bdda/package.json#L1-L7"
+        ],
+        "confidence": "unknown",
+        "notes": "Checked 2026-11-29. PearAI Agent is a bundled PearAI Roo Code/Cline fork, but no first-party agent-side ACP launch or adapter was found. Unknown rather than unsupported because the inspected product materials do not prove ACP cannot be exposed."
+      },
+      "mcp": {
+        "status": "supported",
+        "mcpJson": "unsupported",
+        "global": {
+          "status": "supported",
+          "paths": [],
+          "sources": [
+            "https://github.com/trypear/PearAI-Roo-Code/blob/0b6df736c9b2799c38b9ee629668407521a7bdda/src/services/mcp/McpHub.ts#L326-L347",
+            "https://github.com/trypear/PearAI-Roo-Code/blob/0b6df736c9b2799c38b9ee629668407521a7bdda/src/shared/globalFileNames.ts#L1-L7",
+            "https://github.com/trypear/PearAI-Roo-Code/blob/0b6df736c9b2799c38b9ee629668407521a7bdda/src/core/webview/ClineProvider.ts#L976-L980",
+            "https://github.com/trypear/PearAI-Roo-Code/blob/0b6df736c9b2799c38b9ee629668407521a7bdda/src/shared/storagePathManager.ts#L60-L67"
+          ],
+          "confidence": "source",
+          "notes": "PearAI Agent writes pearai_agent_mcp_settings.json in the settings directory under the extension host's globalStorage (or configured custom storage) and manages it through extension/UI flows; no stable templatable path is listed."
+        },
+        "local": {
+          "status": "supported",
+          "paths": [
+            {
+              "id": "project-mcp",
+              "kind": "file",
+              "template": "${CWD}/.pearai-agent/mcp.json"
+            }
+          ],
+          "format": "json",
+          "keyPath": [
+            "mcpServers"
+          ],
+          "sources": [
+            "https://github.com/trypear/PearAI-Roo-Code/blob/0b6df736c9b2799c38b9ee629668407521a7bdda/src/services/mcp/McpHub.ts#L495-L515",
+            "https://github.com/trypear/PearAI-Roo-Code/blob/0b6df736c9b2799c38b9ee629668407521a7bdda/src/shared/constants.ts#L1-L5"
+          ],
+          "confidence": "source",
+          "notes": "Project servers are read from mcpServers in the first workspace folder's .pearai-agent/mcp.json."
+        },
+        "serverFormat": {
+          "container": "map",
+          "typeField": "type",
+          "stdio": {
+            "command": "command",
+            "args": "args",
+            "env": "env"
+          },
+          "sse": {
+            "type": "sse",
+            "url": "url",
+            "headers": "headers"
+          }
+        },
+        "sources": [
+          "https://github.com/trypear/PearAI-Roo-Code/blob/0b6df736c9b2799c38b9ee629668407521a7bdda/package.json#L1-L7",
+          "https://github.com/trypear/PearAI-Roo-Code/blob/0b6df736c9b2799c38b9ee629668407521a7bdda/src/services/mcp/McpHub.ts#L43-L104",
+          "https://github.com/trypear/PearAI-Roo-Code/blob/0b6df736c9b2799c38b9ee629668407521a7bdda/src/services/mcp/McpHub.ts#L537-L615"
+        ],
+        "confidence": "source",
+        "notes": "MCP support belongs to the bundled PearAI Agent fork (pearai-roo-cline), distinct from standalone Roo Code/Cline. The loader checks .pearai-agent/mcp.json, not project-root .mcp.json; the schema and transports allow stdio and SSE only, with no streamable HTTP transport."
+      },
+      "support": {
+        "config": {
+          "global": {
+            "status": "supported",
+            "paths": [
+              {
+                "id": "config-json",
+                "kind": "file",
+                "template": "${PEARAI_ROOT}/config.json"
+              },
+              {
+                "id": "config-ts",
+                "kind": "file",
+                "template": "${PEARAI_ROOT}/config.ts"
+              }
+            ],
+            "sources": [
+              "https://github.com/trypear/pearai-submodule/blob/51eceef62a90c29f712b3a9607ea70a9dca657e9/core/util/paths.ts#L11-L20",
+              "https://github.com/trypear/pearai-submodule/blob/51eceef62a90c29f712b3a9607ea70a9dca657e9/core/util/paths.ts#L55-L76",
+              "https://github.com/trypear/pearai-submodule/blob/51eceef62a90c29f712b3a9607ea70a9dca657e9/core/config/load.ts#L556-L597",
+              "https://github.com/trypear/pearai-submodule/blob/51eceef62a90c29f712b3a9607ea70a9dca657e9/core/config/load.ts#L746-L760"
+            ],
+            "confidence": "source",
+            "notes": "PearAI's Continue-derived loader uses CONTINUE_GLOBAL_DIR or ~/.pearai and reads config.json plus the TypeScript modifyConfig hook. Because the variable and filenames are inherited from Continue, they can collide with a Continue installation using the same override."
+          },
+          "local": {
+            "status": "supported",
+            "paths": [
+              {
+                "id": "workspace-config",
+                "kind": "file",
+                "template": "${CWD}/.pearairc.json"
+              }
+            ],
+            "sources": [
+              "https://github.com/trypear/pearai-submodule/blob/51eceef62a90c29f712b3a9607ea70a9dca657e9/extensions/vscode/src/ideProtocol.ts#L310-L326",
+              "https://github.com/trypear/pearai-submodule/blob/51eceef62a90c29f712b3a9607ea70a9dca657e9/core/config/load.ts#L141-L148"
+            ],
+            "confidence": "source",
+            "notes": "Workspace .pearairc.json files are merged into the global configuration; this registry anchors local support to ${CWD}."
+          }
+        },
+        "skills": {
+          "global": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          },
+          "local": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          }
+        },
+        "commands": {
+          "global": {
+            "status": "supported",
+            "paths": [
+              {
+                "id": "global-prompts",
+                "kind": "dir",
+                "template": "${PEARAI_ROOT}/.prompts"
+              }
+            ],
+            "sources": [
+              "https://github.com/trypear/pearai-submodule/blob/51eceef62a90c29f712b3a9607ea70a9dca657e9/core/util/paths.ts#L313-L339",
+              "https://github.com/trypear/pearai-submodule/blob/51eceef62a90c29f712b3a9607ea70a9dca657e9/core/config/load.ts#L184-L204",
+              "https://github.com/trypear/pearai-submodule/blob/51eceef62a90c29f712b3a9607ea70a9dca657e9/core/config/promptFile.ts#L10-L37"
+            ],
+            "confidence": "source",
+            "notes": "Prompt files become slash commands. Commands can also be embedded in or generated through config.json/config.ts."
+          },
+          "local": {
+            "status": "supported",
+            "paths": [
+              {
+                "id": "project-prompts",
+                "kind": "dir",
+                "template": "${CWD}/.prompts"
+              }
+            ],
+            "sources": [
+              "https://github.com/trypear/pearai-submodule/blob/51eceef62a90c29f712b3a9607ea70a9dca657e9/core/config/load.ts#L184-L204",
+              "https://github.com/trypear/pearai-submodule/blob/51eceef62a90c29f712b3a9607ea70a9dca657e9/core/config/promptFile.ts#L10-L37"
+            ],
+            "confidence": "source",
+            "notes": "Workspace .prompts directories become slash commands. Commands can also be embedded in or generated through config.json/config.ts."
+          }
+        },
+        "agents": {
+          "global": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          },
+          "local": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          }
+        },
+        "agentsSkills": {
+          "global": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          },
+          "local": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          }
+        }
+      }
     }
   ]
 }

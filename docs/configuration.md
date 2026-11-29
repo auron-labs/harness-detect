@@ -512,6 +512,7 @@ The following table lists harness-specific env vars that affect path resolution 
 | `orkas` | `LOCALAPPDATA` | `ORKAS_WIN_LOCAL_APPDATA` | `${USERPROFILE}/AppData/Local` |
 | `paradev` | `SUPERSET_HOME_DIR` | `PARADEV_ROOT` | `${HOME}/.paradev` |
 | `paradev` | `SUPERSET_HOME` | `PARADEV_CLI_INSTALL_ROOT` | `${HOME}/superset` |
+| `pearai` | `CONTINUE_GLOBAL_DIR` | `PEARAI_ROOT` | `${HOME}/.pearai` |
 | `pipali` | `APPDATA` | `PIPALI_ROAMING` | `${USERPROFILE}/AppData/Roaming` |
 | `pipali` | `PIPALI_SKILLS_DIR` | `PIPALI_SKILLS_ROOT` | `${HOME}/.pipali/skills` |
 | `prime-agent` | `PRIME_AGENT_CODING_AGENT_DIR` | `PRIME_AGENT_ROOT` | `${HOME}/.prime/agent` |
@@ -626,7 +627,7 @@ const require = createRequire(import.meta.url);
 const harnesses = require("@auron-labs/harness-detect/data");
 
 console.log(harnesses.version);
-console.log(harnesses.harnesses.length);  // 147
+console.log(harnesses.harnesses.length);  // 148
 ```
 
 <!-- /automd -->

@@ -4,7 +4,7 @@
 
 Generated from `packages/data/harnesses.json`. Rows are sorted by `harness.key`.
 
-Support leaf status totals: supported: 657; unsupported: 187; unknown: 626. Unknown leaves stay explicit until the registry support metadata is verified.
+Support leaf status totals: supported: 661; unsupported: 187; unknown: 632. Unknown leaves stay explicit until the registry support metadata is verified.
 
 | Harness | global config | local config | global skills | local skills | global commands | local commands | global agents | local agents | global `.agents/skills` | local `.agents/skills` | notes/source confidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -119,6 +119,7 @@ Support leaf status totals: supported: 657; unsupported: 187; unknown: 626. Unkn
 | `orkas` — Orkas (2026.11.16) | yes<br>path unknown | unknown | yes<br>path unknown | unknown | unknown | unknown | yes<br>path unknown | unknown | unknown | unknown | source: 3 areas; unknown: 7 areas; sources: 2<br>Per-user preferences are stored under the selected data root in <user-id>/cloud/config/preferences.json.<br>User skill bundles live under <user-id>/cloud/skills in the selected data root.<br>Agent definitions live under <user-id>/cloud/agents/<agent-id>/agent.json in the selected data root. |
 | `ouroboros-q00` — Ouroboros Agent OS (Q00) (0.65.4) | yes<br>`${HOME}/.ouroboros/config.yaml`<br>`${USERPROFILE}/.ouroboros/config.yaml` | unknown | unknown | unknown | unknown | unknown | yes<br>`${OUROBOROS_AGENTS_DIR}` | unknown | unknown | unknown | source: 2 areas; unknown: 8 areas; sources: 3<br>Only Q00's home layout is detected; the unrelated razzant project also ships an ouroboros executable. Windows profile fallback may differ from Python Path.home() when USERPROFILE is missing.<br>When set, the override is checked for named .md prompts before packaged resources. The override directory is metadata, not installation evidence. |
 | `paradev` — Paradev (2.0.11) | yes<br>`${PARADEV_ROOT}/config.json` | yes<br>`${CWD}/.paradev/config.json`<br>`${CWD}/.superset/config.json` | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | official: 1 area; source: 1 area; unknown: 8 areas; sources: 2 |
+| `pearai` — PearAI (1.8.9) | yes<br>`${PEARAI_ROOT}/config.json`<br>`${PEARAI_ROOT}/config.ts` | yes<br>`${CWD}/.pearairc.json` | unknown | unknown | yes<br>`${PEARAI_ROOT}/.prompts` | yes<br>`${CWD}/.prompts` | unknown | unknown | unknown | unknown | source: 4 areas; unknown: 6 areas; sources: 9<br>PearAI's Continue-derived loader uses CONTINUE_GLOBAL_DIR or ~/.pearai and reads config.json plus the TypeScript modifyConfig hook. Because the variable and filenames are inherited from Continue, they can collide with a Continue installation using the same override.<br>Workspace .pearairc.json files are merged into the global configuration; this registry anchors local support to ${CWD}.<br>Prompt files become slash commands. Commands can also be embedded in or generated through config.json/config.ts.<br>Workspace .prompts directories become slash commands. Commands can also be embedded in or generated through config.json/config.ts. |
 | `perch` — Perch (2.4.132) | yes<br>`${HOME}/.perch/mcp.json`<br>`${HOME}/Documents/Perch/PERCH.md` | yes<br>`${CWD}/.perch/mcp.json`<br>`${CWD}/.perch/PERCH.md`<br>`${CWD}/.perch/rules` | yes<br>`${HOME}/.perch/skills` | yes<br>`${CWD}/.perch/skills`<br>`${CWD}/.agents/skills` | unknown | unknown | unknown | unknown | unknown | yes<br>`${CWD}/.agents/skills` | official: 4 areas; source: 1 area; unknown: 5 areas; sources: 4<br>MCP server configuration and the global standing-instructions manual.<br>MCP server configuration and standing instructions; project MCP servers override global servers by name.<br>.perch/skills is documented; .agents/skills is read per the shipped 2.4.132 bundle (source-level).<br>Found in the published perchai-cli 2.4.132 bundle (skills roots .perch and .agents); not in the official docs. |
 | `pi` — Pi (1.5.2) | yes<br>`${HOME}/.pi/agent`<br>`${HOME}/.pi/agent/settings.json`<br>`${HOME}/.pi/agent/trust.json` | yes<br>`${CWD}/.pi/settings.json` | yes<br>`${HOME}/.pi/agent/skills`<br>`${HOME}/.agents/skills` | yes<br>`${CWD}/.pi/skills`<br>`${CWD}/.agents/skills` | yes<br>`${HOME}/.pi/agent/prompts` | yes<br>`${CWD}/.pi/prompts` | no | no | yes<br>`${HOME}/.agents/skills` | yes<br>`${CWD}/.agents/skills` | official: 6 areas; inferred: 4 areas; sources: 6<br>Project .agents/skills is discovered from cwd through ancestors up to the repo root.<br>Markdown prompt templates exposed as slash commands.<br>Pi has no documented SKILL.md-based skills, custom command files, subagent system, or .agents/skills support. |
 | `pi-acp` — pi ACP (0.0.34) | unknown | unknown | yes<br>`${HOME}/.agents/skills` | yes<br>`${CWD}/.agents/skills` | unknown | unknown | unknown | unknown | yes<br>`${HOME}/.agents/skills` | yes<br>`${CWD}/.agents/skills` | official: 4 areas; unknown: 6 areas; sources: 2<br>Skills are loaded by pi itself; pi also reads ${HOME}/.pi/agent/skills.<br>Skills are loaded by pi itself; pi also reads ${CWD}/.pi/skills.<br>Inherited from pi. |
@@ -158,7 +159,7 @@ Support leaf status totals: supported: 657; unsupported: 187; unknown: 626. Unkn
 
 ## MCP
 
-MCP client status: supported: 105; unsupported: 11; unknown: 31. Project-root `.mcp.json`: supported: 17; unsupported: 56; unknown: 74. The translation column lists the server container and the transports `translateMcpJson` can write.
+MCP client status: supported: 106; unsupported: 11; unknown: 31. Project-root `.mcp.json`: supported: 17; unsupported: 57; unknown: 74. The translation column lists the server container and the transports `translateMcpJson` can write.
 
 | Harness | MCP | `.mcp.json` | global config | local config | translation |
 | --- | --- | --- | --- | --- | --- |
@@ -273,6 +274,7 @@ MCP client status: supported: 105; unsupported: 11; unknown: 31. Project-root `.
 | `orkas` | supported | unknown | supported (no config file) | unknown | — |
 | `ouroboros-q00` | supported | unsupported | supported (no config file) | unsupported | — |
 | `paradev` | unknown | unknown | unknown | unknown | — |
+| `pearai` | supported | unsupported | supported (no config file) | `${CWD}/.pearai-agent/mcp.json`<br>json: `mcpServers` | map; stdio, sse |
 | `perch` | supported | unsupported | `${HOME}/.perch/mcp.json`<br>json: `servers` | `${CWD}/.perch/mcp.json`<br>json: `servers` | map; stdio, http, sse |
 | `pi` | supported | unsupported | `${HOME}/.pi/agent/mcp.json`<br>json: `mcpServers` | `${CWD}/.pi/mcp.json`<br>json: `mcpServers` | map; stdio, http |
 | `pi-acp` | unknown | unknown | unknown | unknown | — |
