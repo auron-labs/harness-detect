@@ -42778,6 +42778,285 @@
           }
         }
       }
+    },
+    {
+      "key": "fractal",
+      "name": "Fractal",
+      "version": "1.4.0",
+      "aliases": [
+        "plasma-ai/fractal",
+        "plasma-fractal"
+      ],
+      "executables": [
+        "fractal"
+      ],
+      "paths": [
+        {
+          "id": "project-root",
+          "category": "project",
+          "kind": "dir",
+          "template": "${CWD}/.fractal"
+        },
+        {
+          "id": "global-claude-fractal-skill",
+          "category": "install",
+          "kind": "file",
+          "template": "${HOME}/.claude/skills/fractal/SKILL.md"
+        },
+        {
+          "id": "global-agents-fractal-skill",
+          "category": "install",
+          "kind": "file",
+          "template": "${HOME}/.agents/skills/fractal/SKILL.md"
+        },
+        {
+          "id": "project-claude-fractal-skill",
+          "category": "install",
+          "kind": "file",
+          "template": "${CWD}/.claude/skills/fractal/SKILL.md"
+        },
+        {
+          "id": "project-agents-fractal-skill",
+          "category": "install",
+          "kind": "file",
+          "template": "${CWD}/.agents/skills/fractal/SKILL.md"
+        }
+      ],
+      "env": [
+        {
+          "name": "OPENROUTER_API_KEY",
+          "description": "Authenticates Claude and Codex nodes routed through OpenRouter; export it in the shell that starts the node."
+        },
+        {
+          "name": "FRACTAL_HEADLESS",
+          "description": "Selects the node loop backend when neither --headless nor --tmux is passed; node seats export true/false so child starts inherit the parent backend."
+        }
+      ],
+      "sources": [
+        "https://pypi.org/project/plasma-fractal/1.4.0/",
+        "https://github.com/plasma-ai/fractal/blob/v1.4.0/pyproject.toml#L1-L6",
+        "https://github.com/plasma-ai/fractal/blob/v1.4.0/pyproject.toml#L32-L34",
+        "https://github.com/plasma-ai/fractal/blob/v1.4.0/docs/guide/getting-started.rst#L17-L38",
+        "https://github.com/plasma-ai/fractal/blob/v1.4.0/docs/guide/getting-started.rst#L51-L68",
+        "https://github.com/plasma-ai/fractal/blob/v1.4.0/docs/cli/fractal.rst#L51-L65",
+        "https://github.com/plasma-ai/fractal/blob/v1.4.0/docs/configuration.rst#L16-L25",
+        "https://github.com/plasma-ai/fractal/blob/v1.4.0/docs/guide/getting-started.rst#L77-L104",
+        "https://github.com/plasma-ai/fractal/blob/v1.4.0/docs/cli/node.rst#L382-L395"
+      ],
+      "installations": [
+        {
+          "method": "pip",
+          "package": "plasma-fractal",
+          "command": "pip install plasma-fractal",
+          "url": "https://github.com/plasma-ai/fractal/blob/v1.4.0/docs/guide/getting-started.rst#L17-L38",
+          "notes": "Requires Python 3.12 or newer. A plain pip install also exposes the plasma-wiki dependency's wiki executable."
+        },
+        {
+          "method": "pipx",
+          "package": "plasma-fractal",
+          "command": "pipx install plasma-fractal",
+          "url": "https://github.com/plasma-ai/fractal/blob/v1.4.0/docs/guide/getting-started.rst#L17-L38",
+          "notes": "Requires Python 3.12 or newer. Install plasma-wiki separately because isolated installers do not expose its wiki executable."
+        },
+        {
+          "method": "uv",
+          "package": "plasma-fractal",
+          "command": "uv tool install plasma-fractal --with-executables-from plasma-wiki",
+          "url": "https://github.com/plasma-ai/fractal/blob/v1.4.0/docs/guide/getting-started.rst#L17-L38",
+          "notes": "Requires Python 3.12 or newer. The documented --with-executables-from plasma-wiki form exposes the wiki executable required by fractal."
+        }
+      ],
+      "acp": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
+      },
+      "mcp": {
+        "status": "unknown",
+        "mcpJson": "unknown",
+        "global": {
+          "status": "unknown",
+          "paths": [],
+          "sources": [],
+          "confidence": "unknown"
+        },
+        "local": {
+          "status": "unknown",
+          "paths": [],
+          "sources": [],
+          "confidence": "unknown"
+        },
+        "sources": [
+          "https://github.com/plasma-ai/fractal/blob/v1.4.0/docs/guide/agents.rst#L181-L192",
+          "https://github.com/plasma-ai/fractal/blob/v1.4.0/fractal/impl/claude.py#L577-L588"
+        ],
+        "confidence": "source",
+        "notes": "Fractal delegates agent execution to provider CLIs. Claude nodes exclude user MCP servers and project .mcp.json servers by default, but no independent fractal MCP client configuration was verified."
+      },
+      "support": {
+        "config": {
+          "global": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          },
+          "local": {
+            "status": "supported",
+            "paths": [
+              {
+                "id": "project-fractal-root",
+                "kind": "dir",
+                "template": "${CWD}/.fractal",
+                "description": "Project fractal data root; node config.json files live in dynamic branch-specific child directories."
+              },
+              {
+                "id": "project-fractal-settings",
+                "kind": "file",
+                "template": "${CWD}/.fractal/.settings.json",
+                "description": "Optional tracked project settings for the wiki folder and effort ladder."
+              }
+            ],
+            "sources": [
+              "https://github.com/plasma-ai/fractal/blob/v1.4.0/docs/configuration.rst#L16-L25",
+              "https://github.com/plasma-ai/fractal/blob/v1.4.0/docs/configuration.rst#L542-L610"
+            ],
+            "confidence": "official",
+            "notes": "The exact node config.json path contains a branch-specific segment, so only its stable parent and the optional project settings file are static templates."
+          }
+        },
+        "skills": {
+          "global": {
+            "status": "supported",
+            "paths": [
+              {
+                "id": "global-claude-fractal-skill",
+                "kind": "dir",
+                "template": "${HOME}/.claude/skills/fractal",
+                "description": "Claude Code skill directory installed by fractal install."
+              },
+              {
+                "id": "global-agents-fractal-skill",
+                "kind": "dir",
+                "template": "${HOME}/.agents/skills/fractal",
+                "description": "Codex skill directory installed by fractal install."
+              }
+            ],
+            "sources": [
+              "https://github.com/plasma-ai/fractal/blob/v1.4.0/docs/cli/fractal.rst#L17-L42",
+              "https://github.com/plasma-ai/fractal/blob/v1.4.0/fractal/cli/cmd/fractal.py#L93-L127"
+            ],
+            "confidence": "official",
+            "notes": "The installer also installs the companion wiki skill into the same parent skill directories."
+          },
+          "local": {
+            "status": "supported",
+            "paths": [
+              {
+                "id": "project-claude-fractal-skill",
+                "kind": "dir",
+                "template": "${CWD}/.claude/skills/fractal",
+                "description": "Project-scoped Claude Code skill directory installed by fractal install --project."
+              },
+              {
+                "id": "project-agents-fractal-skill",
+                "kind": "dir",
+                "template": "${CWD}/.agents/skills/fractal",
+                "description": "Project-scoped Codex skill directory installed by fractal install --project."
+              }
+            ],
+            "sources": [
+              "https://github.com/plasma-ai/fractal/blob/v1.4.0/docs/cli/fractal.rst#L17-L35",
+              "https://github.com/plasma-ai/fractal/blob/v1.4.0/fractal/cli/cmd/fractal.py#L93-L127"
+            ],
+            "confidence": "official",
+            "notes": "The installer also installs the companion wiki skill into the same parent skill directories."
+          }
+        },
+        "commands": {
+          "global": {
+            "status": "supported",
+            "paths": [
+              {
+                "id": "global-claude-fractal-command",
+                "kind": "file",
+                "template": "${HOME}/.claude/skills/fractal/SKILL.md",
+                "description": "Claude Code skill file providing the /fractal invocation."
+              },
+              {
+                "id": "global-agents-fractal-command",
+                "kind": "file",
+                "template": "${HOME}/.agents/skills/fractal/SKILL.md",
+                "description": "Codex skill file providing the /fractal invocation."
+              }
+            ],
+            "sources": [
+              "https://github.com/plasma-ai/fractal/blob/v1.4.0/docs/skill.rst#L1-L21",
+              "https://github.com/plasma-ai/fractal/blob/v1.4.0/fractal/skills/fractal/SKILL.md#L1-L16",
+              "https://github.com/plasma-ai/fractal/blob/v1.4.0/docs/cli/fractal.rst#L17-L42"
+            ],
+            "confidence": "official",
+            "notes": "Fractal exposes its slash-command surface through the installed /fractal skill rather than a separate commands directory."
+          },
+          "local": {
+            "status": "supported",
+            "paths": [
+              {
+                "id": "project-claude-fractal-command",
+                "kind": "file",
+                "template": "${CWD}/.claude/skills/fractal/SKILL.md",
+                "description": "Project-scoped Claude Code skill file providing the /fractal invocation."
+              },
+              {
+                "id": "project-agents-fractal-command",
+                "kind": "file",
+                "template": "${CWD}/.agents/skills/fractal/SKILL.md",
+                "description": "Project-scoped Codex skill file providing the /fractal invocation."
+              }
+            ],
+            "sources": [
+              "https://github.com/plasma-ai/fractal/blob/v1.4.0/docs/skill.rst#L1-L21",
+              "https://github.com/plasma-ai/fractal/blob/v1.4.0/fractal/skills/fractal/SKILL.md#L1-L16",
+              "https://github.com/plasma-ai/fractal/blob/v1.4.0/docs/cli/fractal.rst#L17-L35"
+            ],
+            "confidence": "official",
+            "notes": "Fractal exposes its slash-command surface through the installed /fractal skill rather than a separate commands directory."
+          }
+        },
+        "agents": {
+          "global": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          },
+          "local": {
+            "status": "supported",
+            "paths": [],
+            "sources": [
+              "https://github.com/plasma-ai/fractal/blob/v1.4.0/docs/guide/agents.rst#L493-L508"
+            ],
+            "confidence": "official",
+            "notes": "A tree can register custom backends through agents.py in the root node's branch-specific data directory, so no static project path can represent the hook."
+          }
+        },
+        "agentsSkills": {
+          "global": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown",
+            "notes": "Installing into ~/.agents/skills is a deployment target for host agents, not evidence that fractal itself discovers that shared root."
+          },
+          "local": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown",
+            "notes": "Installing into .agents/skills is a deployment target for host agents, not evidence that fractal itself discovers that shared root."
+          }
+        }
+      }
     }
   ]
 }
