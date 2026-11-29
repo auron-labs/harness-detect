@@ -15547,7 +15547,7 @@
       }
     },
     {
-      "id": "check-ailice-macos-config-preferences",
+      "id": "check-ailice-macos-config-application-support",
       "operation": "checkHarness",
       "input": "ailice",
       "platforms": ["darwin"],
@@ -15559,7 +15559,7 @@
       "setup": [
         {
           "type": "file",
-          "path": "${HOME}/Library/Preferences/ailice/config.json",
+          "path": "${HOME}/Library/Application Support/ailice/config.json",
           "content": ""
         }
       ],
@@ -15567,11 +15567,16 @@
         "key": "ailice",
         "installed": true,
         "executablePath": null,
-        "matchedPathIds": ["macos-config"],
+        "matchedPathIds": ["macos-config", "macos-state"],
         "pathAssertions": [
           {
             "id": "macos-config",
-            "path": "${HOME}/Library/Preferences/ailice/config.json",
+            "path": "${HOME}/Library/Application Support/ailice/config.json",
+            "exists": true
+          },
+          {
+            "id": "macos-state",
+            "path": "${HOME}/Library/Application Support/ailice",
             "exists": true
           }
         ]

@@ -42816,7 +42816,7 @@
           "id": "macos-config",
           "category": "config",
           "kind": "file",
-          "template": "${HOME}/Library/Preferences/ailice/config.json",
+          "template": "${HOME}/Library/Application Support/ailice/config.json",
           "platforms": [
             "darwin"
           ]
@@ -42882,8 +42882,8 @@
         "https://github.com/myshell-ai/AIlice/blob/63a22105cdf8c0d297af332010f46e4153bbc1ec/ailice/common/AConfig.py#L197-L218",
         "https://github.com/myshell-ai/AIlice/blob/63a22105cdf8c0d297af332010f46e4153bbc1ec/README.md#L229-L245",
         "https://github.com/myshell-ai/AIlice/blob/63a22105cdf8c0d297af332010f46e4153bbc1ec/README.md#L341-L380",
-        "https://github.com/ActiveState/appdirs/blob/8734277956c1df3b85385e6b308e954910533884/appdirs.py#L65-L96",
-        "https://github.com/ActiveState/appdirs/blob/8734277956c1df3b85385e6b308e954910533884/appdirs.py#L165-L199"
+        "https://github.com/ActiveState/appdirs/blob/1.4.4/appdirs.py#L65-L96",
+        "https://github.com/ActiveState/appdirs/blob/1.4.4/appdirs.py#L165-L199"
       ],
       "installations": [
         {
@@ -42896,7 +42896,7 @@
           "method": "manual",
           "command": "git clone https://github.com/myshell-ai/AIlice.git && cd AIlice && docker build -t ailice . && docker run -it -p 127.0.0.1:5000:5000 --name ailice ailice --expose=1 --contextWindowRatio=0.2",
           "url": "https://github.com/myshell-ai/AIlice/blob/63a22105cdf8c0d297af332010f46e4153bbc1ec/README.md#L105-L121",
-          "notes": "Documented Docker sandbox route. Upstream recommends Docker or WSL for Windows users because native Windows command execution is less mature."
+          "notes": "Documented Docker sandbox route. This installs and runs AIlice only inside the container, so it leaves no host executables or appdirs paths for harness-detect to find. Upstream recommends Docker or WSL for Windows users because native Windows command execution is less mature."
         }
       ],
       "acp": {
@@ -42946,7 +42946,7 @@
               {
                 "id": "macos-config",
                 "kind": "file",
-                "template": "${HOME}/Library/Preferences/ailice/config.json",
+                "template": "${HOME}/Library/Application Support/ailice/config.json",
                 "platforms": [
                   "darwin"
                 ]
@@ -42965,8 +42965,8 @@
               "https://github.com/myshell-ai/AIlice/blob/63a22105cdf8c0d297af332010f46e4153bbc1ec/ailice/AIliceMain.py#L128",
               "https://github.com/myshell-ai/AIlice/blob/63a22105cdf8c0d297af332010f46e4153bbc1ec/ailice/ui/app.py#L158",
               "https://github.com/myshell-ai/AIlice/blob/63a22105cdf8c0d297af332010f46e4153bbc1ec/ailice/common/AConfig.py#L197-L218",
-              "https://github.com/ActiveState/appdirs/blob/8734277956c1df3b85385e6b308e954910533884/appdirs.py#L65-L96",
-              "https://github.com/ActiveState/appdirs/blob/8734277956c1df3b85385e6b308e954910533884/appdirs.py#L165-L199"
+              "https://github.com/ActiveState/appdirs/blob/1.4.4/appdirs.py#L65-L96",
+              "https://github.com/ActiveState/appdirs/blob/1.4.4/appdirs.py#L165-L199"
             ],
             "confidence": "source",
             "notes": "Startup initializes and writes this user-level config.json. It can contain provider API keys or other secrets; detection checks only path existence and type, never file contents."
