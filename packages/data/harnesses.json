@@ -8082,7 +8082,9 @@
       "name": "Auggie CLI",
       "version": "0.37.1",
       "aliases": [
-        "augmentcode/auggie"
+        "augmentcode/auggie",
+        "augment",
+        "augment-code"
       ],
       "executables": [
         "auggie"
