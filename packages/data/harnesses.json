@@ -42799,10 +42799,10 @@
       "env": [],
       "sources": [
         "https://github.com/sweepai/sweep/blob/a8b8b67bda4f89faac9314d34e7c7d5a64f76046/sweepai/config/client.py#L192-L227",
-        "https://github.com/sweepai/sweep/blob/a8b8b67bda4f89faac9314d34e7c7d5a64f76046/sweepai/config/client.py#L414-L435",
+        "https://github.com/sweepai/sweep/blob/a8b8b67bda4f89faac9314d34e7c7d5a64f76046/sweepai/config/client.py#L414-L473",
         "https://github.com/sweepai/sweep/blob/a8b8b67bda4f89faac9314d34e7c7d5a64f76046/sweepai/handlers/on_ticket.py#L553-L665",
         "https://github.com/sweepai/sweep/blob/a8b8b67bda4f89faac9314d34e7c7d5a64f76046/docs/pages/usage/config.mdx#L3-L42",
-        "https://github.com/sweepai/sweep/blob/a8b8b67bda4f89faac9314d34e7c7d5a64f76046/docs/pages/deployment.mdx#L9-L20",
+        "https://github.com/sweepai/sweep/blob/a8b8b67bda4f89faac9314d34e7c7d5a64f76046/docs/pages/deployment.mdx",
         "https://github.com/sweepai/sweep/blob/a8b8b67bda4f89faac9314d34e7c7d5a64f76046/README.md#L1-L5",
         "https://pypi.org/project/sweepai/2.1.1/",
         "https://pypi.org/project/sweepai/3.2.5/"
@@ -42817,7 +42817,7 @@
         },
         {
           "method": "manual",
-          "url": "https://github.com/sweepai/sweep/blob/a8b8b67bda4f89faac9314d34e7c7d5a64f76046/docs/pages/deployment.mdx#L9-L20",
+          "url": "https://github.com/sweepai/sweep/blob/a8b8b67bda4f89faac9314d34e7c7d5a64f76046/docs/pages/deployment.mdx",
           "notes": "Self-hosted GitHub App deployment uses Docker Compose and requires GitHub App, license, and API-key setup. Container-only deployment is not a host detection signal."
         }
       ],
