@@ -128,6 +128,7 @@ class HarnessPathSpec:
     kind: str
     template: str
     platforms: tuple[str, ...] = ()
+    shared: bool = False
 
     @classmethod
     def from_dict(cls, d: dict) -> HarnessPathSpec:
@@ -137,6 +138,7 @@ class HarnessPathSpec:
             kind=d["kind"],
             template=d["template"],
             platforms=tuple(d.get("platforms", [])),
+            shared=d.get("shared", False),
         )
 
 
@@ -579,6 +581,7 @@ class ResolvedHarnessPath:
     platforms: tuple[str, ...]
     path: str | None
     exists: bool
+    shared: bool = False
 
 
 @dataclass
@@ -896,7 +899,7 @@ def check_harness(
     env = _resolve_harness_roots(harness, base_env)
     executable_path = _find_executable(harness.executables, env)
     paths = _resolve_paths(harness, env)
-    matched_paths = [p for p in paths if p.exists]
+    matched_paths = [p for p in paths if p.exists and not p.shared]
     reasons: list[str] = []
 
     if executable_path is not None:
@@ -1193,6 +1196,7 @@ def _resolve_paths(
                 platforms=entry.platforms,
                 path=resolved,
                 exists=exists,
+                shared=entry.shared,
             )
         )
     return out

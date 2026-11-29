@@ -15443,6 +15443,66 @@
       "expect": {
         "error": "Unknown harness: not-a-harness"
       }
+    },
+    {
+      "id": "check-crush-shared-claude-skills-not-evidence",
+      "operation": "checkHarness",
+      "input": "crush",
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${TMP}/crush-shared-home",
+        "PATH": ""
+      },
+      "setup": [
+        {
+          "type": "dir",
+          "path": "${TMP}/crush-shared-home/.claude/skills"
+        }
+      ],
+      "expect": {
+        "key": "crush",
+        "installed": false,
+        "executablePath": null,
+        "matchedPathIds": [],
+        "pathAssertions": [
+          {
+            "id": "global-claude-skills",
+            "path": "${TMP}/crush-shared-home/.claude/skills",
+            "exists": true,
+            "shared": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-codex-shared-agents-skills-not-evidence",
+      "operation": "checkHarness",
+      "input": "codex",
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${TMP}/codex-shared-home",
+        "PATH": ""
+      },
+      "setup": [
+        {
+          "type": "dir",
+          "path": "${TMP}/codex-shared-home/.agents/skills"
+        }
+      ],
+      "expect": {
+        "key": "codex",
+        "installed": false,
+        "executablePath": null,
+        "matchedPathIds": [],
+        "pathAssertions": [
+          {
+            "id": "global-agents-skills",
+            "path": "${TMP}/codex-shared-home/.agents/skills",
+            "exists": true,
+            "shared": true
+          }
+        ]
+      }
     }
   ]
 }

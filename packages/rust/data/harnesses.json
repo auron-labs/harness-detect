@@ -52,13 +52,15 @@
           "id": "global-agents-skills",
           "category": "config",
           "kind": "dir",
-          "template": "${HOME}/.agents/skills"
+          "template": "${HOME}/.agents/skills",
+          "shared": true
         },
         {
           "id": "project-agents-skills",
           "category": "project",
           "kind": "dir",
-          "template": "${CWD}/.agents/skills"
+          "template": "${CWD}/.agents/skills",
+          "shared": true
         },
         {
           "id": "global-agents",
@@ -387,13 +389,15 @@
           "id": "global-agents-skills",
           "category": "config",
           "kind": "dir",
-          "template": "${HOME}/.agents/skills"
+          "template": "${HOME}/.agents/skills",
+          "shared": true
         },
         {
           "id": "project-agents-skills",
           "category": "project",
           "kind": "dir",
-          "template": "${CWD}/.agents/skills"
+          "template": "${CWD}/.agents/skills",
+          "shared": true
         }
       ],
       "env": [
@@ -1169,13 +1173,15 @@
           "id": "global-agents-skills",
           "category": "config",
           "kind": "dir",
-          "template": "${HOME}/.agents/skills"
+          "template": "${HOME}/.agents/skills",
+          "shared": true
         },
         {
           "id": "project-agents-skills",
           "category": "project",
           "kind": "dir",
-          "template": "${CWD}/.agents/skills"
+          "template": "${CWD}/.agents/skills",
+          "shared": true
         },
         {
           "id": "global-commands",
@@ -2615,13 +2621,15 @@
           "id": "global-agents-skills",
           "category": "config",
           "kind": "dir",
-          "template": "${HOME}/.agents/skills"
+          "template": "${HOME}/.agents/skills",
+          "shared": true
         },
         {
           "id": "project-agents-skills",
           "category": "project",
           "kind": "dir",
-          "template": "${CWD}/.agents/skills"
+          "template": "${CWD}/.agents/skills",
+          "shared": true
         }
       ],
       "env": [],
@@ -3668,13 +3676,15 @@
           "id": "global-agents-skills",
           "category": "config",
           "kind": "dir",
-          "template": "${HOME}/.agents/skills"
+          "template": "${HOME}/.agents/skills",
+          "shared": true
         },
         {
           "id": "project-agents-skills",
           "category": "project",
           "kind": "dir",
-          "template": "${CWD}/.agents/skills"
+          "template": "${CWD}/.agents/skills",
+          "shared": true
         },
         {
           "id": "global-agents",
@@ -4447,37 +4457,43 @@
           "id": "global-xdg-agents-skills",
           "category": "config",
           "kind": "dir",
-          "template": "${XDG_CONFIG_HOME}/agents/skills"
+          "template": "${XDG_CONFIG_HOME}/agents/skills",
+          "shared": true
         },
         {
           "id": "global-agents-skills",
           "category": "config",
           "kind": "dir",
-          "template": "${HOME}/.agents/skills"
+          "template": "${HOME}/.agents/skills",
+          "shared": true
         },
         {
           "id": "global-claude-skills",
           "category": "config",
           "kind": "dir",
-          "template": "${HOME}/.claude/skills"
+          "template": "${HOME}/.claude/skills",
+          "shared": true
         },
         {
           "id": "project-agents-skills",
           "category": "project",
           "kind": "dir",
-          "template": "${CWD}/.agents/skills"
+          "template": "${CWD}/.agents/skills",
+          "shared": true
         },
         {
           "id": "project-claude-skills",
           "category": "project",
           "kind": "dir",
-          "template": "${CWD}/.claude/skills"
+          "template": "${CWD}/.claude/skills",
+          "shared": true
         },
         {
           "id": "project-cursor-skills",
           "category": "project",
           "kind": "dir",
-          "template": "${CWD}/.cursor/skills"
+          "template": "${CWD}/.cursor/skills",
+          "shared": true
         }
       ],
       "env": [
@@ -4921,13 +4937,15 @@
           "id": "global-agents-skills",
           "category": "config",
           "kind": "dir",
-          "template": "${HOME}/.agents/skills"
+          "template": "${HOME}/.agents/skills",
+          "shared": true
         },
         {
           "id": "project-agents-skills",
           "category": "project",
           "kind": "dir",
-          "template": "${CWD}/.agents/skills"
+          "template": "${CWD}/.agents/skills",
+          "shared": true
         },
         {
           "id": "global-rules",
@@ -5567,31 +5585,36 @@
           "id": "global-devin-skills",
           "category": "config",
           "kind": "dir",
-          "template": "${XDG_CONFIG_HOME}/devin/skills"
+          "template": "${XDG_CONFIG_HOME}/devin/skills",
+          "shared": true
         },
         {
           "id": "project-devin-skills",
           "category": "project",
           "kind": "dir",
-          "template": "${CWD}/.devin/skills"
+          "template": "${CWD}/.devin/skills",
+          "shared": true
         },
         {
           "id": "project-devin-workflows",
           "category": "project",
           "kind": "dir",
-          "template": "${CWD}/.devin/workflows"
+          "template": "${CWD}/.devin/workflows",
+          "shared": true
         },
         {
           "id": "project-devin-mcp",
           "category": "project",
           "kind": "file",
-          "template": "${CWD}/.devin/mcp_config.json"
+          "template": "${CWD}/.devin/mcp_config.json",
+          "shared": true
         },
         {
           "id": "user-devin-mcp",
           "category": "config",
           "kind": "file",
-          "template": "${XDG_CONFIG_HOME}/devin/mcp_config.json"
+          "template": "${XDG_CONFIG_HOME}/devin/mcp_config.json",
+          "shared": true
         }
       ],
       "env": [],
@@ -6523,13 +6546,15 @@
           "id": "project-agents",
           "kind": "dir",
           "template": "${CWD}/.agents/agents",
-          "category": "project"
+          "category": "project",
+          "shared": true
         },
         {
           "id": "project-skills",
           "kind": "dir",
           "template": "${CWD}/.agents/skills",
-          "category": "project"
+          "category": "project",
+          "shared": true
         },
         {
           "id": "global-agents",
@@ -6547,7 +6572,8 @@
           "id": "global-agents-skills",
           "kind": "dir",
           "template": "${HOME}/.agents/skills",
-          "category": "config"
+          "category": "config",
+          "shared": true
         },
         {
           "id": "project-microagents",
@@ -6931,7 +6957,8 @@
           "id": "project-agents-md",
           "kind": "file",
           "template": "${CWD}/AGENTS.md",
-          "category": "project"
+          "category": "project",
+          "shared": true
         }
       ],
       "env": [
@@ -7281,7 +7308,8 @@
           "id": "global-agents-skills",
           "kind": "dir",
           "template": "${HOME}/.agents/skills",
-          "category": "config"
+          "category": "config",
+          "shared": true
         }
       ],
       "env": [
@@ -7819,7 +7847,8 @@
           "id": "project-mcp",
           "category": "project",
           "kind": "file",
-          "template": "${CWD}/.agents/mcp_config.json"
+          "template": "${CWD}/.agents/mcp_config.json",
+          "shared": true
         },
         {
           "id": "conversations",
@@ -8206,13 +8235,15 @@
           "id": "global-agents-skills",
           "kind": "dir",
           "template": "${HOME}/.agents/skills",
-          "category": "config"
+          "category": "config",
+          "shared": true
         },
         {
           "id": "project-agents-skills",
           "kind": "dir",
           "template": "${CWD}/.agents/skills",
-          "category": "project"
+          "category": "project",
+          "shared": true
         }
       ],
       "env": [
@@ -8705,13 +8736,15 @@
           "id": "global-agents-skills",
           "kind": "dir",
           "template": "${HOME}/.agents/skills",
-          "category": "config"
+          "category": "config",
+          "shared": true
         },
         {
           "id": "project-agents-skills",
           "kind": "dir",
           "template": "${CWD}/.agents/skills",
-          "category": "project"
+          "category": "project",
+          "shared": true
         },
         {
           "id": "global-agents",
@@ -9626,13 +9659,15 @@
           "id": "global-agents-skills",
           "kind": "dir",
           "template": "${HOME}/.agents/skills",
-          "category": "config"
+          "category": "config",
+          "shared": true
         },
         {
           "id": "global-agents-commands",
           "kind": "dir",
           "template": "${HOME}/.agents/commands",
-          "category": "config"
+          "category": "config",
+          "shared": true
         },
         {
           "id": "global-agents",
@@ -11284,13 +11319,15 @@
           "id": "global-agents-skills",
           "kind": "dir",
           "template": "${HOME}/.agents/skills",
-          "category": "config"
+          "category": "config",
+          "shared": true
         },
         {
           "id": "project-agents-skills",
           "kind": "dir",
           "template": "${CWD}/.agents/skills",
-          "category": "project"
+          "category": "project",
+          "shared": true
         }
       ],
       "env": [
@@ -11746,13 +11783,15 @@
           "id": "global-agents-skills",
           "kind": "dir",
           "template": "${HOME}/.agents/skills",
-          "category": "config"
+          "category": "config",
+          "shared": true
         },
         {
           "id": "project-agents-skills",
           "kind": "dir",
           "template": "${CWD}/.agents/skills",
-          "category": "project"
+          "category": "project",
+          "shared": true
         }
       ],
       "env": [
@@ -12197,13 +12236,15 @@
           "id": "global-agents-skills",
           "kind": "dir",
           "template": "${HOME}/.agents/skills",
-          "category": "config"
+          "category": "config",
+          "shared": true
         },
         {
           "id": "project-agents-skills",
           "kind": "dir",
           "template": "${CWD}/.agents/skills",
-          "category": "project"
+          "category": "project",
+          "shared": true
         },
         {
           "id": "global-agents-md",
@@ -12940,7 +12981,8 @@
           "id": "project-skills",
           "kind": "dir",
           "template": "${CWD}/.agents/skills",
-          "category": "project"
+          "category": "project",
+          "shared": true
         },
         {
           "id": "global-commands",
@@ -14399,13 +14441,15 @@
           "id": "global-agents-skills",
           "kind": "dir",
           "template": "${HOME}/.agents/skills",
-          "category": "config"
+          "category": "config",
+          "shared": true
         },
         {
           "id": "project-agents-skills",
           "kind": "dir",
           "template": "${CWD}/.agents/skills",
-          "category": "project"
+          "category": "project",
+          "shared": true
         }
       ],
       "env": [
@@ -14811,7 +14855,8 @@
           "id": "global-agents-skills",
           "category": "config",
           "kind": "dir",
-          "template": "${HOME}/.agents/skills"
+          "template": "${HOME}/.agents/skills",
+          "shared": true
         },
         {
           "id": "project-config-dir",
@@ -15972,13 +16017,15 @@
           "id": "global-agents-skills",
           "kind": "dir",
           "template": "${HOME}/.agents/skills",
-          "category": "config"
+          "category": "config",
+          "shared": true
         },
         {
           "id": "project-agents-skills",
           "kind": "dir",
           "template": "${CWD}/.agents/skills",
-          "category": "project"
+          "category": "project",
+          "shared": true
         }
       ],
       "env": [],
@@ -16884,13 +16931,15 @@
           "id": "global-agents-skills",
           "kind": "dir",
           "template": "${HOME}/.agents/skills",
-          "category": "config"
+          "category": "config",
+          "shared": true
         },
         {
           "id": "project-agents-skills",
           "kind": "dir",
           "template": "${CWD}/.agents/skills",
-          "category": "project"
+          "category": "project",
+          "shared": true
         }
       ],
       "env": [
@@ -17266,13 +17315,15 @@
           "id": "project-agents-dir",
           "kind": "dir",
           "template": "${CWD}/.agents",
-          "category": "project"
+          "category": "project",
+          "shared": true
         },
         {
           "id": "project-agents-skills",
           "kind": "dir",
           "template": "${CWD}/.agents/skills",
-          "category": "project"
+          "category": "project",
+          "shared": true
         },
         {
           "id": "project-knowledge",
@@ -17284,19 +17335,22 @@
           "id": "project-agents-md",
           "kind": "file",
           "template": "${CWD}/AGENTS.md",
-          "category": "project"
+          "category": "project",
+          "shared": true
         },
         {
           "id": "global-agents-dir",
           "kind": "dir",
           "template": "${HOME}/.agents",
-          "category": "config"
+          "category": "config",
+          "shared": true
         },
         {
           "id": "global-agents-skills",
           "kind": "dir",
           "template": "${HOME}/.agents/skills",
-          "category": "config"
+          "category": "config",
+          "shared": true
         }
       ],
       "env": [
