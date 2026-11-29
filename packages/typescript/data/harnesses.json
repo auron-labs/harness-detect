@@ -42778,6 +42778,196 @@
           }
         }
       }
+    },
+    {
+      "key": "gpt-pilot",
+      "name": "GPT Pilot",
+      "version": "0.2.13",
+      "aliases": [
+        "pythagora-io/gpt-pilot",
+        "pythagora-core"
+      ],
+      "executables": [],
+      "paths": [
+        {
+          "id": "checkout-spec-writer-prompt",
+          "category": "install",
+          "kind": "file",
+          "template": "${CWD}/core/prompts/spec-writer/system.prompt"
+        },
+        {
+          "id": "sqlite-state",
+          "category": "state",
+          "kind": "file",
+          "template": "${CWD}/pythagora.db"
+        }
+      ],
+      "env": [
+        {
+          "name": "XDG_CONFIG_HOME",
+          "description": "When explicitly set, overrides the base directory for GPT Pilot/Pythagora global telemetry user settings. Descriptive only; not detection evidence."
+        },
+        {
+          "name": "APPDATA",
+          "description": "On Windows, provides the roaming base directory for GPT Pilot/Pythagora global telemetry user settings. Descriptive only; not detection evidence."
+        }
+      ],
+      "installations": [
+        {
+          "method": "manual",
+          "url": "https://github.com/Pythagora-io/gpt-pilot/blob/0.2.13/README.md#L106-L120",
+          "platforms": [
+            "darwin",
+            "linux",
+            "win32"
+          ],
+          "notes": "Python 3.9+ source install: clone the repository, create and activate a virtual environment, install requirements.txt, copy example-config.json to config.json, then run python main.py from the checkout. Detection recognizes the checkout marker or default SQLite state file, not whether dependencies or credentials are configured. config.json can contain provider credentials and is not detection evidence."
+        }
+      ],
+      "sources": [
+        "https://github.com/Pythagora-io/gpt-pilot/releases/tag/0.2.13",
+        "https://github.com/Pythagora-io/gpt-pilot/blob/0.2.13/README.md#L106-L120",
+        "https://github.com/Pythagora-io/gpt-pilot/blob/0.2.13/pyproject.toml#L1-L4",
+        "https://github.com/Pythagora-io/gpt-pilot/blob/0.2.13/core/prompts/spec-writer/system.prompt#L1",
+        "https://github.com/Pythagora-io/gpt-pilot/blob/0.2.13/example-config.json#L49-L62",
+        "https://github.com/Pythagora-io/gpt-pilot/blob/0.2.13/core/config/__init__.py#L216-L242",
+        "https://github.com/Pythagora-io/gpt-pilot/blob/0.2.13/core/cli/helpers.py#L103-L157",
+        "https://github.com/Pythagora-io/gpt-pilot/blob/0.2.13/core/config/user_settings.py#L23-L79",
+        "https://github.com/Pythagora-io/gpt-pilot/blob/0.2.13/docs/TELEMETRY.md#L40-L44"
+      ],
+      "support": {
+        "config": {
+          "global": {
+            "status": "supported",
+            "paths": [
+              {
+                "id": "home-user-settings",
+                "kind": "file",
+                "template": "${HOME}/.gpt-pilot/config.json",
+                "description": "Fallback global user settings file when neither XDG_CONFIG_HOME nor Windows APPDATA is used."
+              },
+              {
+                "id": "xdg-user-settings",
+                "kind": "file",
+                "template": "${XDG_CONFIG_HOME}/gpt-pilot/config.json",
+                "description": "Global user settings file when XDG_CONFIG_HOME is explicitly set."
+              },
+              {
+                "id": "windows-user-settings",
+                "kind": "file",
+                "template": "${APPDATA}/GPT Pilot/config.json",
+                "platforms": [
+                  "win32"
+                ],
+                "description": "Roaming global user settings file on Windows when APPDATA is set."
+              }
+            ],
+            "sources": [
+              "https://github.com/Pythagora-io/gpt-pilot/blob/0.2.13/core/config/user_settings.py#L23-L79",
+              "https://github.com/Pythagora-io/gpt-pilot/blob/0.2.13/docs/TELEMETRY.md#L40-L44"
+            ],
+            "confidence": "source",
+            "notes": "Global telemetry/user settings shared across Pythagora and GPT Pilot integrations, not the checkout application configuration and intentionally not detection evidence. They can be created by the separate Pythagora editor integration. Upstream honors XDG_CONFIG_HOME only when it is explicitly set; the resolver supplies an XDG default, so the XDG support path is approximate."
+          },
+          "local": {
+            "status": "supported",
+            "paths": [
+              {
+                "id": "checkout-config",
+                "kind": "file",
+                "template": "${CWD}/config.json",
+                "description": "Checkout-relative application configuration created from example-config.json."
+              }
+            ],
+            "sources": [
+              "https://github.com/Pythagora-io/gpt-pilot/blob/0.2.13/README.md#L106-L120"
+            ],
+            "confidence": "official",
+            "notes": "Checkout-relative application configuration. It may contain provider API keys and endpoints; detection must not read or surface its contents. Because config.json is generic, it is intentionally not detection evidence."
+          }
+        },
+        "skills": {
+          "global": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          },
+          "local": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          }
+        },
+        "commands": {
+          "global": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          },
+          "local": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          }
+        },
+        "agents": {
+          "global": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          },
+          "local": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          }
+        },
+        "agentsSkills": {
+          "global": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          },
+          "local": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          }
+        }
+      },
+      "mcp": {
+        "status": "unknown",
+        "mcpJson": "unknown",
+        "global": {
+          "status": "unknown",
+          "paths": [],
+          "sources": [],
+          "confidence": "unknown"
+        },
+        "local": {
+          "status": "unknown",
+          "paths": [],
+          "sources": [],
+          "confidence": "unknown"
+        },
+        "sources": [],
+        "confidence": "unknown",
+        "notes": "A full-text search of the 0.2.13 source found no Model Context Protocol client surface, but absence of documentation is not enough evidence for unsupported status."
+      },
+      "acp": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown",
+        "notes": "A full-text search of the 0.2.13 source found no Agent Client Protocol surface, but absence of documentation is not enough evidence for unsupported status."
+      }
     }
   ]
 }
