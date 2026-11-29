@@ -15338,6 +15338,196 @@
       }
     },
     {
+      "id": "check-gpt-engineer-executable",
+      "operation": "checkHarness",
+      "input": "gpt-engineer",
+      "platforms": ["darwin", "linux"],
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": "${BIN}"
+      },
+      "setup": [
+        {
+          "type": "executable",
+          "path": "${BIN}/gpt-engineer",
+          "content": "#!/bin/sh\nexit 0\n"
+        }
+      ],
+      "expect": {
+        "key": "gpt-engineer",
+        "installed": true,
+        "executablePath": "${BIN}/gpt-engineer",
+        "matchedPathIds": []
+      }
+    },
+    {
+      "id": "check-gpt-engineer-alias-gpte-executable",
+      "operation": "checkHarness",
+      "input": "gpte",
+      "platforms": ["darwin", "linux"],
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": "${BIN}"
+      },
+      "setup": [
+        {
+          "type": "executable",
+          "path": "${BIN}/gpte",
+          "content": "#!/bin/sh\nexit 0\n"
+        }
+      ],
+      "expect": {
+        "key": "gpt-engineer",
+        "installed": true,
+        "executablePath": "${BIN}/gpte",
+        "matchedPathIds": []
+      }
+    },
+    {
+      "id": "check-gpt-engineer-file-selection",
+      "operation": "checkHarness",
+      "input": "gpt-engineer",
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": ""
+      },
+      "setup": [
+        {
+          "type": "file",
+          "path": "${CWD}/.gpteng/file_selection.toml",
+          "content": "[files]\n"
+        }
+      ],
+      "expect": {
+        "key": "gpt-engineer",
+        "installed": true,
+        "executablePath": null,
+        "matchedPathIds": ["project-file-selection"],
+        "pathAssertions": [
+          {
+            "id": "project-file-selection",
+            "path": "${CWD}/.gpteng/file_selection.toml",
+            "exists": true
+          },
+          {
+            "id": "project-memory",
+            "path": "${CWD}/.gpteng/memory",
+            "exists": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-gpt-engineer-memory",
+      "operation": "checkHarness",
+      "input": "gpt-engineer",
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": ""
+      },
+      "setup": [
+        {
+          "type": "dir",
+          "path": "${CWD}/.gpteng/memory"
+        }
+      ],
+      "expect": {
+        "key": "gpt-engineer",
+        "installed": true,
+        "executablePath": null,
+        "matchedPathIds": ["project-memory"],
+        "pathAssertions": [
+          {
+            "id": "project-file-selection",
+            "path": "${CWD}/.gpteng/file_selection.toml",
+            "exists": false
+          },
+          {
+            "id": "project-memory",
+            "path": "${CWD}/.gpteng/memory",
+            "exists": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-gpt-engineer-ignores-generic-project-files",
+      "operation": "checkHarness",
+      "input": "gpt-engineer",
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": "${BIN}"
+      },
+      "setup": [
+        {
+          "type": "file",
+          "path": "${CWD}/prompt",
+          "content": "Build an application.\n"
+        },
+        {
+          "type": "file",
+          "path": "${CWD}/.env",
+          "content": "OPENAI_API_KEY=example\n"
+        },
+        {
+          "type": "dir",
+          "path": "${CWD}/preprompts"
+        },
+        {
+          "type": "dir",
+          "path": "${CWD}/.gpteng"
+        },
+        {
+          "type": "file",
+          "path": "${CWD}/gpt-engineer.toml",
+          "content": ""
+        },
+        {
+          "type": "file",
+          "path": "${CWD}/.langchain.db",
+          "content": ""
+        },
+        {
+          "type": "file",
+          "path": "${CWD}/run.sh",
+          "content": "#!/bin/sh\n"
+        },
+        {
+          "type": "executable",
+          "path": "${BIN}/ge",
+          "content": "#!/bin/sh\nexit 0\n"
+        },
+        {
+          "type": "executable",
+          "path": "${BIN}/bench",
+          "content": "#!/bin/sh\nexit 0\n"
+        }
+      ],
+      "expect": {
+        "key": "gpt-engineer",
+        "installed": false,
+        "executablePath": null,
+        "matchedPathIds": [],
+        "pathAssertions": [
+          {
+            "id": "project-file-selection",
+            "path": "${CWD}/.gpteng/file_selection.toml",
+            "exists": false
+          },
+          {
+            "id": "project-memory",
+            "path": "${CWD}/.gpteng/memory",
+            "exists": false
+          }
+        ]
+      }
+    },
+    {
       "id": "resolve-template-claude-skills-default",
       "operation": "resolveHarnessTemplate",
       "input": "claude",
