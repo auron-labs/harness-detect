@@ -15338,6 +15338,211 @@
       }
     },
     {
+      "id": "check-maestro-reinamaccredy-alias-project-config",
+      "operation": "checkHarness",
+      "input": "ReinaMacCredy/maestro",
+      "platforms": ["darwin", "linux"],
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": ""
+      },
+      "setup": [
+        {
+          "type": "file",
+          "path": "${CWD}/.maestro/config",
+          "content": "{\"plugins\":[]}\n"
+        }
+      ],
+      "expect": {
+        "key": "maestro-reinamaccredy",
+        "installed": true,
+        "executablePath": null,
+        "matchedPathIds": ["project-config"],
+        "pathAssertions": [
+          {
+            "id": "project-config",
+            "path": "${CWD}/.maestro/config",
+            "exists": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-maestro-reinamaccredy-machine-config",
+      "operation": "checkHarness",
+      "input": "maestro-reinamaccredy",
+      "platforms": ["darwin", "linux"],
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": ""
+      },
+      "setup": [
+        {
+          "type": "file",
+          "path": "${HOME}/.maestro/config",
+          "content": "{\"plugins\":[]}\n"
+        }
+      ],
+      "expect": {
+        "key": "maestro-reinamaccredy",
+        "installed": true,
+        "executablePath": null,
+        "matchedPathIds": ["machine-config"],
+        "pathAssertions": [
+          {
+            "id": "machine-config",
+            "path": "${HOME}/.maestro/config",
+            "exists": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-maestro-reinamaccredy-machine-install-markers",
+      "operation": "checkHarness",
+      "input": "maestro-reinamaccredy",
+      "platforms": ["darwin", "linux"],
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": ""
+      },
+      "setup": [
+        {
+          "type": "file",
+          "path": "${HOME}/.maestro/source.json",
+          "content": "{\"path\":\"/opt/maestro-src\"}\n"
+        },
+        {
+          "type": "file",
+          "path": "${HOME}/.maestro/runtime/.maestro-install.json",
+          "content": "{\"commit\":\"0123456789012345678901234567890123456789\",\"installedAt\":\"2026-01-01T00:00:00.000Z\",\"version\":\"0.128.0\"}\n"
+        },
+        {
+          "type": "file",
+          "path": "${HOME}/maestro/registry",
+          "content": "/repo\n"
+        }
+      ],
+      "expect": {
+        "key": "maestro-reinamaccredy",
+        "installed": true,
+        "executablePath": null,
+        "matchedPathIds": [
+          "hub-registry",
+          "runtime-install-stamp",
+          "source-record"
+        ],
+        "pathAssertions": [
+          {
+            "id": "source-record",
+            "path": "${HOME}/.maestro/source.json",
+            "exists": true
+          },
+          {
+            "id": "runtime-install-stamp",
+            "path": "${HOME}/.maestro/runtime/.maestro-install.json",
+            "exists": true
+          },
+          {
+            "id": "hub-registry",
+            "path": "${HOME}/maestro/registry",
+            "exists": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-maestro-reinamaccredy-ignores-ambiguous-executable-and-skills",
+      "operation": "checkHarness",
+      "input": "maestro-reinamaccredy",
+      "platforms": ["darwin", "linux"],
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": "${BIN}"
+      },
+      "setup": [
+        {
+          "type": "executable",
+          "path": "${BIN}/maestro",
+          "content": "#!/bin/sh\nexit 0\n"
+        },
+        {
+          "type": "file",
+          "path": "${HOME}/.local/bin/maestro",
+          "content": "#!/usr/bin/env bun\n"
+        },
+        {
+          "type": "file",
+          "path": "${HOME}/maestro/WORKFLOW.md",
+          "content": "# workflow\n"
+        },
+        {
+          "type": "file",
+          "path": "${HOME}/maestro/skills/maestro-work/SKILL.md",
+          "content": "<!-- maestro-skill-version: 0123456789012345678901234567890123456789 -->\n"
+        }
+      ],
+      "expect": {
+        "key": "maestro-reinamaccredy",
+        "installed": false,
+        "executablePath": null,
+        "matchedPathIds": []
+      }
+    },
+    {
+      "id": "check-maestro-reinamaccredy-windows-markers-unsupported",
+      "operation": "checkHarness",
+      "input": "maestro-reinamaccredy",
+      "platforms": ["win32"],
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": "${BIN}"
+      },
+      "setup": [
+        {
+          "type": "file",
+          "path": "${CWD}/.maestro/config",
+          "content": "{\"plugins\":[]}\n"
+        },
+        {
+          "type": "file",
+          "path": "${HOME}/.maestro/config",
+          "content": "{\"plugins\":[]}\n"
+        },
+        {
+          "type": "file",
+          "path": "${HOME}/.maestro/source.json",
+          "content": "{\"path\":\"C:/maestro-src\"}\n"
+        },
+        {
+          "type": "file",
+          "path": "${HOME}/.maestro/runtime/.maestro-install.json",
+          "content": "{\"commit\":\"0123456789012345678901234567890123456789\",\"installedAt\":\"2026-01-01T00:00:00.000Z\",\"version\":\"0.128.0\"}\n"
+        },
+        {
+          "type": "file",
+          "path": "${HOME}/maestro/registry",
+          "content": "C:/repo\n"
+        },
+        {
+          "type": "executable",
+          "path": "${BIN}/maestro.exe",
+          "content": ""
+        }
+      ],
+      "expect": {
+        "key": "maestro-reinamaccredy",
+        "installed": false,
+        "executablePath": null,
+        "matchedPathIds": []
+      }
+    },
+    {
       "id": "resolve-template-claude-skills-default",
       "operation": "resolveHarnessTemplate",
       "input": "claude",

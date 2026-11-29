@@ -42778,6 +42778,298 @@
           }
         }
       }
+    },
+    {
+      "key": "maestro-reinamaccredy",
+      "name": "Maestro (ReinaMacCredy)",
+      "version": "0.128.0",
+      "aliases": [
+        "ReinaMacCredy/maestro"
+      ],
+      "executables": [],
+      "paths": [
+        {
+          "id": "project-config",
+          "kind": "file",
+          "template": "${CWD}/.maestro/config",
+          "platforms": [
+            "darwin",
+            "linux"
+          ],
+          "category": "project"
+        },
+        {
+          "id": "machine-config",
+          "kind": "file",
+          "template": "${HOME}/.maestro/config",
+          "platforms": [
+            "darwin",
+            "linux"
+          ],
+          "category": "config"
+        },
+        {
+          "id": "source-record",
+          "kind": "file",
+          "template": "${HOME}/.maestro/source.json",
+          "platforms": [
+            "darwin",
+            "linux"
+          ],
+          "category": "state"
+        },
+        {
+          "id": "runtime-install-stamp",
+          "kind": "file",
+          "template": "${HOME}/.maestro/runtime/.maestro-install.json",
+          "platforms": [
+            "darwin",
+            "linux"
+          ],
+          "category": "install"
+        },
+        {
+          "id": "hub-registry",
+          "kind": "file",
+          "template": "${HOME}/maestro/registry",
+          "platforms": [
+            "darwin",
+            "linux"
+          ],
+          "category": "state"
+        }
+      ],
+      "env": [
+        {
+          "name": "MAESTRO_READ_ONLY",
+          "description": "With value 1, enables fail-closed read-only mode."
+        },
+        {
+          "name": "MAESTRO_AUTO_UPDATE",
+          "description": "With value 0, suppresses the source/runtime drift advisory."
+        },
+        {
+          "name": "MAESTRO_SOURCE_DIR",
+          "description": "Installer-time override for the Maestro source checkout directory (default ~/.maestro/source)."
+        },
+        {
+          "name": "MAESTRO_REF",
+          "description": "Installer-time override for the branch or tag to install and follow."
+        }
+      ],
+      "sources": [
+        "https://github.com/ReinaMacCredy/maestro/blob/v0.128.0/package.json#L1-L6",
+        "https://github.com/ReinaMacCredy/maestro/blob/v0.128.0/README.md#L19-L45",
+        "https://github.com/ReinaMacCredy/maestro/blob/v0.128.0/scripts/install.sh#L23-L39",
+        "https://github.com/ReinaMacCredy/maestro/blob/v0.128.0/scripts/install.sh#L56-L97",
+        "https://github.com/ReinaMacCredy/maestro/blob/v0.128.0/site/src/content/docs/reference/configuration.md#L23-L64",
+        "https://github.com/ReinaMacCredy/maestro/blob/v0.128.0/src/kernel/loader.ts#L180-L184",
+        "https://github.com/ReinaMacCredy/maestro/blob/v0.128.0/src/plugins/install.ts#L238-L247",
+        "https://github.com/ReinaMacCredy/maestro/blob/v0.128.0/src/plugins/install.ts#L658-L680",
+        "https://github.com/ReinaMacCredy/maestro/blob/v0.128.0/src/plugins/install.ts#L734-L805",
+        "https://github.com/ReinaMacCredy/maestro/blob/v0.128.0/src/plugins/install.ts#L818-L848",
+        "https://github.com/ReinaMacCredy/maestro/blob/v0.128.0/src/plugins/install-stamp.ts#L4-L44",
+        "https://github.com/ReinaMacCredy/maestro/blob/v0.128.0/src/plugins/source-record.ts#L4-L42",
+        "https://github.com/ReinaMacCredy/maestro/blob/v0.128.0/src/plugins/skills.ts#L5-L13",
+        "https://github.com/ReinaMacCredy/maestro/blob/v0.128.0/src/plugins/skills.ts#L65-L120",
+        "https://github.com/ReinaMacCredy/maestro/blob/v0.128.0/src/plugins/mcp.ts#L32-L45",
+        "https://github.com/ReinaMacCredy/maestro/blob/v0.128.0/site/src/content/docs/guides/harness-integration.md#L30-L42"
+      ],
+      "installations": [
+        {
+          "method": "script",
+          "command": "curl -fsSL https://raw.githubusercontent.com/ReinaMacCredy/maestro/main/scripts/install.sh | sh",
+          "url": "https://github.com/ReinaMacCredy/maestro/blob/v0.128.0/README.md#L19-L35",
+          "platforms": [
+            "darwin",
+            "linux"
+          ],
+          "notes": "POSIX sh source installer. Requires git and Bun >=1.4.0; no native Windows matrix is verified. The generated ~/.local/bin/maestro shim has an ambiguous name and is not detection evidence."
+        },
+        {
+          "method": "manual",
+          "command": "bun bin/maestro.ts install",
+          "url": "https://github.com/ReinaMacCredy/maestro/blob/v0.128.0/README.md#L27-L35",
+          "platforms": [
+            "darwin",
+            "linux"
+          ],
+          "notes": "Run from a source checkout. Requires git and Bun >=1.4.0; no native Windows matrix is verified. This is a source-only installation, and the bare maestro executable name is shared by unrelated products."
+        }
+      ],
+      "acp": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
+      },
+      "mcp": {
+        "status": "unsupported",
+        "mcpJson": "unsupported",
+        "global": {
+          "status": "unknown",
+          "paths": [],
+          "sources": [],
+          "confidence": "unknown"
+        },
+        "local": {
+          "status": "unknown",
+          "paths": [],
+          "sources": [],
+          "confidence": "unknown"
+        },
+        "sources": [
+          "https://github.com/ReinaMacCredy/maestro/blob/v0.128.0/site/src/content/docs/guides/harness-integration.md#L35-L42",
+          "https://github.com/ReinaMacCredy/maestro/blob/v0.128.0/src/plugins/mcp.ts#L32-L45",
+          "https://github.com/ReinaMacCredy/maestro/blob/v0.128.0/src/plugins/mcp.ts#L92-L110"
+        ],
+        "confidence": "source",
+        "notes": "maestro mcp serve is a foreground stdio MCP server that delivers only initialize instructions and exposes no tools. No MCP client configuration or project .mcp.json reader is implemented."
+      },
+      "support": {
+        "config": {
+          "global": {
+            "status": "supported",
+            "paths": [
+              {
+                "id": "machine-config",
+                "kind": "file",
+                "template": "${HOME}/.maestro/config",
+                "platforms": [
+                  "darwin",
+                  "linux"
+                ]
+              }
+            ],
+            "sources": [
+              "https://github.com/ReinaMacCredy/maestro/blob/v0.128.0/site/src/content/docs/reference/configuration.md#L27-L29",
+              "https://github.com/ReinaMacCredy/maestro/blob/v0.128.0/src/kernel/loader.ts#L180-L184"
+            ],
+            "confidence": "official",
+            "notes": "Machine plugin policy layer. maestro install never writes it, and the repository layer wins for the same plugin."
+          },
+          "local": {
+            "status": "supported",
+            "paths": [
+              {
+                "id": "project-config",
+                "kind": "file",
+                "template": "${CWD}/.maestro/config",
+                "platforms": [
+                  "darwin",
+                  "linux"
+                ]
+              }
+            ],
+            "sources": [
+              "https://github.com/ReinaMacCredy/maestro/blob/v0.128.0/site/src/content/docs/reference/configuration.md#L8-L11",
+              "https://github.com/ReinaMacCredy/maestro/blob/v0.128.0/src/kernel/loader.ts#L180-L184",
+              "https://github.com/ReinaMacCredy/maestro/blob/v0.128.0/src/plugins/install.ts#L800-L801"
+            ],
+            "confidence": "official",
+            "notes": "Repository plugin policy written by maestro install. The static project template is anchored at the caller's working directory."
+          }
+        },
+        "skills": {
+          "global": {
+            "status": "supported",
+            "paths": [
+              {
+                "id": "managed-skills",
+                "kind": "dir",
+                "template": "${HOME}/maestro/skills",
+                "platforms": [
+                  "darwin",
+                  "linux"
+                ]
+              }
+            ],
+            "sources": [
+              "https://github.com/ReinaMacCredy/maestro/blob/v0.128.0/README.md#L37-L45",
+              "https://github.com/ReinaMacCredy/maestro/blob/v0.128.0/src/plugins/skills.ts#L5-L13",
+              "https://github.com/ReinaMacCredy/maestro/blob/v0.128.0/src/plugins/skills.ts#L67-L120"
+            ],
+            "confidence": "official",
+            "notes": "Fixed set of seven managed skills. The installer links them for Claude and Codex without overwriting unmanaged skills; this generic directory is not detection evidence."
+          },
+          "local": {
+            "status": "unsupported",
+            "paths": [],
+            "sources": [
+              "https://github.com/ReinaMacCredy/maestro/blob/v0.128.0/README.md#L16-L17",
+              "https://github.com/ReinaMacCredy/maestro/blob/v0.128.0/src/plugins/skills.ts#L5-L13",
+              "https://github.com/ReinaMacCredy/maestro/blob/v0.128.0/src/plugins/skills.ts#L67-L120"
+            ],
+            "confidence": "source",
+            "notes": "Maestro installs a fixed machine-level skill set and does not scan a project-local skills directory. Recipes can instruct agents to author harness-specific project skills, but Maestro does not load them itself."
+          }
+        },
+        "commands": {
+          "global": {
+            "status": "unsupported",
+            "paths": [],
+            "sources": [
+              "https://github.com/ReinaMacCredy/maestro/blob/v0.128.0/src/kernel/loader.ts#L15-L22",
+              "https://github.com/ReinaMacCredy/maestro/blob/v0.128.0/src/kernel/loader.ts#L80-L99",
+              "https://github.com/ReinaMacCredy/maestro/blob/v0.128.0/src/kernel/cli.ts#L174-L237"
+            ],
+            "confidence": "source",
+            "notes": "Commands are verbs registered in-process by built-in plugins; no user command file directory is loaded."
+          },
+          "local": {
+            "status": "unsupported",
+            "paths": [],
+            "sources": [
+              "https://github.com/ReinaMacCredy/maestro/blob/v0.128.0/src/kernel/loader.ts#L15-L22",
+              "https://github.com/ReinaMacCredy/maestro/blob/v0.128.0/src/kernel/loader.ts#L80-L99",
+              "https://github.com/ReinaMacCredy/maestro/blob/v0.128.0/src/kernel/cli.ts#L174-L237"
+            ],
+            "confidence": "source",
+            "notes": "Commands are verbs registered in-process by built-in plugins; no project command file directory is loaded."
+          }
+        },
+        "agents": {
+          "global": {
+            "status": "unsupported",
+            "paths": [],
+            "sources": [
+              "https://github.com/ReinaMacCredy/maestro/blob/v0.128.0/src/plugins/install.ts#L591-L598"
+            ],
+            "confidence": "source",
+            "notes": "The installer retires agent files written by earlier versions; current Maestro ships no sub-agent definitions."
+          },
+          "local": {
+            "status": "unsupported",
+            "paths": [],
+            "sources": [
+              "https://github.com/ReinaMacCredy/maestro/blob/v0.128.0/src/plugins/install.ts#L591-L598"
+            ],
+            "confidence": "source",
+            "notes": "The installer retires agent files written by earlier versions; current Maestro ships no project sub-agent definitions."
+          }
+        },
+        "agentsSkills": {
+          "global": {
+            "status": "unsupported",
+            "paths": [],
+            "sources": [
+              "https://github.com/ReinaMacCredy/maestro/blob/v0.128.0/src/plugins/skills.ts#L65-L120",
+              "https://github.com/ReinaMacCredy/maestro/blob/v0.128.0/README.md#L37-L45"
+            ],
+            "confidence": "source",
+            "notes": "The installer manages fixed skills under ~/maestro/skills and links them into Claude and Codex vendor directories. It treats ~/.agents/skills only as a legacy user-owned location and does not discover that shared directory by default."
+          },
+          "local": {
+            "status": "unsupported",
+            "paths": [],
+            "sources": [
+              "https://github.com/ReinaMacCredy/maestro/blob/v0.128.0/src/plugins/skills.ts#L5-L13",
+              "https://github.com/ReinaMacCredy/maestro/blob/v0.128.0/src/plugins/skills.ts#L67-L120"
+            ],
+            "confidence": "source",
+            "notes": "No project .agents/skills discovery is implemented; the fixed managed skill surface is machine-level."
+          }
+        }
+      }
     }
   ]
 }
