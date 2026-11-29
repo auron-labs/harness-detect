@@ -466,6 +466,75 @@ test("path-only match makes harness installed", () => {
   }
 });
 
+test("shared crush paths resolve but do not count as installation evidence", () => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "harness-test-"));
+
+  try {
+    const home = path.join(tmp, "home");
+    const cwd = path.join(tmp, "project");
+    fs.mkdirSync(path.join(home, ".claude", "skills"), { recursive: true });
+    fs.mkdirSync(path.join(cwd, ".cursor", "skills"), { recursive: true });
+
+    const result = checkHarness("crush", {
+      cwd,
+      env: { HOME: home, PATH: "" },
+    });
+
+    assert.equal(result.installed, false);
+    assert.equal(result.executablePath, null);
+    assert.deepEqual(result.matchedPaths, []);
+    assert.deepEqual(result.reasons, []);
+
+    for (const id of ["global-claude-skills", "project-cursor-skills"]) {
+      const entry = result.paths.find((candidate) => candidate.id === id);
+      assert.ok(entry, `missing ${id}`);
+      assert.equal(entry.exists, true);
+      assert.equal(entry.shared, true);
+    }
+
+    assert.ok(
+      !detectInstalledHarnesses({
+        cwd,
+        env: { HOME: home, PATH: "" },
+      }).some((entry) => entry.key === "crush"),
+      "shared paths must not make crush appear in detectInstalledHarnesses"
+    );
+  } finally {
+    fs.rmSync(tmp, { force: true, recursive: true });
+  }
+});
+
+test("shared .agents skills paths resolve but do not count as installation evidence", () => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "harness-test-"));
+
+  try {
+    const home = path.join(tmp, "home");
+    const cwd = path.join(tmp, "project");
+    fs.mkdirSync(path.join(home, ".agents", "skills"), { recursive: true });
+    fs.mkdirSync(cwd, { recursive: true });
+
+    const result = checkHarness("codex", {
+      cwd,
+      env: { HOME: home, PATH: "" },
+    });
+
+    assert.equal(result.installed, false);
+    assert.equal(result.executablePath, null);
+    assert.deepEqual(result.matchedPaths, []);
+    assert.deepEqual(result.reasons, []);
+
+    const entry = result.paths.find(
+      (candidate) => candidate.id === "global-agents-skills"
+    );
+
+    assert.ok(entry, "missing global-agents-skills");
+    assert.equal(entry.exists, true);
+    assert.equal(entry.shared, true);
+  } finally {
+    fs.rmSync(tmp, { force: true, recursive: true });
+  }
+});
+
 test("executable match makes harness installed", () => {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "harness-test-"));
 
