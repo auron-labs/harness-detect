@@ -42778,6 +42778,294 @@
           }
         }
       }
+    },
+    {
+      "key": "babyagi",
+      "name": "BabyAGI",
+      "version": "0.1.4",
+      "aliases": [
+        "yoheinakajima/babyagi"
+      ],
+      "executables": [],
+      "paths": [
+        {
+          "id": "functionz-local-db-source",
+          "category": "install",
+          "kind": "file",
+          "template": "${CWD}/babyagi/functionz/db/local_db.py"
+        },
+        {
+          "id": "functionz-database",
+          "category": "state",
+          "kind": "file",
+          "template": "${CWD}/funztionz.db"
+        }
+      ],
+      "env": [],
+      "sources": [
+        "https://github.com/yoheinakajima/babyagi/blob/fa8930ebe72a82e5ad57b356e7cbec96290e5bb2/README.md",
+        "https://github.com/yoheinakajima/babyagi/blob/fa8930ebe72a82e5ad57b356e7cbec96290e5bb2/babyagi/functionz/db/local_db.py",
+        "https://pypi.org/project/babyagi/0.1.4/",
+        "https://files.pythonhosted.org/packages/b7/4b/1c1ee1561130e6b3fb5e97f08704543959d7d0c55ca1c3bd2ad51bc10dc4/babyagi-0.1.4-py3-none-any.whl"
+      ],
+      "installations": [
+        {
+          "method": "pip",
+          "package": "babyagi",
+          "command": "pip install babyagi",
+          "url": "https://github.com/yoheinakajima/babyagi/blob/fa8930ebe72a82e5ad57b356e7cbec96290e5bb2/README.md",
+          "notes": "Verified against PyPI babyagi 0.1.4. The 0.1.4 wheel declares the console script babyagi = babyagi.main:main but omits babyagi/main.py, so the generated shim is broken and executables intentionally remains empty."
+        }
+      ],
+      "support": {
+        "config": {
+          "global": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          },
+          "local": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          }
+        },
+        "skills": {
+          "global": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          },
+          "local": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          }
+        },
+        "commands": {
+          "global": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          },
+          "local": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          }
+        },
+        "agents": {
+          "global": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          },
+          "local": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          }
+        },
+        "agentsSkills": {
+          "global": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          },
+          "local": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          }
+        }
+      },
+      "acp": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
+      },
+      "mcp": {
+        "status": "unknown",
+        "mcpJson": "unknown",
+        "global": {
+          "status": "unknown",
+          "paths": [],
+          "sources": [],
+          "confidence": "unknown"
+        },
+        "local": {
+          "status": "unknown",
+          "paths": [],
+          "sources": [],
+          "confidence": "unknown"
+        },
+        "sources": [],
+        "confidence": "unknown"
+      }
+    },
+    {
+      "key": "babyagi-archive",
+      "name": "BabyAGI Archive",
+      "version": "unknown",
+      "aliases": [
+        "yoheinakajima/babyagi_archive"
+      ],
+      "executables": [],
+      "paths": [
+        {
+          "id": "task-loop-script",
+          "category": "install",
+          "kind": "file",
+          "template": "${CWD}/babyagi.py"
+        }
+      ],
+      "env": [
+        {
+          "name": "OBJECTIVE",
+          "description": "Sets the objective the archived task-loop agent plans tasks around."
+        },
+        {
+          "name": "INITIAL_TASK",
+          "description": "Sets the initial task; FIRST_TASK is a legacy fallback."
+        },
+        {
+          "name": "RESULTS_STORE_NAME",
+          "description": "Names the results store collection; TABLE_NAME is a legacy fallback."
+        },
+        {
+          "name": "INSTANCE_NAME",
+          "description": "Names the archived BabyAGI instance; BABY_NAME is a legacy fallback."
+        }
+      ],
+      "sources": [
+        "https://github.com/yoheinakajima/babyagi_archive/blob/e8726e3f83b81e51bdbfebf6df6ab034d52e58ec/README.md",
+        "https://github.com/yoheinakajima/babyagi_archive/blob/e8726e3f83b81e51bdbfebf6df6ab034d52e58ec/babyagi.py",
+        "https://github.com/yoheinakajima/babyagi_archive/blob/e8726e3f83b81e51bdbfebf6df6ab034d52e58ec/.env.example"
+      ],
+      "installations": [
+        {
+          "method": "manual",
+          "command": "git clone https://github.com/yoheinakajima/babyagi_archive.git && cd babyagi_archive && pip install -r requirements.txt && cp .env.example .env",
+          "url": "https://github.com/yoheinakajima/babyagi_archive/blob/e8726e3f83b81e51bdbfebf6df6ab034d52e58ec/README.md",
+          "notes": "Edit .env with the objective, initial task, results-store name, instance name, and model credentials, then run python babyagi.py. The archived upstream publishes no release."
+        }
+      ],
+      "support": {
+        "config": {
+          "global": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          },
+          "local": {
+            "status": "supported",
+            "paths": [
+              {
+                "id": "env-file",
+                "kind": "file",
+                "template": "${CWD}/.env",
+                "description": "Checkout-local environment file loaded by the archived task-loop script."
+              }
+            ],
+            "sources": [
+              "https://github.com/yoheinakajima/babyagi_archive/blob/e8726e3f83b81e51bdbfebf6df6ab034d52e58ec/babyagi.py",
+              "https://github.com/yoheinakajima/babyagi_archive/blob/e8726e3f83b81e51bdbfebf6df6ab034d52e58ec/.env.example"
+            ],
+            "confidence": "source",
+            "notes": "Descriptive configuration metadata only: .env is a generic filename shared by many tools and is deliberately not detection evidence."
+          }
+        },
+        "skills": {
+          "global": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          },
+          "local": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          }
+        },
+        "commands": {
+          "global": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          },
+          "local": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          }
+        },
+        "agents": {
+          "global": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          },
+          "local": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          }
+        },
+        "agentsSkills": {
+          "global": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          },
+          "local": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          }
+        }
+      },
+      "acp": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
+      },
+      "mcp": {
+        "status": "unknown",
+        "mcpJson": "unknown",
+        "global": {
+          "status": "unknown",
+          "paths": [],
+          "sources": [],
+          "confidence": "unknown"
+        },
+        "local": {
+          "status": "unknown",
+          "paths": [],
+          "sources": [],
+          "confidence": "unknown"
+        },
+        "sources": [],
+        "confidence": "unknown"
+      }
     }
   ]
 }

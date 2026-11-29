@@ -626,7 +626,7 @@ const require = createRequire(import.meta.url);
 const harnesses = require("@auron-labs/harness-detect/data");
 
 console.log(harnesses.version);
-console.log(harnesses.harnesses.length);  // 147
+console.log(harnesses.harnesses.length);  // 149
 ```
 
 <!-- /automd -->
