@@ -15443,6 +15443,273 @@
       "expect": {
         "error": "Unknown harness: not-a-harness"
       }
+    },
+    {
+      "id": "check-autogpt-classic-workspace-permissions",
+      "operation": "checkHarness",
+      "input": "autogpt-classic",
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": ""
+      },
+      "setup": [
+        {
+          "type": "file",
+          "path": "${CWD}/.autogpt/autogpt.yaml",
+          "content": "allow: []\n"
+        }
+      ],
+      "expect": {
+        "key": "autogpt-classic",
+        "installed": true,
+        "executablePath": null,
+        "matchedPathIds": ["workspace-permissions"],
+        "pathAssertions": [
+          {
+            "id": "workspace-permissions",
+            "path": "${CWD}/.autogpt/autogpt.yaml",
+            "exists": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-autogpt-classic-agents-state",
+      "operation": "checkHarness",
+      "input": "autogpt-classic",
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": ""
+      },
+      "setup": [
+        {
+          "type": "dir",
+          "path": "${CWD}/.autogpt/agents"
+        }
+      ],
+      "expect": {
+        "key": "autogpt-classic",
+        "installed": true,
+        "executablePath": null,
+        "matchedPathIds": ["agents-state"],
+        "pathAssertions": [
+          {
+            "id": "agents-state",
+            "path": "${CWD}/.autogpt/agents",
+            "exists": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-autogpt-classic-agent-protocol-db",
+      "operation": "checkHarness",
+      "input": "autogpt-classic",
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": ""
+      },
+      "setup": [
+        {
+          "type": "file",
+          "path": "${CWD}/.autogpt/ap_server.db",
+          "content": ""
+        }
+      ],
+      "expect": {
+        "key": "autogpt-classic",
+        "installed": true,
+        "executablePath": null,
+        "matchedPathIds": ["agent-protocol-db"],
+        "pathAssertions": [
+          {
+            "id": "agent-protocol-db",
+            "path": "${CWD}/.autogpt/ap_server.db",
+            "exists": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-autogpt-classic-user-env",
+      "operation": "checkHarness",
+      "input": "autogpt-classic",
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": ""
+      },
+      "setup": [
+        {
+          "type": "file",
+          "path": "${HOME}/.autogpt/.env",
+          "content": "OPENAI_API_KEY=example\n"
+        }
+      ],
+      "expect": {
+        "key": "autogpt-classic",
+        "installed": true,
+        "executablePath": null,
+        "matchedPathIds": ["user-env"],
+        "pathAssertions": [
+          {
+            "id": "user-env",
+            "path": "${HOME}/.autogpt/.env",
+            "exists": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-autogpt-classic-xdg-user-env",
+      "operation": "checkHarness",
+      "input": "autogpt-classic",
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": ""
+      },
+      "setup": [
+        {
+          "type": "file",
+          "path": "${HOME}/.config/autogpt/.env",
+          "content": "OPENAI_API_KEY=example\n"
+        }
+      ],
+      "expect": {
+        "key": "autogpt-classic",
+        "installed": true,
+        "executablePath": null,
+        "matchedPathIds": ["xdg-user-env"],
+        "pathAssertions": [
+          {
+            "id": "xdg-user-env",
+            "path": "${HOME}/.config/autogpt/.env",
+            "exists": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-autogpt-classic-bare-env-and-root-do-not-install",
+      "operation": "checkHarness",
+      "input": "autogpt-classic",
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": ""
+      },
+      "setup": [
+        {
+          "type": "file",
+          "path": "${CWD}/.env",
+          "content": "OPENAI_API_KEY=example\n"
+        },
+        {
+          "type": "dir",
+          "path": "${CWD}/.autogpt"
+        }
+      ],
+      "expect": {
+        "key": "autogpt-classic",
+        "installed": false,
+        "executablePath": null,
+        "matchedPathIds": []
+      }
+    },
+    {
+      "id": "check-autogpt-classic-pypi-config-does-not-install",
+      "operation": "checkHarness",
+      "input": "autogpt-classic",
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": ""
+      },
+      "setup": [
+        {
+          "type": "file",
+          "path": "${CWD}/.autogpt/config.toml",
+          "content": "# unrelated PyPI autogpt package\n"
+        }
+      ],
+      "expect": {
+        "key": "autogpt-classic",
+        "installed": false,
+        "executablePath": null,
+        "matchedPathIds": []
+      }
+    },
+    {
+      "id": "check-autogpt-classic-generic-executables-do-not-install",
+      "operation": "checkHarness",
+      "platforms": ["darwin", "linux"],
+      "input": "autogpt-classic",
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": "${BIN}"
+      },
+      "setup": [
+        {
+          "type": "executable",
+          "path": "${BIN}/autogpt",
+          "content": "#!/bin/sh\nexit 0\n"
+        },
+        {
+          "type": "executable",
+          "path": "${BIN}/serve",
+          "content": "#!/bin/sh\nexit 0\n"
+        },
+        {
+          "type": "executable",
+          "path": "${BIN}/direct-benchmark",
+          "content": "#!/bin/sh\nexit 0\n"
+        }
+      ],
+      "expect": {
+        "key": "autogpt-classic",
+        "installed": false,
+        "executablePath": null,
+        "matchedPathIds": []
+      }
+    },
+    {
+      "id": "check-autogpt-classic-auto-gpt-alias",
+      "operation": "checkHarness",
+      "input": "auto-gpt",
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": ""
+      },
+      "setup": [],
+      "expect": {
+        "key": "autogpt-classic",
+        "installed": false,
+        "executablePath": null,
+        "matchedPathIds": []
+      }
+    },
+    {
+      "id": "check-autogpt-classic-upstream-alias",
+      "operation": "checkHarness",
+      "input": "Significant-Gravitas/AutoGPT",
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": ""
+      },
+      "setup": [],
+      "expect": {
+        "key": "autogpt-classic",
+        "installed": false,
+        "executablePath": null,
+        "matchedPathIds": []
+      }
     }
   ]
 }
