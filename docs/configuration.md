@@ -55,7 +55,7 @@ A machine-checked JSON Schema (draft 2020-12) is published at `packages/data/har
 | `version` | string | yes | Upstream product version the entry's data was last verified against (for example `0.169.0`), or `unknown` when upstream publishes none. Descriptive only; refresh it whenever the entry is re-verified. |
 | `aliases` | string[] | yes | Alternative lookup names (e.g. `"claude"` for `claude-code`). May be empty. |
 | `executables` | string[] | yes | Executable names to search for on `PATH`. May be empty (path-only detection). |
-| `paths` | object[] | yes | Path templates to check. May be empty (executable-only detection). |
+| `paths` | object[] | yes | Path templates to check. May be empty (executable-only detection). Entries can be marked `shared` when they are read/discovery locations rather than owned installation evidence. |
 | `roots` | object[] | no | Derived template variables resolved before paths. |
 | `env` | object[] | yes | Documented environment variables. May be empty. |
 | `sources` | string[] | yes | Evidence URLs for the path/executable rules. |
@@ -234,7 +234,10 @@ Raw registry accessors, harness-list APIs, and detection results that embed a fu
 | `category` | string | yes | One of: `install`, `config`, `state`, `cache`, `project`. |
 | `kind` | string | yes | `"file"` or `"dir"`. Determines whether `fs.stat` checks file or directory. |
 | `template` | string | yes | Path template with `${...}` placeholders. |
+| `shared` | boolean | no | `true` means the harness reads or discovers this location but does not own it. Existing shared paths are resolved and returned in `paths`, but they are excluded from `matchedPaths`/`reasons` and do not count as installation evidence. Omit or use `false` for owned evidence. |
 | `platforms` | string[] | no | Restrict to platforms (e.g. `["darwin"]`). Omit for all platforms. |
+
+Use `shared` for intentional detection entries such as the vendor-neutral `.agents` tree, another product's skills directory, or bare shared files like `AGENTS.md`. Prefer `support` or `mcp` metadata instead of `paths[]` when the location is useful only as feature metadata. Validation permits the same detection template in multiple harnesses only when at most one harness leaves it unshared.
 
 ### Root definition fields (`roots[]`)
 
@@ -607,7 +610,7 @@ const result = checkHarness("codex", {
 
 console.log(result.installed); // boolean
 console.log(result.executablePath); // string | null
-console.log(result.matchedPaths); // array of matched paths
+console.log(result.matchedPaths); // array of matched non-shared evidence paths
 console.log(result.reasons); // e.g. ["executable:codex", "config:config"]
 ```
 

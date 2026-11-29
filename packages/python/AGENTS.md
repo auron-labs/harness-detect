@@ -58,7 +58,7 @@ There is no root `pyproject.toml`; always `cd` into `packages/python` first.
   - `detect_harnesses(options=None)`
   - `detect_installed_harnesses(options=None)`
 - Raw-registry APIs, `list_harnesses()`, and detection results that embed a full harness definition now expose required `support` metadata wherever they expose registry harness entries.
-- `support` is descriptive only. Detection still depends on executable matches and existing resolved `paths[]` entries.
+- `support` is descriptive only. Detection still depends on executable matches and existing resolved `paths[]` entries that are not marked `shared: true`.
 - The repo is still unpublished, so prefer a clean aligned API/schema over compatibility-only layers. Keep registry `version: 1` unless internal tooling truly requires a bump.
 
 ## Matrix Editing
@@ -79,7 +79,7 @@ See [../../docs/maintainers.md](../../docs/maintainers.md) for the registry edit
 - `packages/data/harnesses.json` is the canonical registry, but the Python package bundles `src/harness_detect/data/harnesses.json` and reads it at load time via `importlib.resources`; keep that copy, plus the TypeScript, Go, and Rust copies, byte-for-byte aligned after registry edits. The `test_bundled_data_matches_shared_file` test asserts this.
 - The registry uses Node.js platform names (`darwin`, `linux`, `win32`). `_current_platform()` in `__init__.py` maps `sys.platform` to this convention.
 - The package uses `importlib.resources` to locate the bundled JSON, so the `data/harnesses.json` file must be included in the wheel build (handled by the `force-include` config in `pyproject.toml`).
-- Detection is intentionally evidence-based: a harness can count as installed from either an executable match or existing config/state paths.
+- Detection is intentionally evidence-based: a harness can count as installed from either an executable match or existing owned config/state paths. Existing `shared: true` paths stay in `paths` but do not enter `matched_paths` or `reasons`.
 
 ## Finding ACP metadata
 
