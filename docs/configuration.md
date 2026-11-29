@@ -472,6 +472,11 @@ The following table lists harness-specific env vars that affect path resolution 
 | `omnigent` | `OMNIGENT_DATA_DIR` | `OMNIGENT_DATA_ROOT` | `${HOME}/.omnigent` |
 | `open-design` | `OD_DATA_DIR` | `OPEN_DESIGN_SOURCE_DATA` | `${CWD}/.od` |
 | `open-design` | `APPDATA` | `OPEN_DESIGN_APPDATA` | `${USERPROFILE}/AppData/Roaming` |
+| `openagentrelay` | `PIPX_HOME` | `OPENAGENTRELAY_PIPX_LINUX_HOME` | `${XDG_DATA_HOME}/pipx` |
+| `openagentrelay` | `PIPX_HOME` | `OPENAGENTRELAY_PIPX_MACOS_HOME` | `${HOME}/Library/Application Support/pipx` |
+| `openagentrelay` | `LOCALAPPDATA` | `OPENAGENTRELAY_PIPX_WINDOWS_LOCALAPPDATA` | `${USERPROFILE}/AppData/Local` |
+| `openagentrelay` | `PIPX_HOME` | `OPENAGENTRELAY_PIPX_WINDOWS_HOME` | `${OPENAGENTRELAY_PIPX_WINDOWS_LOCALAPPDATA}/pipx/pipx` |
+| `openagentrelay` | `XDG_DATA_HOME` | `OPENAGENTRELAY_PIPX_MACOS_XDG_DATA_HOME` | (empty — path resolves to null) |
 | `openagents-coder` | `OPENAGENTS_HOME` | `OPENAGENTS_INSTALL_HOME` | `${HOME}/.openagents` |
 | `openagents-coder` | `USERPROFILE` | `OPENAGENTS_WINDOWS_USER_HOME` | `${HOME}` |
 | `openagents-coder` | `OPENAGENTS_HOME` | `OPENAGENTS_WINDOWS_INSTALL_HOME` | `${OPENAGENTS_WINDOWS_USER_HOME}/.openagents` |
@@ -626,7 +631,7 @@ const require = createRequire(import.meta.url);
 const harnesses = require("@auron-labs/harness-detect/data");
 
 console.log(harnesses.version);
-console.log(harnesses.harnesses.length);  // 147
+console.log(harnesses.harnesses.length);  // 148
 ```
 
 <!-- /automd -->
