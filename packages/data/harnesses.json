@@ -42778,6 +42778,227 @@
           }
         }
       }
+    },
+    {
+      "key": "nanocode",
+      "name": "Nanocode",
+      "version": "unknown",
+      "aliases": [
+        "nanocode-project/nanocode"
+      ],
+      "executables": [],
+      "paths": [
+        {
+          "id": "global-config",
+          "category": "config",
+          "kind": "file",
+          "template": "${HOME}/.nanocode/nanocode.json"
+        },
+        {
+          "id": "project-config",
+          "category": "project",
+          "kind": "file",
+          "template": "${CWD}/nanocode.json"
+        }
+      ],
+      "env": [
+        {
+          "name": "ANTHROPIC_API_KEY",
+          "description": "Anthropic API key used for provider authentication; generic provider configuration, not Nanocode identity evidence."
+        },
+        {
+          "name": "ANTHROPIC_AUTH_TOKEN",
+          "description": "Bearer token for Anthropic-compatible providers; generic provider configuration, not Nanocode identity evidence."
+        },
+        {
+          "name": "ANTHROPIC_BASE_URL",
+          "description": "Base URL for Anthropic-compatible providers; generic provider configuration, not Nanocode identity evidence."
+        },
+        {
+          "name": "ANTHROPIC_MODEL",
+          "description": "Provider model override; generic provider configuration, not Nanocode identity evidence."
+        },
+        {
+          "name": "NANOCODE_MODEL",
+          "description": "Nanocode-specific model override, taking precedence over ANTHROPIC_MODEL."
+        },
+        {
+          "name": "NANOCODE_MAX_TOKENS",
+          "description": "Maximum tokens per response."
+        },
+        {
+          "name": "NANOCODE_MAX_TURNS",
+          "description": "Maximum agentic loop turns per interaction."
+        }
+      ],
+      "sources": [
+        "https://github.com/nanocode-project/nanocode/blob/995e0413444886a1154be45e8f641031a57a88d7/README.md#L43-L49",
+        "https://github.com/nanocode-project/nanocode/blob/995e0413444886a1154be45e8f641031a57a88d7/README.md#L86-L135",
+        "https://github.com/nanocode-project/nanocode/blob/995e0413444886a1154be45e8f641031a57a88d7/README.md#L18-L28",
+        "https://github.com/nanocode-project/nanocode/blob/995e0413444886a1154be45e8f641031a57a88d7/pyproject.toml#L6-L30",
+        "https://github.com/nanocode-project/nanocode/blob/995e0413444886a1154be45e8f641031a57a88d7/src/nanocode/__main__.py",
+        "https://github.com/nanocode-project/nanocode/blob/995e0413444886a1154be45e8f641031a57a88d7/src/nanocode/nanocode_config.py#L35-L42",
+        "https://github.com/nanocode-project/nanocode/blob/995e0413444886a1154be45e8f641031a57a88d7/src/nanocode/nanocode_config.py#L173-L210",
+        "https://github.com/nanocode-project/nanocode/blob/995e0413444886a1154be45e8f641031a57a88d7/src/nanocode/config.py#L8-L14",
+        "https://github.com/nanocode-project/nanocode/blob/995e0413444886a1154be45e8f641031a57a88d7/src/nanocode/config.py#L118-L130",
+        "https://github.com/nanocode-project/nanocode/blob/995e0413444886a1154be45e8f641031a57a88d7/src/nanocode/main.py#L68-L99",
+        "https://github.com/nanocode-project/nanocode/blob/995e0413444886a1154be45e8f641031a57a88d7/src/nanocode/main.py#L120-L159",
+        "https://github.com/nanocode-project/nanocode/blob/995e0413444886a1154be45e8f641031a57a88d7/src/nanocode/utils.py#L242-L276",
+        "https://github.com/nanocode-project/nanocode/blob/995e0413444886a1154be45e8f641031a57a88d7/src/nanocode/ui.py#L317-L384",
+        "https://github.com/nanocode-project/nanocode/blob/995e0413444886a1154be45e8f641031a57a88d7/src/nanocode/tools/__init__.py#L27-L55",
+        "https://github.com/nanocode-project/nanocode/blob/995e0413444886a1154be45e8f641031a57a88d7/src/nanocode/tools/sub_agent_tool.py#L32-L95",
+        "https://github.com/nanocode-project/nanocode/blob/995e0413444886a1154be45e8f641031a57a88d7/src/nanocode/__init__.py#L30",
+        "https://nanocode.xyz/docs/guides/cli",
+        "https://pypi.org/project/nanocode-cli/"
+      ],
+      "installations": [
+        {
+          "method": "manual",
+          "command": "git clone https://github.com/nanocode-project/nanocode.git && cd nanocode && pip install -e .",
+          "url": "https://github.com/nanocode-project/nanocode/blob/995e0413444886a1154be45e8f641031a57a88d7/README.md#L43-L49",
+          "notes": "Requires Python >=3.11. No public PyPI distribution, GitHub release, or tag was verified; pyproject.toml and the committed wheel say 0.1.0 while src/nanocode/__init__.py reports 0.4.0. The bare nanocode executable is not used for detection because nanocodexyz/nanocode and the former hit9 nanocode-cli project also install or installed a nanocode executable and use ~/.nanocode."
+        }
+      ],
+      "support": {
+        "config": {
+          "global": {
+            "status": "supported",
+            "paths": [
+              {
+                "id": "global-config",
+                "kind": "file",
+                "template": "${HOME}/.nanocode/nanocode.json"
+              }
+            ],
+            "sources": [
+              "https://github.com/nanocode-project/nanocode/blob/995e0413444886a1154be45e8f641031a57a88d7/README.md#L86-L135",
+              "https://github.com/nanocode-project/nanocode/blob/995e0413444886a1154be45e8f641031a57a88d7/src/nanocode/nanocode_config.py#L35-L42"
+            ],
+            "confidence": "official",
+            "notes": "nanocode.json can contain credentials; detection is existence-only and does not read file contents."
+          },
+          "local": {
+            "status": "supported",
+            "paths": [
+              {
+                "id": "project-config",
+                "kind": "file",
+                "template": "${CWD}/nanocode.json"
+              },
+              {
+                "id": "project-agents-md",
+                "kind": "file",
+                "template": "${CWD}/AGENTS.md",
+                "description": "Memory/prompt customization file; upstream also walks ancestor directories."
+              }
+            ],
+            "sources": [
+              "https://github.com/nanocode-project/nanocode/blob/995e0413444886a1154be45e8f641031a57a88d7/README.md#L86-L135",
+              "https://github.com/nanocode-project/nanocode/blob/995e0413444886a1154be45e8f641031a57a88d7/src/nanocode/nanocode_config.py#L173-L210",
+              "https://github.com/nanocode-project/nanocode/blob/995e0413444886a1154be45e8f641031a57a88d7/src/nanocode/utils.py#L242-L276"
+            ],
+            "confidence": "source",
+            "notes": "NanocodeConfig.load checks only the selected working directory for nanocode.json; no ancestor traversal is used for that file. Separately, load_agents_md walks ancestors collecting AGENTS.md memory files. AGENTS.md is shared support metadata only and is not detection evidence."
+          }
+        },
+        "skills": {
+          "global": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown",
+            "notes": "No configurable skills file or directory was verified; the fixed built-in tool registry does not establish skill support."
+          },
+          "local": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown",
+            "notes": "No configurable skills file or directory was verified; the fixed built-in tool registry does not establish skill support."
+          }
+        },
+        "commands": {
+          "global": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown",
+            "notes": "Built-in REPL slash commands are fixed in ui.py; no configurable command directory was verified."
+          },
+          "local": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown",
+            "notes": "Built-in REPL slash commands are fixed in ui.py; no configurable command directory was verified."
+          }
+        },
+        "agents": {
+          "global": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown",
+            "notes": "The fixed Task tool has built-in explore, task, and general-purpose subagent types; no configurable agent file or directory was verified."
+          },
+          "local": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown",
+            "notes": "The fixed Task tool has built-in explore, task, and general-purpose subagent types; no configurable agent file or directory was verified."
+          }
+        },
+        "agentsSkills": {
+          "global": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown",
+            "notes": "Discovery of the shared .agents/skills directory was not verified."
+          },
+          "local": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown",
+            "notes": "Discovery of the shared .agents/skills directory was not verified."
+          }
+        }
+      },
+      "acp": {
+        "status": "unknown",
+        "sources": [
+          "https://github.com/nanocode-project/nanocode/blob/995e0413444886a1154be45e8f641031a57a88d7/README.md#L18-L28",
+          "https://github.com/nanocode-project/nanocode/blob/995e0413444886a1154be45e8f641031a57a88d7/src/nanocode/main.py#L68-L99",
+          "https://github.com/nanocode-project/nanocode/blob/995e0413444886a1154be45e8f641031a57a88d7/src/nanocode/tools/__init__.py#L27-L55"
+        ],
+        "confidence": "source",
+        "notes": "Checked the README, CLI entry point, and fixed tool registry at commit 995e0413444886a1154be45e8f641031a57a88d7; no agent-side ACP launch or adapter was established. Absence of evidence is not treated as unsupported."
+      },
+      "mcp": {
+        "status": "unknown",
+        "mcpJson": "unknown",
+        "global": {
+          "status": "unknown",
+          "paths": [],
+          "sources": [],
+          "confidence": "unknown"
+        },
+        "local": {
+          "status": "unknown",
+          "paths": [],
+          "sources": [],
+          "confidence": "unknown"
+        },
+        "sources": [
+          "https://github.com/nanocode-project/nanocode/blob/995e0413444886a1154be45e8f641031a57a88d7/src/nanocode/nanocode_config.py#L173-L210",
+          "https://github.com/nanocode-project/nanocode/blob/995e0413444886a1154be45e8f641031a57a88d7/src/nanocode/config.py#L8-L14",
+          "https://github.com/nanocode-project/nanocode/blob/995e0413444886a1154be45e8f641031a57a88d7/src/nanocode/tools/__init__.py#L27-L55"
+        ],
+        "confidence": "unknown",
+        "notes": "Checked the fixed tool registry and configuration implementation at commit 995e0413444886a1154be45e8f641031a57a88d7; no MCP client surface was found. Because this conclusion is absence-based, the entry remains unknown rather than unsupported."
+      }
     }
   ]
 }
