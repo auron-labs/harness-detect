@@ -15443,6 +15443,333 @@
       "expect": {
         "error": "Unknown harness: not-a-harness"
       }
+    },
+    {
+      "id": "check-alias-ouroboros-razzant-default-settings",
+      "operation": "checkHarness",
+      "input": "razzant/ouroboros",
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": ""
+      },
+      "setup": [
+        {
+          "type": "file",
+          "path": "${HOME}/Ouroboros/data/settings.json",
+          "content": "{}\n"
+        }
+      ],
+      "expect": {
+        "key": "ouroboros-razzant",
+        "installed": true,
+        "executablePath": null,
+        "matchedPathIds": ["settings-file"],
+        "pathAssertions": [
+          {
+            "id": "settings-file",
+            "path": "${HOME}/Ouroboros/data/settings.json",
+            "exists": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-executable-ouroboros-razzant-web",
+      "operation": "checkHarness",
+      "input": "ouroboros-razzant",
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": "${BIN}"
+      },
+      "setup": [
+        {
+          "type": "executable",
+          "path": "${BIN}/ouroboros-web",
+          "content": "#!/bin/sh\nexit 0\n"
+        }
+      ],
+      "expect": {
+        "key": "ouroboros-razzant",
+        "installed": true,
+        "executablePath": "${BIN}/ouroboros-web"
+      }
+    },
+    {
+      "id": "check-bare-ouroboros-and-shared-files-do-not-detect-razzant",
+      "operation": "checkHarness",
+      "input": "ouroboros-razzant",
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": "${BIN}"
+      },
+      "setup": [
+        {
+          "type": "executable",
+          "path": "${BIN}/ouroboros",
+          "content": "#!/bin/sh\nexit 0\n"
+        },
+        {
+          "type": "file",
+          "path": "${HOME}/.ouroboros/config.json",
+          "content": "{}\n"
+        },
+        {
+          "type": "file",
+          "path": "${HOME}/.ouroboros/state.json",
+          "content": "{}\n"
+        },
+        {
+          "type": "file",
+          "path": "${CWD}/.mcp.json",
+          "content": "{\"mcpServers\":{}}\n"
+        },
+        {
+          "type": "file",
+          "path": "${CWD}/.agents/skills/example/SKILL.md",
+          "content": "# Example\n"
+        }
+      ],
+      "expect": {
+        "key": "ouroboros-razzant",
+        "installed": false,
+        "executablePath": null,
+        "matchedPathIds": [],
+        "pathAssertions": [
+          {
+            "id": "settings-file",
+            "path": "${HOME}/Ouroboros/data/settings.json",
+            "exists": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-ouroboros-razzant-app-root-override",
+      "operation": "checkHarness",
+      "input": "ouroboros-razzant",
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": "",
+        "OUROBOROS_APP_ROOT": "${TMP}/ouroboros-app"
+      },
+      "setup": [
+        {
+          "type": "file",
+          "path": "${TMP}/ouroboros-app/data/settings.json",
+          "content": "{}\n"
+        }
+      ],
+      "expect": {
+        "key": "ouroboros-razzant",
+        "installed": true,
+        "executablePath": null,
+        "pathAssertions": [
+          {
+            "id": "settings-file",
+            "path": "${TMP}/ouroboros-app/data/settings.json",
+            "exists": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-ouroboros-razzant-data-dir-precedence",
+      "operation": "checkHarness",
+      "input": "ouroboros-razzant",
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": "",
+        "OUROBOROS_APP_ROOT": "${TMP}/ouroboros-app",
+        "OUROBOROS_DATA_DIR": "${TMP}/ouroboros-data"
+      },
+      "setup": [
+        {
+          "type": "file",
+          "path": "${TMP}/ouroboros-data/settings.json",
+          "content": "{}\n"
+        }
+      ],
+      "expect": {
+        "key": "ouroboros-razzant",
+        "installed": true,
+        "executablePath": null,
+        "pathAssertions": [
+          {
+            "id": "settings-file",
+            "path": "${TMP}/ouroboros-data/settings.json",
+            "exists": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-ouroboros-razzant-settings-path-precedence",
+      "operation": "checkHarness",
+      "input": "ouroboros-razzant",
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": "",
+        "OUROBOROS_APP_ROOT": "${TMP}/ouroboros-app",
+        "OUROBOROS_DATA_DIR": "${TMP}/ouroboros-data",
+        "OUROBOROS_SETTINGS_PATH": "${TMP}/custom/settings.json"
+      },
+      "setup": [
+        {
+          "type": "file",
+          "path": "${TMP}/custom/settings.json",
+          "content": "{}\n"
+        }
+      ],
+      "expect": {
+        "key": "ouroboros-razzant",
+        "installed": true,
+        "executablePath": null,
+        "pathAssertions": [
+          {
+            "id": "settings-file",
+            "path": "${TMP}/custom/settings.json",
+            "exists": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "resolve-template-ouroboros-razzant-data-skills-default",
+      "operation": "resolveHarnessTemplate",
+      "input": "ouroboros-razzant",
+      "template": "${OUROBOROS_DATA_ROOT}/skills",
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": ""
+      },
+      "setup": [],
+      "expect": {
+        "path": "${HOME}/Ouroboros/data/skills"
+      }
+    },
+    {
+      "id": "resolve-template-ouroboros-razzant-data-skills-override",
+      "operation": "resolveHarnessTemplate",
+      "input": "ouroboros-razzant",
+      "template": "${OUROBOROS_DATA_ROOT}/skills",
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": "",
+        "OUROBOROS_APP_ROOT": "${TMP}/ouroboros-app",
+        "OUROBOROS_DATA_DIR": "${TMP}/ouroboros-data"
+      },
+      "setup": [],
+      "expect": {
+        "path": "${TMP}/ouroboros-data/skills"
+      }
+    },
+    {
+      "id": "resolve-template-ouroboros-razzant-skills-repo-default",
+      "operation": "resolveHarnessTemplate",
+      "input": "ouroboros-razzant",
+      "template": "${OUROBOROS_SKILLS_REPO}",
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": ""
+      },
+      "setup": [],
+      "expect": {
+        "path": null
+      }
+    },
+    {
+      "id": "resolve-template-ouroboros-razzant-skills-repo-override",
+      "operation": "resolveHarnessTemplate",
+      "input": "ouroboros-razzant",
+      "template": "${OUROBOROS_SKILLS_REPO}",
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": "",
+        "OUROBOROS_SKILLS_REPO_PATH": "${TMP}/skills-checkout"
+      },
+      "setup": [],
+      "expect": {
+        "path": "${TMP}/skills-checkout"
+      }
+    },
+    {
+      "id": "translate-ouroboros-razzant-global",
+      "operation": "translateMcpJson",
+      "input": "ouroboros-razzant",
+      "scope": "global",
+      "mcpJson": {
+        "mcpServers": {
+          "stdio-tools": {
+            "command": "mcp-tool",
+            "args": ["--stdio"],
+            "env": {
+              "MODE": "test"
+            }
+          },
+          "docs": {
+            "type": "http",
+            "url": "https://example.com/mcp",
+            "headers": {
+              "Authorization": "Bearer ${DOCS_TOKEN}"
+            }
+          },
+          "events": {
+            "type": "sse",
+            "url": "https://example.com/events",
+            "headers": {
+              "X-Client": "test"
+            }
+          }
+        }
+      },
+      "expect": {
+        "scope": "global",
+        "format": "json",
+        "keyPath": ["MCP_SERVERS"],
+        "config": {
+          "MCP_SERVERS": [
+            {
+              "enabled": true,
+              "name": "docs",
+              "transport": "streamable_http",
+              "url": "https://example.com/mcp",
+              "headers": {
+                "Authorization": "Bearer ${DOCS_TOKEN}"
+              }
+            },
+            {
+              "enabled": true,
+              "name": "events",
+              "transport": "sse",
+              "url": "https://example.com/events",
+              "headers": {
+                "X-Client": "test"
+              }
+            },
+            {
+              "enabled": true,
+              "name": "stdio-tools",
+              "transport": "stdio",
+              "command": "mcp-tool",
+              "args": ["--stdio"],
+              "env": {
+                "MODE": "test"
+              }
+            }
+          ]
+        },
+        "skipped": []
+      }
     }
   ]
 }
