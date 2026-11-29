@@ -15443,6 +15443,58 @@
       "expect": {
         "error": "Unknown harness: not-a-harness"
       }
+    },
+    {
+      "id": "check-sweep-project-config",
+      "operation": "checkHarness",
+      "input": "sweepai",
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": ""
+      },
+      "setup": [
+        {
+          "type": "file",
+          "path": "${CWD}/sweep.yaml",
+          "content": "branch: main\n"
+        }
+      ],
+      "expect": {
+        "key": "sweep",
+        "installed": true,
+        "executablePath": null,
+        "matchedPathIds": ["project-config"]
+      }
+    },
+    {
+      "id": "check-sweep-ignores-ambiguous-executables",
+      "operation": "checkHarness",
+      "input": "sweep",
+      "platforms": ["darwin", "linux"],
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": "${BIN}"
+      },
+      "setup": [
+        {
+          "type": "executable",
+          "path": "${BIN}/sweep",
+          "content": "#!/bin/sh\nexit 0\n"
+        },
+        {
+          "type": "executable",
+          "path": "${BIN}/sweepai",
+          "content": "#!/bin/sh\nexit 0\n"
+        }
+      ],
+      "expect": {
+        "key": "sweep",
+        "installed": false,
+        "executablePath": null,
+        "matchedPathIds": []
+      }
     }
   ]
 }
