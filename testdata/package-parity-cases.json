@@ -15338,6 +15338,133 @@
       }
     },
     {
+      "id": "check-gpt-pilot-checkout-marker",
+      "operation": "checkHarness",
+      "input": "pythagora-io/gpt-pilot",
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": "${BIN}"
+      },
+      "setup": [
+        {
+          "type": "file",
+          "path": "${CWD}/core/prompts/spec-writer/system.prompt",
+          "content": "You are a product owner working in a software development agency."
+        }
+      ],
+      "expect": {
+        "key": "gpt-pilot",
+        "installed": true,
+        "executablePath": null,
+        "matchedPathIds": ["checkout-spec-writer-prompt"]
+      }
+    },
+    {
+      "id": "check-gpt-pilot-sqlite-state",
+      "operation": "checkHarness",
+      "input": "gpt-pilot",
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": "${BIN}"
+      },
+      "setup": [
+        {
+          "type": "file",
+          "path": "${CWD}/pythagora.db"
+        }
+      ],
+      "expect": {
+        "key": "gpt-pilot",
+        "installed": true,
+        "executablePath": null,
+        "matchedPathIds": ["sqlite-state"]
+      }
+    },
+    {
+      "id": "check-gpt-pilot-ignores-generic-python-project",
+      "operation": "checkHarness",
+      "input": "gpt-pilot",
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": "${BIN}"
+      },
+      "setup": [
+        {
+          "type": "file",
+          "path": "${CWD}/config.json",
+          "content": "{}"
+        },
+        {
+          "type": "file",
+          "path": "${CWD}/example-config.json",
+          "content": "{}"
+        },
+        {
+          "type": "file",
+          "path": "${CWD}/main.py",
+          "content": "print('hello')"
+        },
+        {
+          "type": "file",
+          "path": "${CWD}/requirements.txt"
+        },
+        {
+          "type": "dir",
+          "path": "${CWD}/workspace"
+        },
+        {
+          "type": "file",
+          "path": "${CWD}/.env"
+        },
+        {
+          "type": "executable",
+          "path": "${BIN}/python"
+        }
+      ],
+      "expect": {
+        "key": "gpt-pilot",
+        "installed": false,
+        "executablePath": null,
+        "matchedPathIds": []
+      }
+    },
+    {
+      "id": "check-gpt-pilot-ignores-telemetry-config",
+      "operation": "checkHarness",
+      "input": "pythagora-core",
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": "${BIN}"
+      },
+      "setup": [
+        {
+          "type": "file",
+          "path": "${HOME}/.gpt-pilot/config.json",
+          "content": "{\"telemetry\":{\"enabled\":false}}"
+        }
+      ],
+      "expect": {
+        "key": "gpt-pilot",
+        "installed": false,
+        "executablePath": null,
+        "matchedPathIds": []
+      }
+    },
+    {
+      "id": "support-record-gpt-pilot",
+      "operation": "getHarnessSupport",
+      "input": "gpt-pilot"
+    },
+    {
+      "id": "mcp-gpt-pilot",
+      "operation": "getHarnessMcp",
+      "input": "gpt-pilot"
+    },
+    {
       "id": "resolve-template-claude-skills-default",
       "operation": "resolveHarnessTemplate",
       "input": "claude",
