@@ -15443,6 +15443,82 @@
       "expect": {
         "error": "Unknown harness: not-a-harness"
       }
+    },
+    {
+      "id": "check-claw-code-agent-ignores-shared-claude-and-codex-config",
+      "operation": "checkHarness",
+      "input": "claw-code-agent",
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": ""
+      },
+      "setup": [
+        {
+          "type": "file",
+          "path": "${CWD}/.claude/settings.json",
+          "content": "{}"
+        },
+        {
+          "type": "file",
+          "path": "${CWD}/.claude/settings.local.json",
+          "content": "{}"
+        },
+        {
+          "type": "file",
+          "path": "${CWD}/.codex-config.json",
+          "content": "{}"
+        }
+      ],
+      "expect": {
+        "key": "claw-code-agent",
+        "installed": false,
+        "executablePath": null,
+        "matchedPathIds": []
+      }
+    },
+    {
+      "id": "translate-claw-code-agent-local-mcp-servers",
+      "operation": "translateMcpJson",
+      "input": "claw-code-agent",
+      "scope": "local",
+      "mcpJson": {
+        "mcpServers": {
+          "docs": {
+            "type": "http",
+            "url": "https://example.com/mcp"
+          },
+          "workspace": {
+            "command": "fixture-server",
+            "args": ["--stdio"],
+            "env": {
+              "PROFILE": "fixture"
+            }
+          }
+        }
+      },
+      "expect": {
+        "scope": "local",
+        "format": "json",
+        "keyPath": ["mcpServers"],
+        "config": {
+          "mcpServers": {
+            "workspace": {
+              "command": "fixture-server",
+              "args": ["--stdio"],
+              "env": {
+                "PROFILE": "fixture"
+              }
+            }
+          }
+        },
+        "skipped": [
+          {
+            "name": "docs",
+            "reason": "unsupported transport: http"
+          }
+        ]
+      }
     }
   ]
 }

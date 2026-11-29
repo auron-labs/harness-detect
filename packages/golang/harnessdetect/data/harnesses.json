@@ -42778,6 +42778,315 @@
           }
         }
       }
+    },
+    {
+      "key": "claw-code-agent",
+      "name": "Claw Code Agent",
+      "version": "0.1.0",
+      "aliases": [
+        "harnesslab/claw-code-agent"
+      ],
+      "executables": [
+        "claw-code-agent",
+        "claw-code-gui"
+      ],
+      "paths": [
+        {
+          "id": "project-claw-config",
+          "category": "project",
+          "kind": "file",
+          "template": "${CWD}/.claw-config.json"
+        },
+        {
+          "id": "project-policy-manifest",
+          "category": "project",
+          "kind": "file",
+          "template": "${CWD}/.claw-policy.json"
+        },
+        {
+          "id": "project-mcp-manifest",
+          "category": "project",
+          "kind": "file",
+          "template": "${CWD}/.claw-mcp.json"
+        },
+        {
+          "id": "project-workflows-manifest",
+          "category": "project",
+          "kind": "file",
+          "template": "${CWD}/.claw-workflows.json"
+        },
+        {
+          "id": "project-search-manifest",
+          "category": "project",
+          "kind": "file",
+          "template": "${CWD}/.claw-search.json"
+        },
+        {
+          "id": "project-remote-manifest",
+          "category": "project",
+          "kind": "file",
+          "template": "${CWD}/.claw-remote.json"
+        },
+        {
+          "id": "project-plugin-manifest",
+          "category": "project",
+          "kind": "file",
+          "template": "${CWD}/.claw-plugin/plugin.json"
+        }
+      ],
+      "env": [
+        {
+          "name": "OPENAI_BASE_URL",
+          "description": "OpenAI-compatible backend endpoint used at runtime. It does not affect detection."
+        },
+        {
+          "name": "OPENAI_API_KEY",
+          "description": "API key or local token sent to the configured OpenAI-compatible backend. It does not affect detection."
+        },
+        {
+          "name": "OPENAI_MODEL",
+          "description": "Model name requested from the configured OpenAI-compatible backend. It does not affect detection."
+        }
+      ],
+      "sources": [
+        "https://github.com/HarnessLab/claw-code-agent/blob/167571da895b2a1a9e36ecfae2876984cef65e0d/pyproject.toml#L7",
+        "https://github.com/HarnessLab/claw-code-agent/blob/167571da895b2a1a9e36ecfae2876984cef65e0d/pyproject.toml#L46-L47",
+        "https://github.com/HarnessLab/claw-code-agent/blob/167571da895b2a1a9e36ecfae2876984cef65e0d/TESTING_GUIDE.md#L46-L72",
+        "https://github.com/HarnessLab/claw-code-agent/blob/167571da895b2a1a9e36ecfae2876984cef65e0d/TESTING_GUIDE.md#L103-L109",
+        "https://github.com/HarnessLab/claw-code-agent/blob/167571da895b2a1a9e36ecfae2876984cef65e0d/src/config_runtime.py#L10-L16",
+        "https://github.com/HarnessLab/claw-code-agent/blob/167571da895b2a1a9e36ecfae2876984cef65e0d/src/hook_policy.py#L160-L187",
+        "https://github.com/HarnessLab/claw-code-agent/blob/167571da895b2a1a9e36ecfae2876984cef65e0d/src/mcp_runtime.py#L372-L386",
+        "https://github.com/HarnessLab/claw-code-agent/blob/167571da895b2a1a9e36ecfae2876984cef65e0d/src/workflow_runtime.py#L11-L12",
+        "https://github.com/HarnessLab/claw-code-agent/blob/167571da895b2a1a9e36ecfae2876984cef65e0d/src/search_runtime.py#L13-L16",
+        "https://github.com/HarnessLab/claw-code-agent/blob/167571da895b2a1a9e36ecfae2876984cef65e0d/src/remote_runtime.py#L411-L439",
+        "https://github.com/HarnessLab/claw-code-agent/blob/167571da895b2a1a9e36ecfae2876984cef65e0d/src/plugin_runtime.py#L393-L402"
+      ],
+      "installations": [
+        {
+          "method": "pip",
+          "package": "claw-code-agent",
+          "command": "pip install -e .",
+          "url": "https://github.com/HarnessLab/claw-code-agent/blob/167571da895b2a1a9e36ecfae2876984cef65e0d/TESTING_GUIDE.md#L103-L109",
+          "notes": "Editable install from a source checkout. Requires Python 3.10 or newer; no published PyPI package was verified."
+        }
+      ],
+      "acp": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
+      },
+      "mcp": {
+        "status": "supported",
+        "mcpJson": "supported",
+        "global": {
+          "status": "unsupported",
+          "paths": [],
+          "sources": [
+            "https://github.com/HarnessLab/claw-code-agent/blob/167571da895b2a1a9e36ecfae2876984cef65e0d/src/mcp_runtime.py#L57-L72",
+            "https://github.com/HarnessLab/claw-code-agent/blob/167571da895b2a1a9e36ecfae2876984cef65e0d/src/mcp_runtime.py#L372-L386"
+          ],
+          "confidence": "source",
+          "notes": "Discovery is based on the workspace, its ancestors, and explicitly supplied additional working directories; no user-global MCP config file is discovered."
+        },
+        "local": {
+          "status": "supported",
+          "paths": [
+            {
+              "id": "project-claw-mcp",
+              "kind": "file",
+              "template": "${CWD}/.claw-mcp.json"
+            },
+            {
+              "id": "project-dot-mcp",
+              "kind": "file",
+              "template": "${CWD}/.mcp.json"
+            },
+            {
+              "id": "project-codex-mcp",
+              "kind": "file",
+              "template": "${CWD}/.codex-mcp.json"
+            },
+            {
+              "id": "project-mcp-json",
+              "kind": "file",
+              "template": "${CWD}/mcp.json"
+            }
+          ],
+          "format": "json",
+          "keyPath": [
+            "mcpServers"
+          ],
+          "sources": [
+            "https://github.com/HarnessLab/claw-code-agent/blob/167571da895b2a1a9e36ecfae2876984cef65e0d/src/mcp_runtime.py#L372-L386",
+            "https://github.com/HarnessLab/claw-code-agent/blob/167571da895b2a1a9e36ecfae2876984cef65e0d/src/mcp_runtime.py#L409-L437",
+            "https://github.com/HarnessLab/claw-code-agent/blob/167571da895b2a1a9e36ecfae2876984cef65e0d/TESTING_GUIDE.md#L547-L574"
+          ],
+          "confidence": "source",
+          "notes": "The runtime also walks ancestor directories and additional working directories; these paths are the project-local forms anchored at the caller's workspace."
+        },
+        "serverFormat": {
+          "container": "map",
+          "stdio": {
+            "command": "command",
+            "args": "args",
+            "env": "env"
+          }
+        },
+        "sources": [
+          "https://github.com/HarnessLab/claw-code-agent/blob/167571da895b2a1a9e36ecfae2876984cef65e0d/src/mcp_runtime.py#L409-L437",
+          "https://github.com/HarnessLab/claw-code-agent/blob/167571da895b2a1a9e36ecfae2876984cef65e0d/src/mcp_runtime.py#L447-L487",
+          "https://github.com/HarnessLab/claw-code-agent/blob/167571da895b2a1a9e36ecfae2876984cef65e0d/TESTING_GUIDE.md#L547-L574"
+        ],
+        "confidence": "source",
+        "notes": "Upstream also accepts a top-level servers array, but translation emits the representable mcpServers map. Stdio is the default transport and non-stdio entries are dropped upstream, so no remote transports are modeled."
+      },
+      "support": {
+        "config": {
+          "global": {
+            "status": "unsupported",
+            "paths": [],
+            "sources": [
+              "https://github.com/HarnessLab/claw-code-agent/blob/167571da895b2a1a9e36ecfae2876984cef65e0d/src/config_runtime.py#L43-L58",
+              "https://github.com/HarnessLab/claw-code-agent/blob/167571da895b2a1a9e36ecfae2876984cef65e0d/src/config_runtime.py#L197-L203"
+            ],
+            "confidence": "source",
+            "notes": "ConfigRuntime discovers configuration only from the selected workspace; no home-directory or user-global config file is read."
+          },
+          "local": {
+            "status": "supported",
+            "paths": [
+              {
+                "id": "project-claude-settings",
+                "kind": "file",
+                "template": "${CWD}/.claude/settings.json"
+              },
+              {
+                "id": "project-claude-local-settings",
+                "kind": "file",
+                "template": "${CWD}/.claude/settings.local.json"
+              },
+              {
+                "id": "project-legacy-claw-config",
+                "kind": "file",
+                "template": "${CWD}/.claw-config.json"
+              },
+              {
+                "id": "project-legacy-codex-config",
+                "kind": "file",
+                "template": "${CWD}/.codex-config.json"
+              }
+            ],
+            "sources": [
+              "https://github.com/HarnessLab/claw-code-agent/blob/167571da895b2a1a9e36ecfae2876984cef65e0d/src/config_runtime.py#L10-L16",
+              "https://github.com/HarnessLab/claw-code-agent/blob/167571da895b2a1a9e36ecfae2876984cef65e0d/src/config_runtime.py#L197-L203"
+            ],
+            "confidence": "source",
+            "notes": "The .claude settings files and .codex-config.json are shared compatibility inputs, so they are intentionally support metadata rather than detection evidence."
+          }
+        },
+        "skills": {
+          "global": {
+            "status": "unsupported",
+            "paths": [],
+            "sources": [
+              "https://github.com/HarnessLab/claw-code-agent/blob/167571da895b2a1a9e36ecfae2876984cef65e0d/src/bundled_skills.py#L1-L10"
+            ],
+            "confidence": "source",
+            "notes": "Verified skills are bundled in code. No user-global, file-based skill directory is implemented in the inspected source."
+          },
+          "local": {
+            "status": "unsupported",
+            "paths": [],
+            "sources": [
+              "https://github.com/HarnessLab/claw-code-agent/blob/167571da895b2a1a9e36ecfae2876984cef65e0d/src/bundled_skills.py#L1-L10"
+            ],
+            "confidence": "source",
+            "notes": "Verified skills are bundled in code. No project-local, file-based skill directory is implemented in the inspected source."
+          }
+        },
+        "commands": {
+          "global": {
+            "status": "unsupported",
+            "paths": [],
+            "sources": [
+              "https://github.com/HarnessLab/claw-code-agent/blob/167571da895b2a1a9e36ecfae2876984cef65e0d/src/commands.py#L10-L41",
+              "https://github.com/HarnessLab/claw-code-agent/blob/167571da895b2a1a9e36ecfae2876984cef65e0d/src/commands.py#L60-L66",
+              "https://github.com/HarnessLab/claw-code-agent/blob/167571da895b2a1a9e36ecfae2876984cef65e0d/src/plugin_runtime.py#L416-L456"
+            ],
+            "confidence": "source",
+            "notes": "Slash commands come from the packaged command inventory. Plugin manifests can declare hooks, tool aliases, and virtual tools, but no user-global file-based command directory is verified."
+          },
+          "local": {
+            "status": "unsupported",
+            "paths": [],
+            "sources": [
+              "https://github.com/HarnessLab/claw-code-agent/blob/167571da895b2a1a9e36ecfae2876984cef65e0d/src/commands.py#L10-L41",
+              "https://github.com/HarnessLab/claw-code-agent/blob/167571da895b2a1a9e36ecfae2876984cef65e0d/src/commands.py#L60-L66",
+              "https://github.com/HarnessLab/claw-code-agent/blob/167571da895b2a1a9e36ecfae2876984cef65e0d/src/plugin_runtime.py#L416-L456"
+            ],
+            "confidence": "source",
+            "notes": "Slash commands come from the packaged command inventory. Plugin manifests can declare hooks, tool aliases, and virtual tools, but no project-local file-based command directory is verified."
+          }
+        },
+        "agents": {
+          "global": {
+            "status": "supported",
+            "paths": [
+              {
+                "id": "user-claude-agents",
+                "kind": "dir",
+                "template": "${HOME}/.claude/agents"
+              }
+            ],
+            "sources": [
+              "https://github.com/HarnessLab/claw-code-agent/blob/167571da895b2a1a9e36ecfae2876984cef65e0d/src/agent_registry.py#L13",
+              "https://github.com/HarnessLab/claw-code-agent/blob/167571da895b2a1a9e36ecfae2876984cef65e0d/src/agent_registry.py#L79-L83"
+            ],
+            "confidence": "source",
+            "notes": "Markdown agent definitions are loaded from the user .claude/agents directory."
+          },
+          "local": {
+            "status": "supported",
+            "paths": [
+              {
+                "id": "project-claude-agents",
+                "kind": "dir",
+                "template": "${CWD}/.claude/agents"
+              }
+            ],
+            "sources": [
+              "https://github.com/HarnessLab/claw-code-agent/blob/167571da895b2a1a9e36ecfae2876984cef65e0d/src/agent_registry.py#L13",
+              "https://github.com/HarnessLab/claw-code-agent/blob/167571da895b2a1a9e36ecfae2876984cef65e0d/src/agent_registry.py#L79-L83"
+            ],
+            "confidence": "source",
+            "notes": "Markdown agent definitions are loaded from the workspace .claude/agents directory; project agents override user agents."
+          }
+        },
+        "agentsSkills": {
+          "global": {
+            "status": "unsupported",
+            "paths": [],
+            "sources": [
+              "https://github.com/HarnessLab/claw-code-agent/blob/167571da895b2a1a9e36ecfae2876984cef65e0d/src/agent_registry.py#L13",
+              "https://github.com/HarnessLab/claw-code-agent/blob/167571da895b2a1a9e36ecfae2876984cef65e0d/src/agent_registry.py#L79-L83",
+              "https://github.com/HarnessLab/claw-code-agent/blob/167571da895b2a1a9e36ecfae2876984cef65e0d/src/bundled_skills.py#L1-L10"
+            ],
+            "confidence": "source",
+            "notes": "The verified file-based extensibility surface is .claude/agents, while skills are bundled in code; no discovery of the shared .agents/skills directory appears in the inspected source."
+          },
+          "local": {
+            "status": "unsupported",
+            "paths": [],
+            "sources": [
+              "https://github.com/HarnessLab/claw-code-agent/blob/167571da895b2a1a9e36ecfae2876984cef65e0d/src/agent_registry.py#L13",
+              "https://github.com/HarnessLab/claw-code-agent/blob/167571da895b2a1a9e36ecfae2876984cef65e0d/src/agent_registry.py#L79-L83",
+              "https://github.com/HarnessLab/claw-code-agent/blob/167571da895b2a1a9e36ecfae2876984cef65e0d/src/bundled_skills.py#L1-L10"
+            ],
+            "confidence": "source",
+            "notes": "The verified file-based extensibility surface is .claude/agents, while skills are bundled in code; no discovery of the shared .agents/skills directory appears in the inspected source."
+          }
+        }
+      }
     }
   ]
 }
