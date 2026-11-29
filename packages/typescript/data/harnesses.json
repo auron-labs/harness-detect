@@ -42778,6 +42778,331 @@
           }
         }
       }
+    },
+    {
+      "key": "ouroboros-razzant",
+      "name": "Ouroboros (razzant)",
+      "version": "7.12.1",
+      "aliases": [
+        "razzant/ouroboros"
+      ],
+      "executables": [
+        "ouroboros-web"
+      ],
+      "paths": [
+        {
+          "id": "settings-file",
+          "category": "config",
+          "kind": "file",
+          "template": "${OUROBOROS_SETTINGS_FILE}"
+        },
+        {
+          "id": "macos-app",
+          "category": "install",
+          "kind": "dir",
+          "template": "/Applications/Ouroboros.app",
+          "platforms": [
+            "darwin"
+          ]
+        },
+        {
+          "id": "linux-package-launcher",
+          "category": "install",
+          "kind": "file",
+          "template": "/opt/ouroboros/Ouroboros",
+          "platforms": [
+            "linux"
+          ]
+        },
+        {
+          "id": "linux-appimage",
+          "category": "install",
+          "kind": "file",
+          "template": "${HOME}/Applications/Ouroboros.AppImage",
+          "platforms": [
+            "linux"
+          ]
+        }
+      ],
+      "env": [
+        {
+          "name": "OUROBOROS_APP_ROOT",
+          "description": "Overrides the Ouroboros application root, which defaults to ~/Ouroboros."
+        },
+        {
+          "name": "OUROBOROS_DATA_DIR",
+          "description": "Overrides the Ouroboros data directory, which defaults to <app-root>/data."
+        },
+        {
+          "name": "OUROBOROS_SETTINGS_PATH",
+          "description": "Overrides the settings file, which defaults to <data-root>/settings.json."
+        },
+        {
+          "name": "OUROBOROS_SKILLS_REPO_PATH",
+          "description": "Adds a user-managed skills checkout that Ouroboros loads in place."
+        }
+      ],
+      "roots": [
+        {
+          "name": "OUROBOROS_APP_ROOT",
+          "env": "OUROBOROS_APP_ROOT",
+          "fallback": "${HOME}/Ouroboros"
+        },
+        {
+          "name": "OUROBOROS_DATA_ROOT",
+          "env": "OUROBOROS_DATA_DIR",
+          "fallback": "${OUROBOROS_APP_ROOT}/data"
+        },
+        {
+          "name": "OUROBOROS_SETTINGS_FILE",
+          "env": "OUROBOROS_SETTINGS_PATH",
+          "fallback": "${OUROBOROS_DATA_ROOT}/settings.json"
+        },
+        {
+          "name": "OUROBOROS_SKILLS_REPO",
+          "env": "OUROBOROS_SKILLS_REPO_PATH",
+          "fallback": ""
+        }
+      ],
+      "sources": [
+        "https://github.com/razzant/ouroboros/blob/v7.12.1/pyproject.toml#L77-L80",
+        "https://github.com/razzant/ouroboros/blob/v7.12.1/ouroboros/launch_roots.py#L74-L97",
+        "https://github.com/razzant/ouroboros/blob/v7.12.1/ouroboros/config.py#L520-L565",
+        "https://github.com/razzant/ouroboros/blob/v7.12.1/README.md#download-ouroboros",
+        "https://github.com/razzant/ouroboros/blob/v7.12.1/README.md#install-the-linux-appimage",
+        "https://github.com/razzant/ouroboros/blob/v7.12.1/packaging/systemd/README.md#L14-L18",
+        "https://github.com/razzant/ouroboros/releases/tag/v7.12.1"
+      ],
+      "installations": [
+        {
+          "method": "homebrew",
+          "package": "razzant/ouroboros/ouroboros",
+          "command": "brew tap razzant/ouroboros https://github.com/razzant/ouroboros.git && brew install --cask razzant/ouroboros/ouroboros",
+          "platforms": [
+            "darwin"
+          ],
+          "url": "https://github.com/razzant/ouroboros/blob/v7.12.1/README.md#homebrew-on-macos",
+          "notes": "Homebrew cask from the upstream tap; installs the same notarized macOS app."
+        },
+        {
+          "method": "binary",
+          "platforms": [
+            "darwin"
+          ],
+          "url": "https://github.com/razzant/ouroboros/releases/tag/v7.12.1",
+          "notes": "Ouroboros-7.12.1.dmg desktop download for macOS 12+ on Apple silicon."
+        },
+        {
+          "method": "binary",
+          "platforms": [
+            "linux"
+          ],
+          "url": "https://github.com/razzant/ouroboros/releases/tag/v7.12.1",
+          "notes": "x86_64 Debian and RPM packages, portable AppImage, and tar.gz desktop artifacts."
+        },
+        {
+          "method": "binary",
+          "platforms": [
+            "win32"
+          ],
+          "url": "https://github.com/razzant/ouroboros/releases/tag/v7.12.1",
+          "notes": "Ouroboros-7.12.1-windows-x64.zip desktop artifact."
+        },
+        {
+          "method": "uv",
+          "package": "ouroboros",
+          "command": "uv tool install \"git+https://github.com/razzant/ouroboros.git@ouroboros\"",
+          "url": "https://github.com/razzant/ouroboros/blob/v7.12.1/README.md#headless-cli-with-uv",
+          "notes": "Builds from the moving ouroboros branch and exposes ouroboros and ouroboros-web; detection deliberately uses only ouroboros-web because bare ouroboros is ambiguous."
+        }
+      ],
+      "acp": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
+      },
+      "mcp": {
+        "status": "supported",
+        "mcpJson": "unsupported",
+        "global": {
+          "status": "supported",
+          "paths": [
+            {
+              "id": "settings-mcp",
+              "kind": "file",
+              "template": "${OUROBOROS_SETTINGS_FILE}"
+            }
+          ],
+          "format": "json",
+          "keyPath": [
+            "MCP_SERVERS"
+          ],
+          "sources": [
+            "https://github.com/razzant/ouroboros/blob/v7.12.1/docs/architecture/07-configuration.md#L169-L171",
+            "https://github.com/razzant/ouroboros/blob/v7.12.1/ouroboros/mcp_client.py#L416-L489"
+          ],
+          "confidence": "source",
+          "notes": "MCP servers are rows in the shared settings JSON, not a standalone MCP config file."
+        },
+        "local": {
+          "status": "unknown",
+          "paths": [],
+          "sources": [],
+          "confidence": "unknown"
+        },
+        "serverFormat": {
+          "container": "array",
+          "nameField": "name",
+          "typeField": "transport",
+          "stdio": {
+            "type": "stdio",
+            "command": "command",
+            "args": "args",
+            "env": "env"
+          },
+          "http": {
+            "type": "streamable_http",
+            "url": "url",
+            "headers": "headers"
+          },
+          "sse": {
+            "type": "sse",
+            "url": "url",
+            "headers": "headers"
+          },
+          "defaults": {
+            "enabled": true
+          }
+        },
+        "sources": [
+          "https://github.com/razzant/ouroboros/blob/v7.12.1/docs/architecture/07-configuration.md#L169-L171",
+          "https://github.com/razzant/ouroboros/blob/v7.12.1/ouroboros/mcp_client.py#L1-L12",
+          "https://github.com/razzant/ouroboros/blob/v7.12.1/ouroboros/mcp_client.py#L85-L125",
+          "https://github.com/razzant/ouroboros/blob/v7.12.1/ouroboros/mcp_import.py#L1-L31"
+        ],
+        "confidence": "source",
+        "notes": "Ouroboros supports streamable_http, SSE, and stdio servers in the MCP_SERVERS array. It has an explicit paste/import path for MCP client JSON rather than automatic project-root .mcp.json discovery. Translation returns only the server array; callers must merge it into settings.json and separately enable the MCP_ENABLED master switch. Translated rows carry enabled: true so individual servers are on once merged."
+      },
+      "support": {
+        "config": {
+          "global": {
+            "status": "supported",
+            "paths": [
+              {
+                "id": "settings-file",
+                "kind": "file",
+                "template": "${OUROBOROS_SETTINGS_FILE}"
+              }
+            ],
+            "sources": [
+              "https://github.com/razzant/ouroboros/blob/v7.12.1/ouroboros/launch_roots.py#L74-L97",
+              "https://github.com/razzant/ouroboros/blob/v7.12.1/docs/architecture/07-configuration.md#L7"
+            ],
+            "confidence": "official",
+            "notes": "The settings file follows OUROBOROS_APP_ROOT, OUROBOROS_DATA_DIR, and OUROBOROS_SETTINGS_PATH through the launch-root chain."
+          },
+          "local": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          }
+        },
+        "skills": {
+          "global": {
+            "status": "supported",
+            "paths": [
+              {
+                "id": "data-skills",
+                "kind": "dir",
+                "template": "${OUROBOROS_DATA_ROOT}/skills",
+                "description": "Runtime skill packages live in source-specific subdirectories under this root."
+              },
+              {
+                "id": "skills-repo",
+                "kind": "dir",
+                "template": "${OUROBOROS_SKILLS_REPO}",
+                "description": "Optional user-managed skills checkout configured by OUROBOROS_SKILLS_REPO_PATH."
+              }
+            ],
+            "sources": [
+              "https://github.com/razzant/ouroboros/blob/v7.12.1/ouroboros/config.py#L520-L565",
+              "https://github.com/razzant/ouroboros/blob/v7.12.1/docs/CREATING_SKILLS.md#L2910-L2937"
+            ],
+            "confidence": "official",
+            "notes": "Runtime packages live under data/skills/<source>/<slug>/. The configured skills checkout is loaded in place as a skill source when present."
+          },
+          "local": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          }
+        },
+        "commands": {
+          "global": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          },
+          "local": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          }
+        },
+        "agents": {
+          "global": {
+            "status": "supported",
+            "paths": [
+              {
+                "id": "agents-settings",
+                "kind": "file",
+                "template": "${OUROBOROS_SETTINGS_FILE}",
+                "description": "Configured agent rows are stored in the shared settings JSON."
+              }
+            ],
+            "sources": [
+              "https://github.com/razzant/ouroboros/blob/v7.12.1/docs/architecture/03-web-ui-pages-and-buttons.md#L251-L255",
+              "https://github.com/razzant/ouroboros/blob/v7.12.1/docs/architecture/07-configuration.md#L110-L114"
+            ],
+            "confidence": "official",
+            "notes": "Agent and reviewer rows live in the OUROBOROS_SUBAGENTS settings catalog rather than separate agent files."
+          },
+          "local": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          }
+        },
+        "agentsSkills": {
+          "global": {
+            "status": "unsupported",
+            "paths": [],
+            "sources": [
+              "https://github.com/razzant/ouroboros/blob/v7.12.1/docs/CREATING_SKILLS.md#L2916-L2931",
+              "https://github.com/razzant/ouroboros/blob/v7.12.1/ouroboros/skill_sources.py#L299-L300",
+              "https://github.com/razzant/ouroboros/blob/v7.12.1/ouroboros/skill_sources.py#L449-L467"
+            ],
+            "confidence": "source",
+            "notes": "Ouroboros scans .agents/skills only inside explicitly connected skill-source folders; it does not discover the shared ${HOME}/.agents/skills directory by default."
+          },
+          "local": {
+            "status": "unsupported",
+            "paths": [],
+            "sources": [
+              "https://github.com/razzant/ouroboros/blob/v7.12.1/docs/CREATING_SKILLS.md#L2916-L2931",
+              "https://github.com/razzant/ouroboros/blob/v7.12.1/ouroboros/skill_sources.py#L299-L300",
+              "https://github.com/razzant/ouroboros/blob/v7.12.1/ouroboros/skill_sources.py#L449-L467"
+            ],
+            "confidence": "source",
+            "notes": "Ouroboros scans .agents/skills only inside explicitly connected skill-source folders; it does not discover ${CWD}/.agents/skills merely because that directory exists in a project."
+          }
+        }
+      }
     }
   ]
 }

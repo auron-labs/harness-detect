@@ -510,6 +510,10 @@ The following table lists harness-specific env vars that affect path resolution 
 | `orkas` | `ORKAS_WORKSPACE_ROOT` | `ORKAS_UNIX_DATA` | `${HOME}/.orkas/data` |
 | `orkas` | `ORKAS_WORKSPACE_ROOT` | `ORKAS_WIN_DATA` | (empty — path resolves to null) |
 | `orkas` | `LOCALAPPDATA` | `ORKAS_WIN_LOCAL_APPDATA` | `${USERPROFILE}/AppData/Local` |
+| `ouroboros-razzant` | `OUROBOROS_APP_ROOT` | `OUROBOROS_APP_ROOT` | `${HOME}/Ouroboros` |
+| `ouroboros-razzant` | `OUROBOROS_DATA_DIR` | `OUROBOROS_DATA_ROOT` | `${OUROBOROS_APP_ROOT}/data` |
+| `ouroboros-razzant` | `OUROBOROS_SETTINGS_PATH` | `OUROBOROS_SETTINGS_FILE` | `${OUROBOROS_DATA_ROOT}/settings.json` |
+| `ouroboros-razzant` | `OUROBOROS_SKILLS_REPO_PATH` | `OUROBOROS_SKILLS_REPO` | (empty — path resolves to null) |
 | `paradev` | `SUPERSET_HOME_DIR` | `PARADEV_ROOT` | `${HOME}/.paradev` |
 | `paradev` | `SUPERSET_HOME` | `PARADEV_CLI_INSTALL_ROOT` | `${HOME}/superset` |
 | `pipali` | `APPDATA` | `PIPALI_ROAMING` | `${USERPROFILE}/AppData/Roaming` |
@@ -626,7 +630,7 @@ const require = createRequire(import.meta.url);
 const harnesses = require("@auron-labs/harness-detect/data");
 
 console.log(harnesses.version);
-console.log(harnesses.harnesses.length);  // 147
+console.log(harnesses.harnesses.length);  // 148
 ```
 
 <!-- /automd -->
