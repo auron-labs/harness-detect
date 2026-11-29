@@ -81,6 +81,40 @@
       }
     },
     {
+      "id": "check-alias-augment",
+      "operation": "checkHarness",
+      "input": "augment",
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": ""
+      },
+      "setup": [],
+      "expect": {
+        "key": "auggie-cli",
+        "installed": false,
+        "executablePath": null,
+        "matchedPathIds": []
+      }
+    },
+    {
+      "id": "check-alias-augment-code",
+      "operation": "checkHarness",
+      "input": "augment-code",
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": ""
+      },
+      "setup": [],
+      "expect": {
+        "key": "auggie-cli",
+        "installed": false,
+        "executablePath": null,
+        "matchedPathIds": []
+      }
+    },
+    {
       "id": "check-env-root-override-codex",
       "operation": "checkHarness",
       "input": "codex",
