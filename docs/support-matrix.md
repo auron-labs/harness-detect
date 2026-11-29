@@ -4,7 +4,7 @@
 
 Generated from `packages/data/harnesses.json`. Rows are sorted by `harness.key`.
 
-Support leaf status totals: supported: 657; unsupported: 187; unknown: 626. Unknown leaves stay explicit until the registry support metadata is verified.
+Support leaf status totals: supported: 658; unsupported: 187; unknown: 635. Unknown leaves stay explicit until the registry support metadata is verified.
 
 | Harness | global config | local config | global skills | local skills | global commands | local commands | global agents | local agents | global `.agents/skills` | local `.agents/skills` | notes/source confidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -126,6 +126,7 @@ Support leaf status totals: supported: 657; unsupported: 187; unknown: 626. Unkn
 | `pipali` — Pipali (0.12.0) | yes<br>path unknown | unknown | yes<br>`${PIPALI_SKILLS_ROOT}` | no | unknown | unknown | unknown | unknown | no | no | source: 5 areas; unknown: 5 areas; sources: 3<br>Application settings are managed by the app and persisted in its local database.<br>The loader scans the single user skill root, not the project.<br>The default root is ~/.pipali/skills.<br>No project .agents/skills discovery in the skill loader. |
 | `plandex` — Plandex (2.2.1) | yes<br>`${HOME}/.plandex-home-v2`<br>`${HOME}/.plandex-home-v2/auth.json`<br>`${HOME}/.plandex-home-v2/accounts.json` | yes<br>`${CWD}/.plandex-v2` | no | no | no | no | no | no | no | no | inferred: 10 areas; sources: 3<br>Plandex has no documented SKILL.md-based skills, custom command files, subagent system, or .agents/skills support. |
 | `prime-agent` — Prime Agent (0.10.3) | yes<br>`${PRIME_AGENT_ROOT}`<br>`${PRIME_AGENT_ROOT}/settings.json` | yes<br>`${CWD}/.prime/agent/settings.json` | yes<br>`${PRIME_AGENT_ROOT}/skills`<br>`${HOME}/.agents/skills` | yes<br>`${CWD}/.prime/agent/skills`<br>`${CWD}/.agents/skills` | unknown | unknown | unknown | unknown | yes<br>`${HOME}/.agents/skills` | yes<br>`${CWD}/.agents/skills` | source: 6 areas; unknown: 4 areas; sources: 5<br>Prime Agent loads skills from the global skills directory, including SKILL.md and root Markdown skill files.<br>Prime Agent loads project skills from .prime/agent/skills, including SKILL.md and root Markdown skill files.<br>Scans .agents/skills in each ancestor of the cwd up to the git root, not only the cwd. |
+| `proliferate` — Proliferate (0.4.30) | yes<br>`${PROLIFERATE_ROOT}/config.json`<br>`${PROLIFERATE_DEV_ROOT}/config.json` | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | source: 1 area; unknown: 9 areas; sources: 1<br>The production config lives under .proliferate. The development config lives under .proliferate-local by default; PROLIFERATE_DEV_HOME relocates it only while PROLIFERATE_DEV is present. |
 | `qm` — QM (0.1.18) | unknown | yes<br>`${CWD}/qm.config.jsonc` | unknown | yes<br>`${CWD}/sandbox/skills` | unknown | unknown | unknown | unknown | unknown | unknown | official: 1 area; source: 1 area; unknown: 8 areas; sources: 2<br>A deployment checkout is detectable even when its dependencies are absent or its runtime is not running. Pass the deployment directory as cwd. Config relocated with --config is not detected.<br>Deployment sandbox skills are separate from the deploy-qm skill installed for the operator's coding agent. The CLI can select a different sandbox via --sandbox-dir. |
 | `qoder-cli` — Qoder CLI (1.1.89) | yes<br>`${HOME}/.qoder`<br>`${HOME}/.qoder/settings.json`<br>`${HOME}/.qoder/AGENTS.md` | yes<br>`${CWD}/.qoder/settings.json`<br>`${CWD}/.qoder/settings.local.json` | yes<br>`${HOME}/.qoder/skills`<br>`${HOME}/.agents/skills` | yes<br>`${CWD}/.qoder/skills`<br>`${CWD}/.agents/skills` | yes<br>`${HOME}/.qoder/commands` | yes<br>`${CWD}/.qoder/commands` | yes<br>`${HOME}/.qoder/AGENTS.md`<br>`${HOME}/.qoder/agents` | yes<br>`${CWD}/.qoder/agents` | yes<br>`${HOME}/.agents/skills` | yes<br>`${CWD}/.agents/skills` | source: 7 areas; inferred: 3 areas; sources: 5<br>~/.agents/skills is loaded per setting skills.loadFromAgentsDirectory (schema default true).<br>Project .agents/skills is loaded per setting skills.loadFromAgentsDirectory (schema default true).<br>Controlled by setting skills.loadFromAgentsDirectory; schema default is true in the bundle, though the setting is not documented.<br>Controlled by setting skills.loadFromAgentsDirectory; schema default is true in the bundle. |
 | `qoder-cn` — Qoder CN (Lingma) (2.6.11) | yes<br>`${HOME}/.qoder-cn/rules`<br>`${USERPROFILE}/.qoder-cn/rules`<br>`${HOME}/.qoder-cn/mcp.json`<br>`${USERPROFILE}/.qoder-cn/mcp.json` | yes<br>`${CWD}/.lingma/rules`<br>`${CWD}/.qoder/rules` | yes<br>`${HOME}/.qoder-cn/skills`<br>`${USERPROFILE}/.qoder-cn/skills` | yes<br>`${CWD}/.qoder/skills` | unknown | unknown | unknown | unknown | unknown | unknown | official: 4 areas; unknown: 6 areas; sources: 4<br>The current Qoder CN IDE uses a dedicated user directory.<br>Legacy Lingma extensions document .lingma/rules. Current Qoder CN IDE documents .qoder/rules; the shared path is not a detection signal. |
@@ -158,7 +159,7 @@ Support leaf status totals: supported: 657; unsupported: 187; unknown: 626. Unkn
 
 ## MCP
 
-MCP client status: supported: 105; unsupported: 11; unknown: 31. Project-root `.mcp.json`: supported: 17; unsupported: 56; unknown: 74. The translation column lists the server container and the transports `translateMcpJson` can write.
+MCP client status: supported: 105; unsupported: 11; unknown: 32. Project-root `.mcp.json`: supported: 17; unsupported: 56; unknown: 75. The translation column lists the server container and the transports `translateMcpJson` can write.
 
 | Harness | MCP | `.mcp.json` | global config | local config | translation |
 | --- | --- | --- | --- | --- | --- |
@@ -280,6 +281,7 @@ MCP client status: supported: 105; unsupported: 11; unknown: 31. Project-root `.
 | `pipali` | supported | unsupported | supported (no config file) | unsupported | — |
 | `plandex` | unknown | unknown | unknown | unknown | — |
 | `prime-agent` | supported | unsupported | `${PRIME_AGENT_ROOT}/settings.json`<br>json: `mcpServers` | unsupported | map; stdio, http |
+| `proliferate` | unknown | unknown | unknown | unknown | — |
 | `qm` | supported | unknown | supported (no config file) | unknown | — |
 | `qoder-cli` | supported | supported | `${HOME}/.qoder/settings.json`<br>json: `mcpServers` | `${CWD}/.qoder/settings.json`<br>`${CWD}/.qoder/settings.local.json`<br>`${CWD}/.mcp.json`<br>json: `mcpServers` | map; stdio, http, sse |
 | `qoder-cn` | supported | unknown | supported (no config file) | unknown | — |

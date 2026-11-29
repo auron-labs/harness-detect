@@ -180,7 +180,7 @@ A new package must add package-local tests that cover the same public contract a
 4. list API length matches the registry harness count;
 5. support lookup/list APIs return deep-copied support metadata that matches the canonical registry;
 6. env-root override resolution;
-7. derived-root resolution from `roots[]`;
+7. derived-root resolution from `roots[]`, including `fallbackEnv` precedence and `overrideWhen` presence gating (empty gate values count as present);
 8. key and alias resolution parity;
 9. full-registry detection count parity;
 10. installed-only detection equals `detect-all` filtered to installed results;
