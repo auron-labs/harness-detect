@@ -392,6 +392,7 @@ fn normalize_check_result(result: &HarnessCheckResult, roots: &SandboxRoots) -> 
                 "id": &path.id,
                 "path": normalize_path_value(path.path.as_deref(), roots),
                 "exists": path.exists,
+                "shared": path.shared,
             })
         })
         .collect();
