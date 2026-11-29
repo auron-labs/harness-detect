@@ -15516,7 +15516,7 @@
         {
           "id": "app-macos",
           "category": "install",
-          "kind": "file",
+          "kind": "dir",
           "template": "/Applications/Warp.app",
           "platforms": [
             "darwin"
@@ -15592,7 +15592,8 @@
       "env": [],
       "sources": [
         "https://docs.warp.dev/terminal/settings/file-locations/",
-        "https://docs.warp.dev/terminal/settings/"
+        "https://docs.warp.dev/terminal/settings/",
+        "https://docs.warp.dev/terminal/integrations-and-plugins/"
       ],
       "installations": [
         {

@@ -91,6 +91,19 @@ test("getHarnessMatrix remains a compatibility alias for raw harness data", () =
   assert.deepEqual(getHarnessMatrix(), getRawHarnessData());
 });
 
+test("warp macOS app bundle is declared as a directory", () => {
+  const warp = getHarnessMatrix().harnesses.find(
+    (harness) => harness.key === "warp"
+  );
+
+  assert.ok(warp, "warp must exist in getHarnessMatrix()");
+
+  const appMacos = warp.paths.find((entry) => entry.id === "app-macos");
+
+  assert.equal(appMacos?.template, "/Applications/Warp.app");
+  assert.equal(appMacos?.kind, "dir");
+});
+
 test("public registry surfaces expose defensive installation clones", () => {
   const canonical = getRawHarnessData();
 
