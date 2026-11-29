@@ -15338,6 +15338,315 @@
       }
     },
     {
+      "id": "check-loushang-executable-alias",
+      "operation": "checkHarness",
+      "input": "zhnt/loushang",
+      "platforms": ["darwin", "linux"],
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": "${BIN}"
+      },
+      "setup": [
+        {
+          "type": "executable",
+          "path": "${BIN}/loushang",
+          "content": "#!/bin/sh\nexit 0\n"
+        }
+      ],
+      "expect": {
+        "key": "loushang",
+        "installed": true,
+        "executablePath": "${BIN}/loushang",
+        "matchedPathIds": [],
+        "pathAssertions": [
+          {
+            "id": "global-settings",
+            "path": "${HOME}/.loushang/coding/settings.json",
+            "exists": false
+          },
+          {
+            "id": "project-settings",
+            "path": "${CWD}/.loushang/settings.json",
+            "exists": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-loushang-default-global-settings",
+      "operation": "checkHarness",
+      "input": "loushang",
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": ""
+      },
+      "setup": [
+        {
+          "type": "file",
+          "path": "${HOME}/.loushang/coding/settings.json"
+        }
+      ],
+      "expect": {
+        "key": "loushang",
+        "installed": true,
+        "executablePath": null,
+        "matchedPathIds": ["global-settings"],
+        "pathAssertions": [
+          {
+            "id": "global-settings",
+            "path": "${HOME}/.loushang/coding/settings.json",
+            "exists": true
+          },
+          {
+            "id": "project-settings",
+            "path": "${CWD}/.loushang/settings.json",
+            "exists": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-loushang-home-override",
+      "operation": "checkHarness",
+      "input": "loushang",
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": "",
+        "LOUSHANG_HOME": "${TMP}/loushang-home"
+      },
+      "setup": [
+        {
+          "type": "file",
+          "path": "${TMP}/loushang-home/coding/settings.json"
+        }
+      ],
+      "expect": {
+        "key": "loushang",
+        "installed": true,
+        "executablePath": null,
+        "matchedPathIds": ["global-settings"],
+        "pathAssertions": [
+          {
+            "id": "global-settings",
+            "path": "${TMP}/loushang-home/coding/settings.json",
+            "exists": true
+          },
+          {
+            "id": "project-settings",
+            "path": "${CWD}/.loushang/settings.json",
+            "exists": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-loushang-tilde-home-override",
+      "operation": "checkHarness",
+      "input": "loushang",
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": "",
+        "LOUSHANG_HOME": "~/loushang-tilde"
+      },
+      "setup": [
+        {
+          "type": "file",
+          "path": "${HOME}/loushang-tilde/coding/settings.json"
+        }
+      ],
+      "expect": {
+        "key": "loushang",
+        "installed": true,
+        "executablePath": null,
+        "matchedPathIds": ["global-settings"],
+        "pathAssertions": [
+          {
+            "id": "global-settings",
+            "path": "${HOME}/loushang-tilde/coding/settings.json",
+            "exists": true
+          },
+          {
+            "id": "project-settings",
+            "path": "${CWD}/.loushang/settings.json",
+            "exists": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-loushang-project-settings",
+      "operation": "checkHarness",
+      "input": "loushang",
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": ""
+      },
+      "setup": [
+        {
+          "type": "file",
+          "path": "${CWD}/.loushang/settings.json"
+        }
+      ],
+      "expect": {
+        "key": "loushang",
+        "installed": true,
+        "executablePath": null,
+        "matchedPathIds": ["project-settings"],
+        "pathAssertions": [
+          {
+            "id": "global-settings",
+            "path": "${HOME}/.loushang/coding/settings.json",
+            "exists": false
+          },
+          {
+            "id": "project-settings",
+            "path": "${CWD}/.loushang/settings.json",
+            "exists": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-loushang-ignores-resource-and-shared-markers",
+      "operation": "checkHarness",
+      "input": "loushang",
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": ""
+      },
+      "setup": [
+        {
+          "type": "dir",
+          "path": "${HOME}/.loushang/skills"
+        },
+        {
+          "type": "file",
+          "path": "${HOME}/.loushang/skills/example/SKILL.md"
+        },
+        {
+          "type": "dir",
+          "path": "${HOME}/.loushang/prompts"
+        },
+        {
+          "type": "file",
+          "path": "${HOME}/.loushang/prompts/review.md"
+        },
+        {
+          "type": "dir",
+          "path": "${CWD}/.loushang/skills"
+        },
+        {
+          "type": "file",
+          "path": "${CWD}/.loushang/skills/example/SKILL.md"
+        },
+        {
+          "type": "dir",
+          "path": "${CWD}/.loushang/prompts"
+        },
+        {
+          "type": "file",
+          "path": "${CWD}/.loushang/prompts/review.md"
+        },
+        {
+          "type": "dir",
+          "path": "${HOME}/.agents/skills"
+        },
+        {
+          "type": "file",
+          "path": "${HOME}/.agents/skills/example/SKILL.md"
+        },
+        {
+          "type": "dir",
+          "path": "${CWD}/.agents/skills"
+        },
+        {
+          "type": "file",
+          "path": "${CWD}/.agents/skills/example/SKILL.md"
+        },
+        {
+          "type": "file",
+          "path": "${CWD}/.mcp.json",
+          "content": "{\"mcpServers\":{}}\n"
+        },
+        {
+          "type": "file",
+          "path": "${CWD}/AGENTS.md",
+          "content": "# shared instructions\n"
+        }
+      ],
+      "expect": {
+        "key": "loushang",
+        "installed": false,
+        "executablePath": null,
+        "matchedPathIds": [],
+        "pathAssertions": [
+          {
+            "id": "global-settings",
+            "path": "${HOME}/.loushang/coding/settings.json",
+            "exists": false
+          },
+          {
+            "id": "project-settings",
+            "path": "${CWD}/.loushang/settings.json",
+            "exists": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "resolve-template-loushang-skills-default",
+      "operation": "resolveHarnessTemplate",
+      "input": "loushang",
+      "template": "${LOUSHANG_ROOT}/skills",
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": ""
+      },
+      "setup": [],
+      "expect": {
+        "path": "${HOME}/.loushang/skills"
+      }
+    },
+    {
+      "id": "resolve-template-loushang-skills-env-override",
+      "operation": "resolveHarnessTemplate",
+      "input": "loushang",
+      "template": "${LOUSHANG_ROOT}/skills",
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": "",
+        "LOUSHANG_HOME": "${TMP}/loushang-home"
+      },
+      "setup": [],
+      "expect": {
+        "path": "${TMP}/loushang-home/skills"
+      }
+    },
+    {
+      "id": "resolve-template-loushang-skills-tilde-override",
+      "operation": "resolveHarnessTemplate",
+      "input": "loushang",
+      "template": "${LOUSHANG_ROOT}/skills",
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": "",
+        "LOUSHANG_HOME": "~/loushang-tilde"
+      },
+      "setup": [],
+      "expect": {
+        "path": "${HOME}/loushang-tilde/skills"
+      }
+    },
+    {
       "id": "resolve-template-claude-skills-default",
       "operation": "resolveHarnessTemplate",
       "input": "claude",

@@ -42778,6 +42778,251 @@
           }
         }
       }
+    },
+    {
+      "key": "loushang",
+      "name": "Loushang",
+      "version": "unknown",
+      "aliases": [
+        "zhnt/loushang"
+      ],
+      "executables": [
+        "loushang"
+      ],
+      "paths": [
+        {
+          "id": "global-settings",
+          "category": "config",
+          "kind": "file",
+          "template": "${LOUSHANG_ROOT}/coding/settings.json"
+        },
+        {
+          "id": "project-settings",
+          "category": "project",
+          "kind": "file",
+          "template": "${CWD}/.loushang/settings.json"
+        }
+      ],
+      "env": [
+        {
+          "name": "LOUSHANG_HOME",
+          "description": "Moves the durable Loushang home/config root (default: ~/.loushang)."
+        },
+        {
+          "name": "LOUSHANG_RUNTIME_DIR",
+          "description": "Overrides runtime storage only; it does not relocate the durable settings root."
+        },
+        {
+          "name": "LOUSHANG_TMPDIR",
+          "description": "Overrides temporary storage only; it does not relocate the durable settings root."
+        }
+      ],
+      "roots": [
+        {
+          "name": "LOUSHANG_ROOT",
+          "env": "LOUSHANG_HOME",
+          "fallback": "${HOME}/.loushang"
+        }
+      ],
+      "sources": [
+        "https://github.com/zhnt/loushang/blob/d5192a624292f736857cbd8b12d31d7eac01c612/pyproject.toml#L5-L25",
+        "https://github.com/zhnt/loushang/blob/d5192a624292f736857cbd8b12d31d7eac01c612/docs/en/getting-started/README.md#L13-L39",
+        "https://github.com/zhnt/loushang/blob/d5192a624292f736857cbd8b12d31d7eac01c612/src/loushang/foundation/platform_paths.py#L29-L41",
+        "https://github.com/zhnt/loushang/blob/d5192a624292f736857cbd8b12d31d7eac01c612/src/loushang/foundation/platform_paths.py#L52-L77",
+        "https://github.com/zhnt/loushang/blob/d5192a624292f736857cbd8b12d31d7eac01c612/src/loushang/coding/control/settings_store.py#L9-L14"
+      ],
+      "installations": [
+        {
+          "method": "manual",
+          "command": "git clone https://github.com/zhnt/loushang.git && cd loushang && uv venv .venv && uv pip install -e \".[dev]\"",
+          "url": "https://github.com/zhnt/loushang/blob/d5192a624292f736857cbd8b12d31d7eac01c612/docs/en/getting-started/README.md#L13-L31",
+          "notes": "Source install requires Python 3.11 or newer. The checkout declares project version 0.1.0, but no PyPI package or GitHub release was found, so the registry version remains unknown."
+        }
+      ],
+      "acp": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
+      },
+      "mcp": {
+        "status": "unsupported",
+        "mcpJson": "unsupported",
+        "global": {
+          "status": "unsupported",
+          "paths": [],
+          "sources": [
+            "https://github.com/zhnt/loushang/blob/d5192a624292f736857cbd8b12d31d7eac01c612/docs/internals/architecture/harness/policy-approval-redesign.md#L3-L27",
+            "https://github.com/zhnt/loushang/blob/d5192a624292f736857cbd8b12d31d7eac01c612/pyproject.toml#L11-L22"
+          ],
+          "confidence": "source",
+          "notes": "No MCP client configuration file was found; upstream architecture notes say MCP integration and adapters remain deferred."
+        },
+        "local": {
+          "status": "unsupported",
+          "paths": [],
+          "sources": [
+            "https://github.com/zhnt/loushang/blob/d5192a624292f736857cbd8b12d31d7eac01c612/docs/internals/architecture/harness/policy-approval-redesign.md#L3-L27",
+            "https://github.com/zhnt/loushang/blob/d5192a624292f736857cbd8b12d31d7eac01c612/pyproject.toml#L11-L22"
+          ],
+          "confidence": "source",
+          "notes": "No project MCP configuration file was found; upstream architecture notes say MCP integration and adapters remain deferred."
+        },
+        "sources": [
+          "https://github.com/zhnt/loushang/blob/d5192a624292f736857cbd8b12d31d7eac01c612/docs/internals/architecture/harness/policy-approval-redesign.md#L3-L27",
+          "https://github.com/zhnt/loushang/blob/d5192a624292f736857cbd8b12d31d7eac01c612/pyproject.toml#L11-L22"
+        ],
+        "confidence": "source",
+        "notes": "Unsupported based on the pinned source: MCP integration is documented as deferred and no MCP client configuration surface or dependency was found. Recheck on future releases."
+      },
+      "support": {
+        "config": {
+          "global": {
+            "status": "supported",
+            "paths": [
+              {
+                "id": "global-settings",
+                "kind": "file",
+                "template": "${LOUSHANG_ROOT}/coding/settings.json"
+              }
+            ],
+            "sources": [
+              "https://github.com/zhnt/loushang/blob/d5192a624292f736857cbd8b12d31d7eac01c612/src/loushang/coding/control/settings_store.py#L9-L10",
+              "https://github.com/zhnt/loushang/blob/d5192a624292f736857cbd8b12d31d7eac01c612/src/loushang/foundation/platform_paths.py#L29-L41"
+            ],
+            "confidence": "source",
+            "notes": "Primary global coding settings. LOUSHANG_HOME relocates the durable root; runtime and temporary overrides do not."
+          },
+          "local": {
+            "status": "supported",
+            "paths": [
+              {
+                "id": "project-settings",
+                "kind": "file",
+                "template": "${CWD}/.loushang/settings.json"
+              }
+            ],
+            "sources": [
+              "https://github.com/zhnt/loushang/blob/d5192a624292f736857cbd8b12d31d7eac01c612/src/loushang/coding/control/settings_store.py#L13-L14"
+            ],
+            "confidence": "source",
+            "notes": "Project coding settings are read from the workspace .loushang directory."
+          }
+        },
+        "skills": {
+          "global": {
+            "status": "supported",
+            "paths": [
+              {
+                "id": "global-skills",
+                "kind": "dir",
+                "template": "${LOUSHANG_ROOT}/skills"
+              }
+            ],
+            "sources": [
+              "https://github.com/zhnt/loushang/blob/d5192a624292f736857cbd8b12d31d7eac01c612/src/loushang/harness/resources/layout.py#L11-L17",
+              "https://github.com/zhnt/loushang/blob/d5192a624292f736857cbd8b12d31d7eac01c612/src/loushang/harness/resources/_loader_discovery.py#L71-L84"
+            ],
+            "confidence": "source",
+            "notes": "User skill resources are discovered below the active Loushang home resource root."
+          },
+          "local": {
+            "status": "supported",
+            "paths": [
+              {
+                "id": "project-skills",
+                "kind": "dir",
+                "template": "${CWD}/.loushang/skills"
+              }
+            ],
+            "sources": [
+              "https://github.com/zhnt/loushang/blob/d5192a624292f736857cbd8b12d31d7eac01c612/src/loushang/harness/resources/layout.py#L27-L28",
+              "https://github.com/zhnt/loushang/blob/d5192a624292f736857cbd8b12d31d7eac01c612/src/loushang/harness/resources/_loader_discovery.py#L334-L342"
+            ],
+            "confidence": "source",
+            "notes": "Project skill resources are discovered below the workspace .loushang resource root."
+          }
+        },
+        "commands": {
+          "global": {
+            "status": "supported",
+            "paths": [
+              {
+                "id": "global-prompt-commands",
+                "kind": "dir",
+                "template": "${LOUSHANG_ROOT}/prompts"
+              },
+              {
+                "id": "global-skill-commands",
+                "kind": "dir",
+                "template": "${LOUSHANG_ROOT}/skills"
+              }
+            ],
+            "sources": [
+              "https://github.com/zhnt/loushang/blob/d5192a624292f736857cbd8b12d31d7eac01c612/src/loushang/harness/resources/_loader_discovery.py#L71-L84",
+              "https://github.com/zhnt/loushang/blob/d5192a624292f736857cbd8b12d31d7eac01c612/src/loushang/harness/commands/resources.py#L43-L90"
+            ],
+            "confidence": "source",
+            "notes": "Prompt resources become slash commands by prompt name; enabled skills become skill:<name> commands."
+          },
+          "local": {
+            "status": "supported",
+            "paths": [
+              {
+                "id": "project-prompt-commands",
+                "kind": "dir",
+                "template": "${CWD}/.loushang/prompts"
+              },
+              {
+                "id": "project-skill-commands",
+                "kind": "dir",
+                "template": "${CWD}/.loushang/skills"
+              }
+            ],
+            "sources": [
+              "https://github.com/zhnt/loushang/blob/d5192a624292f736857cbd8b12d31d7eac01c612/src/loushang/harness/resources/_loader_discovery.py#L323-L342",
+              "https://github.com/zhnt/loushang/blob/d5192a624292f736857cbd8b12d31d7eac01c612/src/loushang/harness/commands/resources.py#L43-L90"
+            ],
+            "confidence": "source",
+            "notes": "Project prompt resources become slash commands by prompt name; enabled project skills become skill:<name> commands."
+          }
+        },
+        "agents": {
+          "global": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          },
+          "local": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          }
+        },
+        "agentsSkills": {
+          "global": {
+            "status": "unsupported",
+            "paths": [],
+            "sources": [
+              "https://github.com/zhnt/loushang/blob/d5192a624292f736857cbd8b12d31d7eac01c612/src/loushang/harness/resources/_loader_discovery.py#L71-L84",
+              "https://github.com/zhnt/loushang/blob/d5192a624292f736857cbd8b12d31d7eac01c612/src/loushang/harness/resources/_discovery_conventions.py#L10-L11"
+            ],
+            "confidence": "source",
+            "notes": "Default user skill discovery reads skills/ below the Loushang resource root, not ~/.agents/skills."
+          },
+          "local": {
+            "status": "unsupported",
+            "paths": [],
+            "sources": [
+              "https://github.com/zhnt/loushang/blob/d5192a624292f736857cbd8b12d31d7eac01c612/src/loushang/harness/resources/_loader_discovery.py#L334-L342",
+              "https://github.com/zhnt/loushang/blob/d5192a624292f736857cbd8b12d31d7eac01c612/src/loushang/harness/resources/_discovery_conventions.py#L10-L11"
+            ],
+            "confidence": "source",
+            "notes": "Project skill discovery reads .loushang/skills. AGENTS.md is prompt context, not shared .agents/skills discovery."
+          }
+        }
+      }
     }
   ]
 }
