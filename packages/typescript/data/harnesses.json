@@ -7785,6 +7785,311 @@
       }
     },
     {
+      "key": "autobot",
+      "name": "AutoBot",
+      "version": "0.5.0",
+      "aliases": [
+        "demeyer1/autobot",
+        "autoassist"
+      ],
+      "executables": [],
+      "paths": [
+        {
+          "id": "default-install-marker",
+          "category": "install",
+          "kind": "file",
+          "template": "${HOME}/AutoAssist/.install-state/managed-by-autoassist",
+          "platforms": [
+            "darwin"
+          ]
+        },
+        {
+          "id": "default-profile-config",
+          "category": "config",
+          "kind": "file",
+          "template": "${HOME}/AutoAssist/config/profile.conf",
+          "platforms": [
+            "darwin"
+          ]
+        },
+        {
+          "id": "default-first-time-config",
+          "category": "config",
+          "kind": "file",
+          "template": "${HOME}/AutoAssist/config/first-time.conf",
+          "platforms": [
+            "darwin"
+          ]
+        },
+        {
+          "id": "default-first-time-complete",
+          "category": "state",
+          "kind": "file",
+          "template": "${HOME}/AutoAssist/.install-state/first-time-complete",
+          "platforms": [
+            "darwin"
+          ]
+        },
+        {
+          "id": "project-install-marker",
+          "category": "project",
+          "kind": "file",
+          "template": "${CWD}/.install-state/managed-by-autoassist",
+          "platforms": [
+            "darwin"
+          ]
+        },
+        {
+          "id": "project-first-time-config",
+          "category": "project",
+          "kind": "file",
+          "template": "${CWD}/config/first-time.conf",
+          "platforms": [
+            "darwin"
+          ]
+        },
+        {
+          "id": "project-first-time-complete",
+          "category": "project",
+          "kind": "file",
+          "template": "${CWD}/.install-state/first-time-complete",
+          "platforms": [
+            "darwin"
+          ]
+        },
+        {
+          "id": "project-first-time-skill-marker",
+          "category": "project",
+          "kind": "file",
+          "template": "${CWD}/.agents/skills/first-time/.autoassist-skill",
+          "platforms": [
+            "darwin"
+          ]
+        }
+      ],
+      "env": [
+        {
+          "name": "AUTOASSIST_ACCOUNT_HOME",
+          "description": "Sets the process-scoped account home used by the installed runtime's doctor process; it does not replace HOME or relocate the AutoAssist data root."
+        },
+        {
+          "name": "AUTOASSIST_NODE",
+          "description": "Selects the Node.js executable for advanced AutoAssist runtime commands; it must be an absolute executable path to Node 22 or newer."
+        }
+      ],
+      "sources": [
+        "https://github.com/demeyer1/Autobot/blob/v0.5.0/docs/INSTALL.md",
+        "https://github.com/demeyer1/Autobot/blob/v0.5.0/install.sh",
+        "https://github.com/demeyer1/Autobot/blob/v0.5.0/skills/first-time/references/configuration.md",
+        "https://github.com/demeyer1/Autobot/blob/v0.5.0/runtime/bin/autoassist",
+        "https://github.com/demeyer1/Autobot/blob/v0.5.0/README.md",
+        "https://github.com/demeyer1/Autobot/blob/v0.5.0/AGENTS.md",
+        "https://github.com/demeyer1/Autobot/releases/tag/v0.5.0"
+      ],
+      "installations": [
+        {
+          "method": "script",
+          "command": "./install.sh",
+          "url": "https://github.com/demeyer1/Autobot/blob/v0.5.0/docs/INSTALL.md",
+          "platforms": [
+            "darwin"
+          ],
+          "notes": "Run from the checksum-verified extracted AutoAssist release ZIP. The default destination is <home-root>/AutoAssist (normally ~/AutoAssist); --destination and --home-root select alternates."
+        }
+      ],
+      "support": {
+        "config": {
+          "global": {
+            "status": "unsupported",
+            "paths": [],
+            "sources": [
+              "https://github.com/demeyer1/Autobot/blob/v0.5.0/skills/first-time/references/configuration.md"
+            ],
+            "confidence": "official",
+            "notes": "Configuration is explicitly written only under the pinned AutoAssist installation root; v0.5.0 defines no separate user-global configuration file."
+          },
+          "local": {
+            "status": "supported",
+            "paths": [
+              {
+                "id": "profile-config",
+                "kind": "file",
+                "template": "${CWD}/config/profile.conf",
+                "platforms": [
+                  "darwin"
+                ],
+                "description": "Owner profile and non-secret account labels in the installed AutoAssist root."
+              },
+              {
+                "id": "first-time-config",
+                "kind": "file",
+                "template": "${CWD}/config/first-time.conf",
+                "platforms": [
+                  "darwin"
+                ],
+                "description": "First-time setup state and capability records in the installed AutoAssist root."
+              }
+            ],
+            "sources": [
+              "https://github.com/demeyer1/Autobot/blob/v0.5.0/skills/first-time/references/configuration.md",
+              "https://github.com/demeyer1/Autobot/blob/v0.5.0/install.sh"
+            ],
+            "confidence": "official",
+            "notes": "Local means the installed AutoAssist folder opened as the project root; these filenames are not a repository-generic configuration convention."
+          }
+        },
+        "skills": {
+          "global": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          },
+          "local": {
+            "status": "supported",
+            "paths": [
+              {
+                "id": "bundled-skills",
+                "kind": "dir",
+                "template": "${CWD}/skills",
+                "platforms": [
+                  "darwin"
+                ],
+                "description": "Bundled source skill library shipped in the installed root."
+              },
+              {
+                "id": "projected-skills",
+                "kind": "dir",
+                "template": "${CWD}/.agents/skills",
+                "platforms": [
+                  "darwin"
+                ],
+                "description": "Installer-maintained projection of selected managed skills for host discovery."
+              }
+            ],
+            "sources": [
+              "https://github.com/demeyer1/Autobot/blob/v0.5.0/install.sh",
+              "https://github.com/demeyer1/Autobot/blob/v0.5.0/docs/INSTALL.md"
+            ],
+            "confidence": "source",
+            "notes": "The installer copies selected bundled skills into .agents/skills and writes AutoAssist ownership markers there."
+          }
+        },
+        "commands": {
+          "global": {
+            "status": "unsupported",
+            "paths": [],
+            "sources": [
+              "https://github.com/demeyer1/Autobot/blob/v0.5.0/runtime/bin/autoassist"
+            ],
+            "confidence": "source",
+            "notes": "The runtime exposes built-in subcommands through runtime/bin/autoassist, but v0.5.0 defines no user-defined command-file directory or format."
+          },
+          "local": {
+            "status": "unsupported",
+            "paths": [],
+            "sources": [
+              "https://github.com/demeyer1/Autobot/blob/v0.5.0/runtime/bin/autoassist"
+            ],
+            "confidence": "source",
+            "notes": "The runtime exposes built-in subcommands through runtime/bin/autoassist, but v0.5.0 defines no user-defined command-file directory or format."
+          }
+        },
+        "agents": {
+          "global": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          },
+          "local": {
+            "status": "supported",
+            "paths": [
+              {
+                "id": "project-root-agents-md",
+                "kind": "file",
+                "template": "${CWD}/AGENTS.md",
+                "platforms": [
+                  "darwin"
+                ],
+                "description": "AutoBot operating contract at the installed root."
+              }
+            ],
+            "sources": [
+              "https://github.com/demeyer1/Autobot/blob/v0.5.0/README.md",
+              "https://github.com/demeyer1/Autobot/blob/v0.5.0/AGENTS.md"
+            ],
+            "confidence": "official",
+            "notes": "README describes AGENTS.md as the AutoBot workspace operating contract for the host project."
+          }
+        },
+        "agentsSkills": {
+          "global": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          },
+          "local": {
+            "status": "supported",
+            "paths": [
+              {
+                "id": "project-agents-skills",
+                "kind": "dir",
+                "template": "${CWD}/.agents/skills",
+                "platforms": [
+                  "darwin"
+                ]
+              }
+            ],
+            "sources": [
+              "https://github.com/demeyer1/Autobot/blob/v0.5.0/install.sh",
+              "https://github.com/demeyer1/Autobot/blob/v0.5.0/docs/INSTALL.md"
+            ],
+            "confidence": "source",
+            "notes": "The installer projects managed skills here for the host ChatGPT/Codex local Project; discovery is host-mediated rather than performed by AutoBot's shell runtime itself."
+          }
+        }
+      },
+      "acp": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown",
+        "notes": "The v0.5.0 release materials do not document an agent-side ACP launch; absence of ACP support remains unverified rather than explicitly unsupported."
+      },
+      "mcp": {
+        "status": "unsupported",
+        "mcpJson": "unsupported",
+        "global": {
+          "status": "unsupported",
+          "paths": [],
+          "sources": [
+            "https://github.com/demeyer1/Autobot/blob/v0.5.0/README.md",
+            "https://github.com/demeyer1/Autobot/blob/v0.5.0/runtime/bin/autoassist"
+          ],
+          "confidence": "source",
+          "notes": "No user-global AutoBot MCP server configuration file exists in the v0.5.0 release tree."
+        },
+        "local": {
+          "status": "unsupported",
+          "paths": [],
+          "sources": [
+            "https://github.com/demeyer1/Autobot/blob/v0.5.0/README.md",
+            "https://github.com/demeyer1/Autobot/blob/v0.5.0/runtime/bin/autoassist"
+          ],
+          "confidence": "source",
+          "notes": "No project-local AutoBot MCP server configuration file or project-root .mcp.json reader exists in the v0.5.0 release tree."
+        },
+        "sources": [
+          "https://github.com/demeyer1/Autobot/blob/v0.5.0/README.md",
+          "https://github.com/demeyer1/Autobot/blob/v0.5.0/runtime/bin/autoassist",
+          "https://github.com/demeyer1/Autobot/releases/tag/v0.5.0"
+        ],
+        "confidence": "source",
+        "notes": "The v0.5.0 release tree has no AutoBot MCP client configuration or .mcp.json reader. MCP references describe host ChatGPT/Codex tools and connectors, not an AutoBot-native MCP surface."
+      }
+    },
+    {
       "key": "antigravity-cli",
       "name": "Antigravity CLI",
       "version": "1.5.9",
