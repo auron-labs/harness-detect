@@ -42778,6 +42778,238 @@
           }
         }
       }
+    },
+    {
+      "key": "proliferate",
+      "name": "Proliferate",
+      "version": "0.4.30",
+      "aliases": [
+        "proliferate-ai/proliferate"
+      ],
+      "executables": [],
+      "paths": [
+        {
+          "id": "production-app-root",
+          "kind": "dir",
+          "template": "${PROLIFERATE_ROOT}",
+          "category": "state"
+        },
+        {
+          "id": "production-config",
+          "kind": "file",
+          "template": "${PROLIFERATE_ROOT}/config.json",
+          "category": "config"
+        },
+        {
+          "id": "production-runtime-info",
+          "kind": "file",
+          "template": "${PROLIFERATE_ROOT}/runtime-info.json",
+          "category": "state"
+        },
+        {
+          "id": "production-logs",
+          "kind": "dir",
+          "template": "${PROLIFERATE_ROOT}/logs",
+          "category": "state"
+        },
+        {
+          "id": "production-anyharness-runtime",
+          "kind": "dir",
+          "template": "${PROLIFERATE_ANYHARNESS_ROOT}",
+          "category": "state"
+        },
+        {
+          "id": "development-app-root",
+          "kind": "dir",
+          "template": "${PROLIFERATE_DEV_ROOT}",
+          "category": "state"
+        },
+        {
+          "id": "development-config",
+          "kind": "file",
+          "template": "${PROLIFERATE_DEV_ROOT}/config.json",
+          "category": "config"
+        },
+        {
+          "id": "development-runtime-info",
+          "kind": "file",
+          "template": "${PROLIFERATE_DEV_ROOT}/runtime-info.json",
+          "category": "state"
+        },
+        {
+          "id": "development-logs",
+          "kind": "dir",
+          "template": "${PROLIFERATE_DEV_ROOT}/logs",
+          "category": "state"
+        },
+        {
+          "id": "development-anyharness-runtime",
+          "kind": "dir",
+          "template": "${PROLIFERATE_DEV_ANYHARNESS_ROOT}",
+          "category": "state"
+        }
+      ],
+      "env": [
+        {
+          "name": "PROLIFERATE_DEV",
+          "description": "Presence enables the native desktop and runtime development profile; even an empty value counts as present."
+        },
+        {
+          "name": "PROLIFERATE_DEV_HOME",
+          "description": "Overrides the development desktop application root only when PROLIFERATE_DEV is present."
+        },
+        {
+          "name": "ANYHARNESS_DEV_RUNTIME_HOME",
+          "description": "Overrides the development AnyHarness runtime root only when PROLIFERATE_DEV is present."
+        }
+      ],
+      "roots": [
+        {
+          "name": "PROLIFERATE_ROOT",
+          "fallback": "${HOME}/.proliferate"
+        },
+        {
+          "name": "PROLIFERATE_DEV_ROOT",
+          "env": "PROLIFERATE_DEV_HOME",
+          "overrideWhen": "PROLIFERATE_DEV",
+          "fallback": "${HOME}/.proliferate-local"
+        },
+        {
+          "name": "PROLIFERATE_ANYHARNESS_ROOT",
+          "fallback": "${PROLIFERATE_ROOT}/anyharness"
+        },
+        {
+          "name": "PROLIFERATE_DEV_ANYHARNESS_ROOT",
+          "env": "ANYHARNESS_DEV_RUNTIME_HOME",
+          "overrideWhen": "PROLIFERATE_DEV",
+          "fallback": "${PROLIFERATE_DEV_ROOT}/anyharness"
+        }
+      ],
+      "sources": [
+        "https://github.com/proliferate-ai/proliferate/blob/main/README.md",
+        "https://github.com/proliferate-ai/proliferate/blob/main/apps/desktop/src-tauri/src/app_config.rs",
+        "https://github.com/proliferate-ai/proliferate/blob/main/anyharness/crates/anyharness-lib/src/app/config.rs"
+      ],
+      "installations": [
+        {
+          "method": "binary",
+          "platforms": [
+            "darwin",
+            "win32"
+          ],
+          "url": "https://github.com/proliferate-ai/proliferate/releases/tag/desktop-v0.4.30",
+          "notes": "Desktop releases provide a macOS Apple Silicon DMG and an opt-in beta Windows x64 NSIS installer. No Linux desktop installer or global CLI installation is established."
+        }
+      ],
+      "acp": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
+      },
+      "mcp": {
+        "status": "unknown",
+        "mcpJson": "unknown",
+        "global": {
+          "status": "unknown",
+          "paths": [],
+          "sources": [],
+          "confidence": "unknown"
+        },
+        "local": {
+          "status": "unknown",
+          "paths": [],
+          "sources": [],
+          "confidence": "unknown"
+        },
+        "sources": [],
+        "confidence": "unknown"
+      },
+      "support": {
+        "config": {
+          "global": {
+            "status": "supported",
+            "paths": [
+              {
+                "id": "production-config",
+                "kind": "file",
+                "template": "${PROLIFERATE_ROOT}/config.json"
+              },
+              {
+                "id": "development-config",
+                "kind": "file",
+                "template": "${PROLIFERATE_DEV_ROOT}/config.json"
+              }
+            ],
+            "sources": [
+              "https://github.com/proliferate-ai/proliferate/blob/main/apps/desktop/src-tauri/src/app_config.rs"
+            ],
+            "confidence": "source",
+            "notes": "The production config lives under .proliferate. The development config lives under .proliferate-local by default; PROLIFERATE_DEV_HOME relocates it only while PROLIFERATE_DEV is present."
+          },
+          "local": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          }
+        },
+        "skills": {
+          "global": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          },
+          "local": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          }
+        },
+        "commands": {
+          "global": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          },
+          "local": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          }
+        },
+        "agents": {
+          "global": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          },
+          "local": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          }
+        },
+        "agentsSkills": {
+          "global": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          },
+          "local": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          }
+        }
+      }
     }
   ]
 }

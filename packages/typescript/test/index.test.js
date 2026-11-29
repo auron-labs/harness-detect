@@ -325,6 +325,26 @@ test("checkHarness expands tilde root overrides", () => {
   assert.equal(settings?.path, "/Users/test/prime-agent/settings.json");
 });
 
+test("checkHarness gates Proliferate dev overrides on flag presence", () => {
+  const env = {
+    HOME: "/Users/test",
+    PATH: "",
+    PROLIFERATE_DEV_HOME: "/tmp/proliferate-dev-home",
+  };
+
+  const options = { cwd: "/repo", env };
+
+  const devConfigPath = () =>
+    checkHarness("proliferate", options).paths.find(
+      (entry) => entry.id === "development-config"
+    )?.path;
+
+  assert.equal(devConfigPath(), "/Users/test/.proliferate-local/config.json");
+
+  env.PROLIFERATE_DEV = "";
+  assert.equal(devConfigPath(), "/tmp/proliferate-dev-home/config.json");
+});
+
 test("checkHarness honors Prime Agent session override precedence", () => {
   const result = checkHarness("prime-agent", {
     cwd: "/repo",

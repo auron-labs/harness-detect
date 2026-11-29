@@ -15338,6 +15338,330 @@
       }
     },
     {
+      "id": "check-proliferate-production-config",
+      "operation": "checkHarness",
+      "input": "proliferate",
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": ""
+      },
+      "setup": [
+        {
+          "type": "dir",
+          "path": "${HOME}/.proliferate"
+        },
+        {
+          "type": "file",
+          "path": "${HOME}/.proliferate/config.json",
+          "content": "{}"
+        }
+      ],
+      "expect": {
+        "key": "proliferate",
+        "installed": true,
+        "executablePath": null,
+        "matchedPathIds": ["production-app-root", "production-config"],
+        "pathAssertions": [
+          {
+            "id": "production-config",
+            "path": "${HOME}/.proliferate/config.json",
+            "exists": true
+          },
+          {
+            "id": "development-config",
+            "path": "${HOME}/.proliferate-local/config.json",
+            "exists": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-proliferate-development-default-config",
+      "operation": "checkHarness",
+      "input": "proliferate-ai/proliferate",
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": ""
+      },
+      "setup": [
+        {
+          "type": "dir",
+          "path": "${HOME}/.proliferate-local"
+        },
+        {
+          "type": "file",
+          "path": "${HOME}/.proliferate-local/config.json",
+          "content": "{}"
+        }
+      ],
+      "expect": {
+        "key": "proliferate",
+        "installed": true,
+        "executablePath": null,
+        "matchedPathIds": ["development-app-root", "development-config"],
+        "pathAssertions": [
+          {
+            "id": "development-config",
+            "path": "${HOME}/.proliferate-local/config.json",
+            "exists": true
+          },
+          {
+            "id": "development-anyharness-runtime",
+            "path": "${HOME}/.proliferate-local/anyharness",
+            "exists": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-proliferate-active-dev-home-override",
+      "operation": "checkHarness",
+      "input": "proliferate",
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": "",
+        "PROLIFERATE_DEV": "1",
+        "PROLIFERATE_DEV_HOME": "${TMP}/proliferate-dev-home"
+      },
+      "setup": [
+        {
+          "type": "dir",
+          "path": "${TMP}/proliferate-dev-home"
+        },
+        {
+          "type": "file",
+          "path": "${TMP}/proliferate-dev-home/config.json",
+          "content": "{}"
+        }
+      ],
+      "expect": {
+        "key": "proliferate",
+        "installed": true,
+        "executablePath": null,
+        "matchedPathIds": ["development-app-root", "development-config"],
+        "pathAssertions": [
+          {
+            "id": "development-config",
+            "path": "${TMP}/proliferate-dev-home/config.json",
+            "exists": true
+          },
+          {
+            "id": "development-anyharness-runtime",
+            "path": "${TMP}/proliferate-dev-home/anyharness",
+            "exists": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-proliferate-inactive-dev-home-override",
+      "operation": "checkHarness",
+      "input": "proliferate",
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": "",
+        "PROLIFERATE_DEV_HOME": "${TMP}/inactive-proliferate-dev-home"
+      },
+      "setup": [
+        {
+          "type": "dir",
+          "path": "${TMP}/inactive-proliferate-dev-home"
+        },
+        {
+          "type": "file",
+          "path": "${TMP}/inactive-proliferate-dev-home/config.json",
+          "content": "{}"
+        }
+      ],
+      "expect": {
+        "key": "proliferate",
+        "installed": false,
+        "executablePath": null,
+        "matchedPathIds": [],
+        "pathAssertions": [
+          {
+            "id": "development-config",
+            "path": "${HOME}/.proliferate-local/config.json",
+            "exists": false
+          },
+          {
+            "id": "development-anyharness-runtime",
+            "path": "${HOME}/.proliferate-local/anyharness",
+            "exists": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-proliferate-active-anyharness-runtime-override",
+      "operation": "checkHarness",
+      "input": "proliferate",
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": "",
+        "PROLIFERATE_DEV": "1",
+        "ANYHARNESS_DEV_RUNTIME_HOME": "${TMP}/proliferate-anyharness-dev"
+      },
+      "setup": [
+        {
+          "type": "dir",
+          "path": "${TMP}/proliferate-anyharness-dev"
+        }
+      ],
+      "expect": {
+        "key": "proliferate",
+        "installed": true,
+        "executablePath": null,
+        "matchedPathIds": ["development-anyharness-runtime"],
+        "pathAssertions": [
+          {
+            "id": "development-anyharness-runtime",
+            "path": "${TMP}/proliferate-anyharness-dev",
+            "exists": true
+          },
+          {
+            "id": "development-config",
+            "path": "${HOME}/.proliferate-local/config.json",
+            "exists": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-proliferate-inactive-anyharness-runtime-override",
+      "operation": "checkHarness",
+      "input": "proliferate",
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": "",
+        "ANYHARNESS_DEV_RUNTIME_HOME": "${TMP}/inactive-proliferate-anyharness"
+      },
+      "setup": [
+        {
+          "type": "dir",
+          "path": "${TMP}/inactive-proliferate-anyharness"
+        }
+      ],
+      "expect": {
+        "key": "proliferate",
+        "installed": false,
+        "executablePath": null,
+        "matchedPathIds": [],
+        "pathAssertions": [
+          {
+            "id": "development-anyharness-runtime",
+            "path": "${HOME}/.proliferate-local/anyharness",
+            "exists": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-proliferate-empty-dev-flag-enables-override",
+      "operation": "checkHarness",
+      "input": "proliferate",
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": "",
+        "PROLIFERATE_DEV": "",
+        "PROLIFERATE_DEV_HOME": "${TMP}/empty-flag-proliferate-dev-home"
+      },
+      "setup": [
+        {
+          "type": "dir",
+          "path": "${TMP}/empty-flag-proliferate-dev-home"
+        },
+        {
+          "type": "file",
+          "path": "${TMP}/empty-flag-proliferate-dev-home/config.json",
+          "content": "{}"
+        }
+      ],
+      "expect": {
+        "key": "proliferate",
+        "installed": true,
+        "executablePath": null,
+        "matchedPathIds": ["development-app-root", "development-config"],
+        "pathAssertions": [
+          {
+            "id": "development-config",
+            "path": "${TMP}/empty-flag-proliferate-dev-home/config.json",
+            "exists": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "resolve-template-proliferate-production-config",
+      "operation": "resolveHarnessTemplate",
+      "input": "proliferate",
+      "template": "${PROLIFERATE_ROOT}/config.json",
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": ""
+      },
+      "setup": [],
+      "expect": {
+        "path": "${HOME}/.proliferate/config.json"
+      }
+    },
+    {
+      "id": "resolve-template-proliferate-development-config-default",
+      "operation": "resolveHarnessTemplate",
+      "input": "proliferate",
+      "template": "${PROLIFERATE_DEV_ROOT}/config.json",
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": ""
+      },
+      "setup": [],
+      "expect": {
+        "path": "${HOME}/.proliferate-local/config.json"
+      }
+    },
+    {
+      "id": "resolve-template-proliferate-development-config-active-override",
+      "operation": "resolveHarnessTemplate",
+      "input": "proliferate",
+      "template": "${PROLIFERATE_DEV_ROOT}/config.json",
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": "",
+        "PROLIFERATE_DEV": "",
+        "PROLIFERATE_DEV_HOME": "${TMP}/template-proliferate-dev-home"
+      },
+      "setup": [],
+      "expect": {
+        "path": "${TMP}/template-proliferate-dev-home/config.json"
+      }
+    },
+    {
+      "id": "resolve-template-proliferate-development-config-inactive-override",
+      "operation": "resolveHarnessTemplate",
+      "input": "proliferate",
+      "template": "${PROLIFERATE_DEV_ROOT}/config.json",
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": "",
+        "PROLIFERATE_DEV_HOME": "${TMP}/ignored-template-proliferate-dev-home"
+      },
+      "setup": [],
+      "expect": {
+        "path": "${HOME}/.proliferate-local/config.json"
+      }
+    },
+    {
       "id": "resolve-template-claude-skills-default",
       "operation": "resolveHarnessTemplate",
       "input": "claude",
