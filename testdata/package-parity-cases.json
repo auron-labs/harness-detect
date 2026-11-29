@@ -15443,6 +15443,277 @@
       "expect": {
         "error": "Unknown harness: not-a-harness"
       }
+    },
+    {
+      "id": "check-ailice-alias-executable",
+      "operation": "checkHarness",
+      "input": "myshell-ai/ailice",
+      "platforms": ["darwin", "linux"],
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": "${BIN}"
+      },
+      "setup": [
+        {
+          "type": "executable",
+          "path": "${BIN}/ailice",
+          "content": "#!/bin/sh\nexit 0\n"
+        }
+      ],
+      "expect": {
+        "key": "ailice",
+        "installed": true,
+        "executablePath": "${BIN}/ailice",
+        "matchedPathIds": []
+      }
+    },
+    {
+      "id": "check-ailice-linux-config-default",
+      "operation": "checkHarness",
+      "input": "ailice",
+      "platforms": ["linux"],
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": ""
+      },
+      "setup": [
+        {
+          "type": "file",
+          "path": "${HOME}/.config/ailice/config.json",
+          "content": ""
+        }
+      ],
+      "expect": {
+        "key": "ailice",
+        "installed": true,
+        "executablePath": null,
+        "matchedPathIds": ["linux-config"],
+        "pathAssertions": [
+          {
+            "id": "linux-config",
+            "path": "${HOME}/.config/ailice/config.json",
+            "exists": true
+          },
+          {
+            "id": "linux-state",
+            "path": "${HOME}/.local/share/ailice",
+            "exists": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-ailice-linux-xdg-redirection",
+      "operation": "checkHarness",
+      "input": "ailice",
+      "platforms": ["linux"],
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": "",
+        "XDG_CONFIG_HOME": "${TMP}/ailice-xdg-config",
+        "XDG_DATA_HOME": "${TMP}/ailice-xdg-data"
+      },
+      "setup": [
+        {
+          "type": "file",
+          "path": "${TMP}/ailice-xdg-config/ailice/config.json",
+          "content": ""
+        },
+        {
+          "type": "dir",
+          "path": "${TMP}/ailice-xdg-data/ailice"
+        }
+      ],
+      "expect": {
+        "key": "ailice",
+        "installed": true,
+        "executablePath": null,
+        "matchedPathIds": ["linux-config", "linux-state"],
+        "pathAssertions": [
+          {
+            "id": "linux-config",
+            "path": "${TMP}/ailice-xdg-config/ailice/config.json",
+            "exists": true
+          },
+          {
+            "id": "linux-state",
+            "path": "${TMP}/ailice-xdg-data/ailice",
+            "exists": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-ailice-macos-config-preferences",
+      "operation": "checkHarness",
+      "input": "ailice",
+      "platforms": ["darwin"],
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": ""
+      },
+      "setup": [
+        {
+          "type": "file",
+          "path": "${HOME}/Library/Preferences/ailice/config.json",
+          "content": ""
+        }
+      ],
+      "expect": {
+        "key": "ailice",
+        "installed": true,
+        "executablePath": null,
+        "matchedPathIds": ["macos-config"],
+        "pathAssertions": [
+          {
+            "id": "macos-config",
+            "path": "${HOME}/Library/Preferences/ailice/config.json",
+            "exists": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-ailice-macos-state-application-support",
+      "operation": "checkHarness",
+      "input": "ailice",
+      "platforms": ["darwin"],
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": ""
+      },
+      "setup": [
+        {
+          "type": "dir",
+          "path": "${HOME}/Library/Application Support/ailice"
+        }
+      ],
+      "expect": {
+        "key": "ailice",
+        "installed": true,
+        "executablePath": null,
+        "matchedPathIds": ["macos-state"],
+        "pathAssertions": [
+          {
+            "id": "macos-state",
+            "path": "${HOME}/Library/Application Support/ailice",
+            "exists": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-ailice-windows-localappdata-config-state",
+      "operation": "checkHarness",
+      "input": "ailice",
+      "platforms": ["win32"],
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": "",
+        "LOCALAPPDATA": "${TMP}/ailice-local-appdata",
+        "USERPROFILE": "${TMP}/ailice-profile"
+      },
+      "setup": [
+        {
+          "type": "file",
+          "path": "${TMP}/ailice-local-appdata/Steven Lu/ailice/config.json",
+          "content": ""
+        }
+      ],
+      "expect": {
+        "key": "ailice",
+        "installed": true,
+        "executablePath": null,
+        "matchedPathIds": ["windows-config", "windows-state"],
+        "pathAssertions": [
+          {
+            "id": "windows-config",
+            "path": "${TMP}/ailice-local-appdata/Steven Lu/ailice/config.json",
+            "exists": true
+          },
+          {
+            "id": "windows-state",
+            "path": "${TMP}/ailice-local-appdata/Steven Lu/ailice",
+            "exists": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-ailice-windows-userprofile-fallback",
+      "operation": "checkHarness",
+      "input": "ailice",
+      "platforms": ["win32"],
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": "",
+        "USERPROFILE": "${TMP}/ailice-profile"
+      },
+      "setup": [
+        {
+          "type": "file",
+          "path": "${TMP}/ailice-profile/AppData/Local/Steven Lu/ailice/config.json",
+          "content": ""
+        }
+      ],
+      "expect": {
+        "key": "ailice",
+        "installed": true,
+        "executablePath": null,
+        "matchedPathIds": ["windows-config", "windows-state"],
+        "pathAssertions": [
+          {
+            "id": "windows-config",
+            "path": "${TMP}/ailice-profile/AppData/Local/Steven Lu/ailice/config.json",
+            "exists": true
+          },
+          {
+            "id": "windows-state",
+            "path": "${TMP}/ailice-profile/AppData/Local/Steven Lu/ailice",
+            "exists": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-ailice-ignores-project-and-shared-files",
+      "operation": "checkHarness",
+      "input": "ailice",
+      "platforms": ["darwin", "linux", "win32"],
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": ""
+      },
+      "setup": [
+        {
+          "type": "file",
+          "path": "${CWD}/config.json",
+          "content": ""
+        },
+        {
+          "type": "file",
+          "path": "${CWD}/.mcp.json",
+          "content": ""
+        },
+        {
+          "type": "dir",
+          "path": "${CWD}/.agents/skills"
+        }
+      ],
+      "expect": {
+        "key": "ailice",
+        "installed": false,
+        "executablePath": null,
+        "matchedPathIds": []
+      }
     }
   ]
 }
