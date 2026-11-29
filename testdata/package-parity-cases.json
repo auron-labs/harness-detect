@@ -15443,6 +15443,315 @@
       "expect": {
         "error": "Unknown harness: not-a-harness"
       }
+    },
+    {
+      "id": "check-claudexor-default-config-and-alias",
+      "operation": "checkHarness",
+      "input": "razzant/claudexor",
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": ""
+      },
+      "setup": [
+        {
+          "type": "file",
+          "path": "${HOME}/.claudexor/v3/config.yaml",
+          "content": "version: 1\n"
+        }
+      ],
+      "expect": {
+        "key": "claudexor",
+        "installed": true,
+        "executablePath": null,
+        "matchedPathIds": ["config"],
+        "pathAssertions": [
+          {
+            "id": "config",
+            "path": "${HOME}/.claudexor/v3/config.yaml",
+            "exists": true
+          },
+          {
+            "id": "project-config",
+            "path": "${CWD}/.claudexor/config.yaml",
+            "exists": false
+          },
+          {
+            "id": "project-state",
+            "path": "${HOME}/.claudexor/v3/projects",
+            "exists": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-claudexor-config-dir-override",
+      "operation": "checkHarness",
+      "input": "claudexor",
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "CLAUDEXOR_CONFIG_DIR": "${TMP}/claudexor-root",
+        "PATH": ""
+      },
+      "setup": [
+        {
+          "type": "file",
+          "path": "${TMP}/claudexor-root/config.yaml",
+          "content": "version: 1\n"
+        }
+      ],
+      "expect": {
+        "key": "claudexor",
+        "installed": true,
+        "executablePath": null,
+        "matchedPathIds": ["config"],
+        "pathAssertions": [
+          {
+            "id": "config",
+            "path": "${TMP}/claudexor-root/config.yaml",
+            "exists": true
+          },
+          {
+            "id": "project-state",
+            "path": "${TMP}/claudexor-root/projects",
+            "exists": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-claudexor-override-does-not-fall-back",
+      "operation": "checkHarness",
+      "input": "claudexor",
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "CLAUDEXOR_CONFIG_DIR": "${TMP}/claudexor-root",
+        "PATH": ""
+      },
+      "setup": [
+        {
+          "type": "file",
+          "path": "${HOME}/.claudexor/v3/config.yaml",
+          "content": "version: 1\n"
+        }
+      ],
+      "expect": {
+        "key": "claudexor",
+        "installed": false,
+        "executablePath": null,
+        "matchedPathIds": [],
+        "pathAssertions": [
+          {
+            "id": "config",
+            "path": "${TMP}/claudexor-root/config.yaml",
+            "exists": false
+          },
+          {
+            "id": "project-state",
+            "path": "${TMP}/claudexor-root/projects",
+            "exists": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-claudexor-project-config",
+      "operation": "checkHarness",
+      "input": "claudexor",
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": ""
+      },
+      "setup": [
+        {
+          "type": "file",
+          "path": "${CWD}/.claudexor/config.yaml",
+          "content": "version: 1\n"
+        }
+      ],
+      "expect": {
+        "key": "claudexor",
+        "installed": true,
+        "executablePath": null,
+        "matchedPathIds": ["project-config"],
+        "pathAssertions": [
+          {
+            "id": "project-config",
+            "path": "${CWD}/.claudexor/config.yaml",
+            "exists": true
+          },
+          {
+            "id": "config",
+            "path": "${HOME}/.claudexor/v3/config.yaml",
+            "exists": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-claudexor-ignores-legacy-and-lookalikes",
+      "operation": "checkHarness",
+      "input": "claudexor",
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": ""
+      },
+      "setup": [
+        {
+          "type": "dir",
+          "path": "${HOME}/.claudexor/v2"
+        },
+        {
+          "type": "file",
+          "path": "${HOME}/.claudexor/v3/not-config.yaml",
+          "content": "version: 1\n"
+        },
+        {
+          "type": "file",
+          "path": "${HOME}/.claudexor/v3/config.yml",
+          "content": "version: 1\n"
+        },
+        {
+          "type": "dir",
+          "path": "${CWD}/.claudexor"
+        },
+        {
+          "type": "file",
+          "path": "${CWD}/.claudexor/settings.yaml",
+          "content": "version: 1\n"
+        }
+      ],
+      "expect": {
+        "key": "claudexor",
+        "installed": false,
+        "executablePath": null,
+        "matchedPathIds": []
+      }
+    },
+    {
+      "id": "check-claudexor-macos-install-paths",
+      "operation": "checkHarness",
+      "input": "claudexor",
+      "platforms": ["darwin"],
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": ""
+      },
+      "setup": [
+        {
+          "type": "dir",
+          "path": "${HOME}/.claudexor/runtime"
+        }
+      ],
+      "expect": {
+        "key": "claudexor",
+        "installed": true,
+        "executablePath": null,
+        "matchedPathIds": ["macos-runtime"],
+        "pathAssertions": [
+          {
+            "id": "macos-runtime",
+            "path": "${HOME}/.claudexor/runtime",
+            "exists": true
+          },
+          {
+            "id": "macos-app",
+            "path": "/Applications/Claudexor.app",
+            "exists": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "acp-launches-claudexor",
+      "operation": "detectInstalledAcpLaunches",
+      "platforms": ["darwin", "linux"],
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": "${BIN}"
+      },
+      "setup": [
+        {
+          "type": "executable",
+          "path": "${BIN}/claudexor",
+          "content": "#!/bin/sh\nexit 0\n"
+        }
+      ],
+      "expect": {
+        "launches": [
+          {
+            "key": "claudexor",
+            "command": "${BIN}/claudexor",
+            "args": ["acp", "serve"]
+          }
+        ]
+      }
+    },
+    {
+      "id": "acp-launches-claudexor-not-windows",
+      "operation": "detectInstalledAcpLaunches",
+      "platforms": ["win32"],
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": "${BIN}"
+      },
+      "setup": [
+        {
+          "type": "executable",
+          "path": "${BIN}/claudexor.exe",
+          "content": ""
+        }
+      ],
+      "expect": {
+        "launches": []
+      }
+    },
+    {
+      "id": "acp-claudexor",
+      "operation": "getHarnessAcp",
+      "input": "razzant/claudexor",
+      "expect": {
+        "key": "claudexor"
+      }
+    },
+    {
+      "id": "mcp-claudexor",
+      "operation": "getHarnessMcp",
+      "input": "claudexor",
+      "expect": {
+        "key": "claudexor"
+      }
+    },
+    {
+      "id": "translate-claudexor-has-no-user-mcp-target",
+      "operation": "translateMcpJson",
+      "input": "claudexor",
+      "scope": "local",
+      "mcpJson": {
+        "mcpServers": {
+          "docs": {
+            "command": "docs-mcp"
+          }
+        }
+      },
+      "expect": {
+        "error": "Harness claudexor has no file-based MCP config for scope local"
+      }
+    },
+    {
+      "id": "support-record-claudexor",
+      "operation": "getHarnessSupport",
+      "input": "claudexor",
+      "expect": {
+        "key": "claudexor"
+      }
     }
   ]
 }
