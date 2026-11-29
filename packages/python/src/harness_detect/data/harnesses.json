@@ -42778,6 +42778,154 @@
           }
         }
       }
+    },
+    {
+      "key": "sweep",
+      "name": "Sweep (legacy repository bot)",
+      "version": "2.1.1",
+      "aliases": [
+        "sweepai",
+        "sweepai/sweep"
+      ],
+      "executables": [],
+      "paths": [
+        {
+          "id": "project-config",
+          "category": "project",
+          "kind": "file",
+          "template": "${CWD}/sweep.yaml"
+        }
+      ],
+      "env": [],
+      "sources": [
+        "https://github.com/sweepai/sweep/blob/a8b8b67bda4f89faac9314d34e7c7d5a64f76046/sweepai/config/client.py#L192-L227",
+        "https://github.com/sweepai/sweep/blob/a8b8b67bda4f89faac9314d34e7c7d5a64f76046/sweepai/config/client.py#L414-L435",
+        "https://github.com/sweepai/sweep/blob/a8b8b67bda4f89faac9314d34e7c7d5a64f76046/sweepai/handlers/on_ticket.py#L553-L665",
+        "https://github.com/sweepai/sweep/blob/a8b8b67bda4f89faac9314d34e7c7d5a64f76046/docs/pages/usage/config.mdx#L3-L42",
+        "https://github.com/sweepai/sweep/blob/a8b8b67bda4f89faac9314d34e7c7d5a64f76046/docs/pages/deployment.mdx#L9-L20",
+        "https://github.com/sweepai/sweep/blob/a8b8b67bda4f89faac9314d34e7c7d5a64f76046/README.md#L1-L5",
+        "https://pypi.org/project/sweepai/2.1.1/",
+        "https://pypi.org/project/sweepai/3.2.5/"
+      ],
+      "installations": [
+        {
+          "method": "pip",
+          "package": "sweepai",
+          "command": "pip install sweepai==2.1.1",
+          "url": "https://pypi.org/project/sweepai/2.1.1/",
+          "notes": "Pin the legacy repository-bot line. The sweep and sweepai console scripts are deliberately not detection signals because sweepai 3.x reused those names for the later Sweep Chat CLI; the 3.2.5 wheel contains no sweep.yaml repository-bot implementation."
+        },
+        {
+          "method": "manual",
+          "url": "https://github.com/sweepai/sweep/blob/a8b8b67bda4f89faac9314d34e7c7d5a64f76046/docs/pages/deployment.mdx#L9-L20",
+          "notes": "Self-hosted GitHub App deployment uses Docker Compose and requires GitHub App, license, and API-key setup. Container-only deployment is not a host detection signal."
+        }
+      ],
+      "support": {
+        "config": {
+          "global": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          },
+          "local": {
+            "status": "supported",
+            "paths": [
+              {
+                "id": "project-config",
+                "kind": "file",
+                "template": "${CWD}/sweep.yaml"
+              }
+            ],
+            "sources": [
+              "https://github.com/sweepai/sweep/blob/a8b8b67bda4f89faac9314d34e7c7d5a64f76046/docs/pages/usage/config.mdx#L3-L5",
+              "https://github.com/sweepai/sweep/blob/a8b8b67bda4f89faac9314d34e7c7d5a64f76046/sweepai/config/client.py#L217-L227"
+            ],
+            "confidence": "official",
+            "notes": "Legacy repository bot configuration. The current upstream README redirects users to the newer JetBrains product; this path is not verified for that plugin. A checked-in sweep.yaml indicates configured repository use, not a running local agent."
+          }
+        },
+        "skills": {
+          "global": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          },
+          "local": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          }
+        },
+        "commands": {
+          "global": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          },
+          "local": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          }
+        },
+        "agents": {
+          "global": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          },
+          "local": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          }
+        },
+        "agentsSkills": {
+          "global": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          },
+          "local": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          }
+        }
+      },
+      "acp": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
+      },
+      "mcp": {
+        "status": "unknown",
+        "mcpJson": "unknown",
+        "global": {
+          "status": "unknown",
+          "paths": [],
+          "sources": [],
+          "confidence": "unknown"
+        },
+        "local": {
+          "status": "unknown",
+          "paths": [],
+          "sources": [],
+          "confidence": "unknown"
+        },
+        "sources": [],
+        "confidence": "unknown"
+      }
     }
   ]
 }

@@ -4,7 +4,7 @@
 
 Generated from `packages/data/harnesses.json`. Rows are sorted by `harness.key`.
 
-Support leaf status totals: supported: 657; unsupported: 187; unknown: 626. Unknown leaves stay explicit until the registry support metadata is verified.
+Support leaf status totals: supported: 658; unsupported: 187; unknown: 635. Unknown leaves stay explicit until the registry support metadata is verified.
 
 | Harness | global config | local config | global skills | local skills | global commands | local commands | global agents | local agents | global `.agents/skills` | local `.agents/skills` | notes/source confidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -143,6 +143,7 @@ Support leaf status totals: supported: 657; unsupported: 187; unknown: 626. Unkn
 | `speakeasy-kit` — Speakeasy Kit (0.2.25) | yes<br>`${HOME}/.kit/config.toml` | unknown | yes<br>`${HOME}/.agents/skills` | yes<br>`${CWD}/.agents/skills` | unknown | unknown | unknown | unknown | yes<br>`${HOME}/.agents/skills` | yes<br>`${CWD}/.agents/skills` | source: 5 areas; unknown: 5 areas; sources: 3<br>Kit reads the literal HOME variable and skips the file when HOME is unset or empty; the registry uses normalized HOME. |
 | `stakpak` — Stakpak (0.3.88) | yes<br>`${HOME}/.stakpak/config.toml`<br>`${HOME}/.stakpak/autopilot.toml`<br>`${USERPROFILE}/.stakpak/config.toml`<br>`${USERPROFILE}/.stakpak/autopilot.toml` | unknown | yes<br>`${HOME}/.stakpak/skills` | yes<br>`${CWD}/.stakpak/skills` | unknown | unknown | unknown | unknown | no | no | source: 5 areas; unknown: 5 areas; sources: 4<br>The main config can be selected with --config; this records the two default files, not command-line overrides.<br>Upstream reads the literal HOME environment variable on all platforms. Windows is not listed as a resolvable path here because the registry normalizes HOME to the profile directory when unset.<br>The default lookup uses .stakpak/skills, not .agents/skills. |
 | `swe-agent` — SWE-agent (1.1.0) | yes<br>`${SWE_AGENT_CONFIG_DIR}`<br>`${SWE_AGENT_CONFIG_DIR}/default.yaml` | yes<br>`${CWD}/.env` | no | no | no | no | no | no | no | no | official: 9 areas; source: 1 area; sources: 3<br>SWE-agent loads config/default.yaml; config directory defaults to package-relative, overridable via SWE_AGENT_CONFIG_DIR.<br>SWE-agent loads .env from CWD for API keys. Custom config files specified via --config flag.<br>SWE-agent has no SKILL.md-based skills system; uses tool bundles and YAML config.<br>SWE-agent has no skills system.<br>SWE-agent uses tool bundles (directories with config.yaml and bin/ scripts), not command files.<br>SWE-agent has no project-level commands directory.<br>SWE-agent configures agent behavior via YAML config, not a dedicated agents/ directory.<br>SWE-agent has no project-level agents directory.<br>SWE-agent does not support the .agents/skills standard. |
+| `sweep` — Sweep (legacy repository bot) (2.1.1) | unknown | yes<br>`${CWD}/sweep.yaml` | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | official: 1 area; unknown: 9 areas; sources: 2<br>Legacy repository bot configuration. The current upstream README redirects users to the newer JetBrains product; this path is not verified for that plugin. A checked-in sweep.yaml indicates configured repository use, not a running local agent. |
 | `tale` — Tale (0.5.107) | unknown | yes<br>`${CWD}/tale.json` | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | source: 1 area; unknown: 9 areas; sources: 1<br>Tale searches parent directories, but the detector reports only the supplied project root. A tracked tale.json or a generic Compose file alone does not prove installation. |
 | `talon` — Talon (5.39.5) | yes<br>`${TALON_ROOT}/config.json`<br>`${TALON_WINDOWS_ROOT}/config.json` | unknown | yes<br>`${TALON_ROOT}/workspace/skills`<br>`${TALON_WINDOWS_ROOT}/workspace/skills` | unknown | unknown | unknown | unknown | unknown | unknown | unknown | source: 2 areas; unknown: 8 areas; sources: 4 |
 | `tianshu` — Tianshu Harness (3.37.4) | yes<br>`${TIANSHU_EXPLICIT_CONFIG}`<br>`${TIANSHU_DATA_ROOT}/config.json`<br>`${TIANSHU_WINDOWS_ROOT}/config.json` | yes<br>`${CWD}/.rivet-config.json` | yes<br>`${HOME}/.rivet/skills`<br>`${USERPROFILE}/.rivet/skills` | yes<br>`${CWD}/.rivet/skills` | unknown | yes<br>`${CWD}/.rivet/commands` | unknown | yes<br>`${CWD}/.rivet/agents` | yes<br>`${HOME}/.agents/skills`<br>`${USERPROFILE}/.agents/skills` | yes<br>`${CWD}/.agents/skills` | source: 8 areas; unknown: 2 areas; sources: 7<br>The CLI prefers RIVET_CONFIG_PATH, then the data root chosen by RIVET_HOME, launcher.json, or the platform default. Detection does not follow launcher.json contents or use arbitrary config overrides as proof of installation.<br>Upstream checks parent directories as well; pass the project root as cwd for detection.<br>The global skills loader uses the OS home, not RIVET_HOME.<br>Project skills require workspace trust.<br>Project command files require workspace trust.<br>Project agent profiles require workspace trust. |
@@ -158,7 +159,7 @@ Support leaf status totals: supported: 657; unsupported: 187; unknown: 626. Unkn
 
 ## MCP
 
-MCP client status: supported: 105; unsupported: 11; unknown: 31. Project-root `.mcp.json`: supported: 17; unsupported: 56; unknown: 74. The translation column lists the server container and the transports `translateMcpJson` can write.
+MCP client status: supported: 105; unsupported: 11; unknown: 32. Project-root `.mcp.json`: supported: 17; unsupported: 56; unknown: 75. The translation column lists the server container and the transports `translateMcpJson` can write.
 
 | Harness | MCP | `.mcp.json` | global config | local config | translation |
 | --- | --- | --- | --- | --- | --- |
@@ -297,6 +298,7 @@ MCP client status: supported: 105; unsupported: 11; unknown: 31. Project-root `.
 | `speakeasy-kit` | supported | supported | supported (no config file) | supported (no config file) | — |
 | `stakpak` | supported | unsupported | supported (no config file) | supported (no config file) | — |
 | `swe-agent` | unsupported | unsupported | unsupported | unsupported | — |
+| `sweep` | unknown | unknown | unknown | unknown | — |
 | `tale` | unsupported | unsupported | unknown | unknown | — |
 | `talon` | supported | unknown | unknown | unknown | — |
 | `tianshu` | supported | unsupported | supported (no config file) | supported (no config file) | — |
