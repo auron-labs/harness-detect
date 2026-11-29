@@ -15338,6 +15338,140 @@
       }
     },
     {
+      "id": "check-fractal-project-root",
+      "operation": "checkHarness",
+      "input": "fractal",
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": ""
+      },
+      "setup": [
+        {
+          "type": "dir",
+          "path": "${CWD}/.fractal"
+        }
+      ],
+      "expect": {
+        "key": "fractal",
+        "installed": true,
+        "executablePath": null,
+        "matchedPathIds": ["project-root"],
+        "pathAssertions": [
+          {
+            "id": "project-root",
+            "path": "${CWD}/.fractal",
+            "exists": true
+          },
+          {
+            "id": "global-claude-fractal-skill",
+            "path": "${HOME}/.claude/skills/fractal/SKILL.md",
+            "exists": false
+          },
+          {
+            "id": "project-agents-fractal-skill",
+            "path": "${CWD}/.agents/skills/fractal/SKILL.md",
+            "exists": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-fractal-exact-skill-file",
+      "operation": "checkHarness",
+      "input": "fractal",
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": ""
+      },
+      "setup": [
+        {
+          "type": "file",
+          "path": "${HOME}/.claude/skills/fractal/SKILL.md",
+          "content": "---\nname: fractal\n---\n"
+        }
+      ],
+      "expect": {
+        "key": "fractal",
+        "installed": true,
+        "executablePath": null,
+        "matchedPathIds": ["global-claude-fractal-skill"],
+        "pathAssertions": [
+          {
+            "id": "project-root",
+            "path": "${CWD}/.fractal",
+            "exists": false
+          },
+          {
+            "id": "global-claude-fractal-skill",
+            "path": "${HOME}/.claude/skills/fractal/SKILL.md",
+            "exists": true
+          },
+          {
+            "id": "global-agents-fractal-skill",
+            "path": "${HOME}/.agents/skills/fractal/SKILL.md",
+            "exists": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-fractal-ignores-bare-shared-skill-and-worktree-roots",
+      "operation": "checkHarness",
+      "input": "fractal",
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": ""
+      },
+      "setup": [
+        {
+          "type": "dir",
+          "path": "${HOME}/.claude/skills"
+        },
+        {
+          "type": "dir",
+          "path": "${HOME}/.agents/skills"
+        },
+        {
+          "type": "dir",
+          "path": "${CWD}/.claude/skills"
+        },
+        {
+          "type": "dir",
+          "path": "${CWD}/.agents/skills"
+        },
+        {
+          "type": "dir",
+          "path": "${CWD}/.worktrees"
+        }
+      ],
+      "expect": {
+        "key": "fractal",
+        "installed": false,
+        "executablePath": null,
+        "matchedPathIds": [],
+        "pathAssertions": [
+          {
+            "id": "project-root",
+            "path": "${CWD}/.fractal",
+            "exists": false
+          },
+          {
+            "id": "global-claude-fractal-skill",
+            "path": "${HOME}/.claude/skills/fractal/SKILL.md",
+            "exists": false
+          },
+          {
+            "id": "project-agents-fractal-skill",
+            "path": "${CWD}/.agents/skills/fractal/SKILL.md",
+            "exists": false
+          }
+        ]
+      }
+    },
+    {
       "id": "resolve-template-claude-skills-default",
       "operation": "resolveHarnessTemplate",
       "input": "claude",
