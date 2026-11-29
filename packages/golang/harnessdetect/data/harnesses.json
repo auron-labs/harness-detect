@@ -42778,6 +42778,185 @@
           }
         }
       }
+    },
+    {
+      "key": "yylo",
+      "name": "YYLO",
+      "version": "0.2.16",
+      "aliases": [
+        "yy",
+        "@yylo/cli",
+        "yylo-dev/yylo"
+      ],
+      "executables": [
+        "yylo",
+        "yy"
+      ],
+      "paths": [
+        {
+          "id": "project-config",
+          "category": "project",
+          "kind": "file",
+          "template": "${CWD}/.juno_task/config.json"
+        }
+      ],
+      "env": [],
+      "sources": [
+        "https://github.com/yylo-dev/yylo/blob/v0.2.16/package.json#L35-L40",
+        "https://github.com/yylo-dev/yylo/blob/v0.2.16/README.md#L24-L39",
+        "https://github.com/yylo-dev/yylo/blob/v0.2.16/README.md#L249-L259",
+        "https://github.com/yylo-dev/yylo/blob/v0.2.16/README.md#L277-L299",
+        "https://github.com/yylo-dev/yylo/blob/v0.2.16/src/core/config.ts#L524-L527",
+        "https://github.com/yylo-dev/yylo/blob/v0.2.16/src/core/config.ts#L877-L885"
+      ],
+      "installations": [
+        {
+          "method": "npm",
+          "package": "@yylo/cli",
+          "command": "npm install --global '@yylo/cli@latest'",
+          "url": "https://github.com/yylo-dev/yylo/blob/v0.2.16/README.md#L24-L39",
+          "notes": "Requires Node.js 20.10 or newer, npm, and Git."
+        }
+      ],
+      "support": {
+        "config": {
+          "global": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          },
+          "local": {
+            "status": "supported",
+            "paths": [
+              {
+                "id": "project-config",
+                "kind": "file",
+                "template": "${CWD}/.juno_task/config.json"
+              }
+            ],
+            "sources": [
+              "https://github.com/yylo-dev/yylo/blob/v0.2.16/src/core/config.ts#L524-L527",
+              "https://github.com/yylo-dev/yylo/blob/v0.2.16/src/core/config.ts#L877-L885",
+              "https://github.com/yylo-dev/yylo/blob/v0.2.16/README.md#L249-L259"
+            ],
+            "confidence": "source"
+          }
+        },
+        "skills": {
+          "global": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          },
+          "local": {
+            "status": "supported",
+            "paths": [
+              {
+                "id": "project-agents-skills",
+                "kind": "dir",
+                "template": "${CWD}/.agents/skills"
+              },
+              {
+                "id": "project-claude-skills",
+                "kind": "dir",
+                "template": "${CWD}/.claude/skills"
+              },
+              {
+                "id": "project-pi-skills",
+                "kind": "dir",
+                "template": "${CWD}/.pi/skills"
+              }
+            ],
+            "sources": [
+              "https://github.com/yylo-dev/yylo/blob/v0.2.16/README.md#L95-L110",
+              "https://github.com/yylo-dev/yylo/blob/v0.2.16/src/cli/commands/skills.ts#L19-L25",
+              "https://github.com/yylo-dev/yylo/blob/v0.2.16/src/utils/skill-installer.ts#L85-L89"
+            ],
+            "confidence": "official",
+            "notes": "YYLO installs canonical skills into shared host-agent skill directories; those shared directories are not detection markers."
+          }
+        },
+        "commands": {
+          "global": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          },
+          "local": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          }
+        },
+        "agents": {
+          "global": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          },
+          "local": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          }
+        },
+        "agentsSkills": {
+          "global": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          },
+          "local": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown",
+            "notes": "YYLO installs skills into .agents/skills for host agents, but that does not prove YYLO itself discovers shared Agent Skills by default."
+          }
+        }
+      },
+      "acp": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
+      },
+      "mcp": {
+        "status": "unsupported",
+        "mcpJson": "unsupported",
+        "global": {
+          "status": "unsupported",
+          "paths": [],
+          "sources": [
+            "https://github.com/yylo-dev/yylo/blob/v0.2.16/src/types/index.ts#L5-L10",
+            "https://github.com/yylo-dev/yylo/blob/v0.2.16/src/core/errors.ts#L1-L10"
+          ],
+          "confidence": "source"
+        },
+        "local": {
+          "status": "unsupported",
+          "paths": [],
+          "sources": [
+            "https://github.com/yylo-dev/yylo/blob/v0.2.16/src/types/index.ts#L5-L10",
+            "https://github.com/yylo-dev/yylo/blob/v0.2.16/src/core/errors.ts#L1-L10"
+          ],
+          "confidence": "source"
+        },
+        "sources": [
+          "https://github.com/yylo-dev/yylo/blob/v0.2.16/src/types/index.ts#L5-L10",
+          "https://github.com/yylo-dev/yylo/blob/v0.2.16/src/core/config.ts#L91-L95",
+          "https://github.com/yylo-dev/yylo/blob/v0.2.16/src/core/errors.ts#L1-L10",
+          "https://github.com/yylo-dev/yylo/blob/v0.2.16/src/core/errors.ts#L1203-L1208"
+        ],
+        "confidence": "source",
+        "notes": "The current backend type and schema accept only shell, and upstream error-compatibility comments say the MCP system has been removed. Legacy mcpTimeout/mcpRetries/mcpServerPath/mcpServerName keys are vestigial compatibility settings, not MCP server configuration."
+      }
     }
   ]
 }

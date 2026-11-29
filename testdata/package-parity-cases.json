@@ -15338,6 +15338,139 @@
       }
     },
     {
+      "id": "check-executable-only-yylo-yylo",
+      "operation": "checkHarness",
+      "input": "yylo",
+      "platforms": ["darwin", "linux"],
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": "${BIN}"
+      },
+      "setup": [
+        {
+          "type": "executable",
+          "path": "${BIN}/yylo",
+          "content": "#!/bin/sh\nexit 0\n"
+        }
+      ],
+      "expect": {
+        "key": "yylo",
+        "installed": true,
+        "executablePath": "${BIN}/yylo",
+        "matchedPathIds": []
+      }
+    },
+    {
+      "id": "check-executable-only-yylo-yy-alias",
+      "operation": "checkHarness",
+      "input": "yy",
+      "platforms": ["darwin", "linux"],
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": "${BIN}"
+      },
+      "setup": [
+        {
+          "type": "executable",
+          "path": "${BIN}/yy",
+          "content": "#!/bin/sh\nexit 0\n"
+        }
+      ],
+      "expect": {
+        "key": "yylo",
+        "installed": true,
+        "executablePath": "${BIN}/yy",
+        "matchedPathIds": []
+      }
+    },
+    {
+      "id": "check-path-only-yylo-project-config",
+      "operation": "checkHarness",
+      "input": "yylo",
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": ""
+      },
+      "setup": [
+        {
+          "type": "file",
+          "path": "${CWD}/.juno_task/config.json",
+          "content": "{}"
+        }
+      ],
+      "expect": {
+        "key": "yylo",
+        "installed": true,
+        "executablePath": null,
+        "matchedPathIds": ["project-config"],
+        "pathAssertions": [
+          {
+            "id": "project-config",
+            "path": "${CWD}/.juno_task/config.json",
+            "exists": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-yylo-ignores-generic-and-shared-markers",
+      "operation": "checkHarness",
+      "input": "yylo",
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": ""
+      },
+      "setup": [
+        {
+          "type": "file",
+          "path": "${CWD}/flow.yaml",
+          "content": "steps: []\n"
+        },
+        {
+          "type": "file",
+          "path": "${CWD}/.juno_task/workflows/agent-chain.yaml",
+          "content": "steps: []\n"
+        },
+        {
+          "type": "dir",
+          "path": "${CWD}/.agents/skills"
+        },
+        {
+          "type": "dir",
+          "path": "${CWD}/.claude/skills"
+        },
+        {
+          "type": "dir",
+          "path": "${CWD}/.pi/skills"
+        },
+        {
+          "type": "file",
+          "path": "${CWD}/.mcp.json",
+          "content": "{}"
+        },
+        {
+          "type": "file",
+          "path": "${CWD}/AGENTS.md",
+          "content": "# Shared instructions\n"
+        },
+        {
+          "type": "file",
+          "path": "${CWD}/CLAUDE.md",
+          "content": "# Shared instructions\n"
+        }
+      ],
+      "expect": {
+        "key": "yylo",
+        "installed": false,
+        "executablePath": null,
+        "matchedPathIds": []
+      }
+    },
+    {
       "id": "resolve-template-claude-skills-default",
       "operation": "resolveHarnessTemplate",
       "input": "claude",
