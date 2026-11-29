@@ -15338,6 +15338,291 @@
       }
     },
     {
+      "id": "check-openagentrelay-ignores-bare-relay-executable",
+      "operation": "checkHarness",
+      "input": "openagentrelay",
+      "platforms": ["darwin", "linux"],
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": "${BIN}"
+      },
+      "setup": [
+        {
+          "type": "executable",
+          "path": "${BIN}/relay",
+          "content": "#!/bin/sh\nexit 0\n"
+        }
+      ],
+      "expect": {
+        "key": "openagentrelay",
+        "installed": false,
+        "executablePath": null,
+        "matchedPathIds": []
+      }
+    },
+    {
+      "id": "check-openagentrelay-default-caller-id",
+      "operation": "checkHarness",
+      "input": "openagentrelay",
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": ""
+      },
+      "setup": [
+        {
+          "type": "file",
+          "path": "${HOME}/.config/openagentrelay/caller-id",
+          "content": "caller_test\n"
+        }
+      ],
+      "expect": {
+        "key": "openagentrelay",
+        "installed": true,
+        "executablePath": null,
+        "matchedPathIds": ["caller-id"],
+        "pathAssertions": [
+          {
+            "id": "caller-id",
+            "path": "${HOME}/.config/openagentrelay/caller-id",
+            "exists": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-openagentrelay-xdg-caller-id-alias",
+      "operation": "checkHarness",
+      "input": "open-agent-relay",
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": "",
+        "XDG_CONFIG_HOME": "${TMP}/xdg-config"
+      },
+      "setup": [
+        {
+          "type": "file",
+          "path": "${TMP}/xdg-config/openagentrelay/caller-id",
+          "content": "caller_test\n"
+        }
+      ],
+      "expect": {
+        "key": "openagentrelay",
+        "installed": true,
+        "executablePath": null,
+        "matchedPathIds": ["caller-id"],
+        "pathAssertions": [
+          {
+            "id": "caller-id",
+            "path": "${TMP}/xdg-config/openagentrelay/caller-id",
+            "exists": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-openagentrelay-default-linux-pipx-metadata",
+      "operation": "checkHarness",
+      "input": "openagentrelay",
+      "platforms": ["linux"],
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": ""
+      },
+      "setup": [
+        {
+          "type": "file",
+          "path": "${HOME}/.local/share/pipx/venvs/open-agent-relay/pipx_metadata.json",
+          "content": "{}"
+        }
+      ],
+      "expect": {
+        "key": "openagentrelay",
+        "installed": true,
+        "executablePath": null,
+        "matchedPathIds": ["pipx-linux-metadata"],
+        "pathAssertions": [
+          {
+            "id": "pipx-linux-metadata",
+            "path": "${HOME}/.local/share/pipx/venvs/open-agent-relay/pipx_metadata.json",
+            "exists": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-openagentrelay-pipx-home-override",
+      "operation": "checkHarness",
+      "input": "ShakespeareLabs/open-agent-relay",
+      "platforms": ["linux"],
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": "",
+        "PIPX_HOME": "${TMP}/pipx-home"
+      },
+      "setup": [
+        {
+          "type": "file",
+          "path": "${TMP}/pipx-home/venvs/open-agent-relay/pipx_metadata.json",
+          "content": "{}"
+        }
+      ],
+      "expect": {
+        "key": "openagentrelay",
+        "installed": true,
+        "executablePath": null,
+        "matchedPathIds": ["pipx-linux-metadata"],
+        "pathAssertions": [
+          {
+            "id": "pipx-linux-metadata",
+            "path": "${TMP}/pipx-home/venvs/open-agent-relay/pipx_metadata.json",
+            "exists": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-openagentrelay-legacy-linux-pipx-metadata",
+      "operation": "checkHarness",
+      "input": "openagentrelay",
+      "platforms": ["linux"],
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": ""
+      },
+      "setup": [
+        {
+          "type": "file",
+          "path": "${HOME}/.local/pipx/venvs/open-agent-relay/pipx_metadata.json",
+          "content": "{}"
+        }
+      ],
+      "expect": {
+        "key": "openagentrelay",
+        "installed": true,
+        "executablePath": null,
+        "matchedPathIds": ["pipx-legacy-metadata"],
+        "pathAssertions": [
+          {
+            "id": "pipx-legacy-metadata",
+            "path": "${HOME}/.local/pipx/venvs/open-agent-relay/pipx_metadata.json",
+            "exists": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-openagentrelay-ignores-other-pipx-package-and-wrong-kinds",
+      "operation": "checkHarness",
+      "input": "openagentrelay",
+      "platforms": ["linux"],
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": ""
+      },
+      "setup": [
+        {
+          "type": "file",
+          "path": "${HOME}/.local/share/pipx/venvs/other-package/pipx_metadata.json",
+          "content": "{}"
+        },
+        {
+          "type": "dir",
+          "path": "${HOME}/.local/share/pipx/venvs/open-agent-relay/pipx_metadata.json"
+        },
+        {
+          "type": "dir",
+          "path": "${HOME}/.config/openagentrelay/caller-id"
+        }
+      ],
+      "expect": {
+        "key": "openagentrelay",
+        "installed": false,
+        "executablePath": null,
+        "matchedPathIds": []
+      }
+    },
+    {
+      "id": "check-openagentrelay-macos-default-pipx-metadata",
+      "operation": "checkHarness",
+      "input": "openagentrelay",
+      "platforms": ["darwin"],
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": ""
+      },
+      "setup": [
+        {
+          "type": "file",
+          "path": "${HOME}/Library/Application Support/pipx/venvs/open-agent-relay/pipx_metadata.json",
+          "content": "{}"
+        }
+      ],
+      "expect": {
+        "key": "openagentrelay",
+        "installed": true,
+        "executablePath": null,
+        "matchedPathIds": ["pipx-macos-metadata"]
+      }
+    },
+    {
+      "id": "check-openagentrelay-macos-xdg-pipx-metadata",
+      "operation": "checkHarness",
+      "input": "openagentrelay",
+      "platforms": ["darwin"],
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": "",
+        "XDG_DATA_HOME": "${TMP}/xdg-data"
+      },
+      "setup": [
+        {
+          "type": "file",
+          "path": "${TMP}/xdg-data/pipx/venvs/open-agent-relay/pipx_metadata.json",
+          "content": "{}"
+        }
+      ],
+      "expect": {
+        "key": "openagentrelay",
+        "installed": true,
+        "executablePath": null,
+        "matchedPathIds": ["pipx-macos-xdg-metadata"]
+      }
+    },
+    {
+      "id": "check-openagentrelay-windows-default-pipx-metadata",
+      "operation": "checkHarness",
+      "input": "openagentrelay",
+      "platforms": ["win32"],
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": "",
+        "LOCALAPPDATA": "${TMP}/local-app-data"
+      },
+      "setup": [
+        {
+          "type": "file",
+          "path": "${TMP}/local-app-data/pipx/pipx/venvs/open-agent-relay/pipx_metadata.json",
+          "content": "{}"
+        }
+      ],
+      "expect": {
+        "key": "openagentrelay",
+        "installed": true,
+        "executablePath": null,
+        "matchedPathIds": ["pipx-windows-metadata"]
+      }
+    },
+    {
       "id": "resolve-template-claude-skills-default",
       "operation": "resolveHarnessTemplate",
       "input": "claude",
