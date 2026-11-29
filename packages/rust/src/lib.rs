@@ -318,6 +318,12 @@ pub struct HarnessRootDef {
         skip_serializing_if = "String::is_empty"
     )]
     pub fallback_env: String,
+    #[serde(
+        rename = "overrideWhen",
+        default,
+        skip_serializing_if = "String::is_empty"
+    )]
+    pub override_when: String,
     pub fallback: String,
 }
 
@@ -980,13 +986,15 @@ fn resolve_harness_roots(
     let mut out = base_env.clone();
 
     for root in &harness.roots {
-        let env_val = if root.env.is_empty() {
+        let overrides_enabled = root.override_when.is_empty()
+            || lookup_env(base_env, &root.override_when, cfg!(windows)).is_some();
+        let env_val = if !overrides_enabled || root.env.is_empty() {
             None
         } else {
             lookup_env(base_env, &root.env, cfg!(windows)).map(String::as_str)
         };
         let env_val_nonempty = env_val.filter(|s| !s.is_empty());
-        let fallback_env_val = if root.fallback_env.is_empty() {
+        let fallback_env_val = if !overrides_enabled || root.fallback_env.is_empty() {
             None
         } else {
             lookup_env(base_env, &root.fallback_env, cfg!(windows)).filter(|s| !s.is_empty())

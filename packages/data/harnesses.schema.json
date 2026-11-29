@@ -596,6 +596,11 @@
           "type": "string",
           "minLength": 1
         },
+        "overrideWhen": {
+          "description": "Optional feature-flag environment variable. When set, env and fallbackEnv overrides are honored only while this variable is present; presence counts even when the value is empty.",
+          "type": "string",
+          "minLength": 1
+        },
         "fallback": {
           "type": "string",
           "pattern": "^(?:[^$]|\\$(?!\\{)|\\$\\{[A-Z_][A-Z0-9_]*\\})*$"
