@@ -44442,6 +44442,301 @@
         "sources": [],
         "confidence": "unknown"
       }
+    },
+    {
+      "key": "void",
+      "name": "Void",
+      "version": "1.99.30044",
+      "aliases": [
+        "voideditor/void",
+        "void-editor"
+      ],
+      "executables": [
+        "void"
+      ],
+      "roots": [
+        {
+          "name": "VOID_WIN_ROAMING",
+          "env": "APPDATA",
+          "fallback": "${USERPROFILE}/AppData/Roaming"
+        }
+      ],
+      "paths": [
+        {
+          "id": "app-macos",
+          "category": "install",
+          "kind": "dir",
+          "template": "/Applications/Void.app",
+          "platforms": [
+            "darwin"
+          ]
+        },
+        {
+          "id": "project-voidrules",
+          "category": "project",
+          "kind": "file",
+          "template": "${CWD}/.voidrules"
+        },
+        {
+          "id": "argv-config",
+          "category": "config",
+          "kind": "file",
+          "template": "${HOME}/.void-editor/argv.json"
+        },
+        {
+          "id": "mcp-config",
+          "category": "config",
+          "kind": "file",
+          "template": "${HOME}/.void-editor/mcp.json"
+        },
+        {
+          "id": "user-data-linux",
+          "category": "config",
+          "kind": "dir",
+          "template": "${XDG_CONFIG_HOME}/Void",
+          "platforms": [
+            "linux"
+          ]
+        },
+        {
+          "id": "user-data-macos",
+          "category": "config",
+          "kind": "dir",
+          "template": "${HOME}/Library/Application Support/Void",
+          "platforms": [
+            "darwin"
+          ]
+        },
+        {
+          "id": "user-data-windows",
+          "category": "config",
+          "kind": "dir",
+          "template": "${VOID_WIN_ROAMING}/Void",
+          "platforms": [
+            "win32"
+          ]
+        }
+      ],
+      "env": [
+        {
+          "name": "APPDATA",
+          "description": "Windows roaming application-data directory that contains the default Void user-data directory."
+        }
+      ],
+      "sources": [
+        "https://github.com/voideditor/void/blob/b3166e7ef2aefbdfeb139445fdf248a561b85d4d/product.json#L2-L7",
+        "https://github.com/voideditor/void/blob/b3166e7ef2aefbdfeb139445fdf248a561b85d4d/src/vs/workbench/contrib/void/browser/convertToLLMMessageService.ts#L268-L276",
+        "https://github.com/voideditor/void/blob/b3166e7ef2aefbdfeb139445fdf248a561b85d4d/src/vs/workbench/contrib/void/browser/convertToLLMMessageService.ts#L548-L574",
+        "https://github.com/voideditor/void/blob/b3166e7ef2aefbdfeb139445fdf248a561b85d4d/src/vs/workbench/contrib/void/browser/convertToLLMMessageWorkbenchContrib.ts#L21-L32",
+        "https://github.com/voideditor/void/blob/b3166e7ef2aefbdfeb139445fdf248a561b85d4d/src/vs/workbench/contrib/void/browser/react/src/void-settings-tsx/Settings.tsx#L1493-L1504",
+        "https://github.com/voideditor/void/blob/b3166e7ef2aefbdfeb139445fdf248a561b85d4d/src/main.ts#L363-L428",
+        "https://github.com/voideditor/void/blob/b3166e7ef2aefbdfeb139445fdf248a561b85d4d/src/vs/platform/environment/node/userDataPath.ts#L18-L88",
+        "https://github.com/voideditor/void/blob/b3166e7ef2aefbdfeb139445fdf248a561b85d4d/src/vs/workbench/contrib/void/common/mcpService.ts#L46-L49",
+        "https://github.com/voideditor/void/blob/b3166e7ef2aefbdfeb139445fdf248a561b85d4d/src/vs/workbench/contrib/void/common/mcpService.ts#L227-L230",
+        "https://github.com/voideditor/void/blob/b3166e7ef2aefbdfeb139445fdf248a561b85d4d/src/vs/workbench/contrib/void/common/mcpServiceTypes.ts#L119-L132",
+        "https://github.com/voideditor/void/blob/b3166e7ef2aefbdfeb139445fdf248a561b85d4d/src/vs/workbench/contrib/void/electron-main/mcpChannel.ts#L171-L206",
+        "https://github.com/voideditor/void/blob/b3166e7ef2aefbdfeb139445fdf248a561b85d4d/build/gulpfile.vscode.js#L400-L430",
+        "https://github.com/voideditor/void/blob/b3166e7ef2aefbdfeb139445fdf248a561b85d4d/build/gulpfile.vscode.linux.js#L37-L116",
+        "https://github.com/voideditor/void/blob/b3166e7ef2aefbdfeb139445fdf248a561b85d4d/resources/linux/debian/postinst.template#L6-L13",
+        "https://github.com/voideditor/binaries/releases/tag/1.99.30044"
+      ],
+      "installations": [
+        {
+          "method": "binary",
+          "url": "https://github.com/voideditor/binaries/releases/tag/1.99.30044",
+          "platforms": [
+            "darwin",
+            "linux",
+            "win32"
+          ],
+          "notes": "Release assets include macOS zips, Linux AppImages, tarballs, DEB/RPM packages, and Windows installers or archives. The source repository is archived; upstream product.json internally carries voidVersion 1.4.9 plus voidRelease 0044, while this registry version uses the binary release tag."
+        }
+      ],
+      "support": {
+        "config": {
+          "global": {
+            "status": "supported",
+            "paths": [
+              {
+                "id": "argv-config",
+                "kind": "file",
+                "template": "${HOME}/.void-editor/argv.json"
+              },
+              {
+                "id": "mcp-config",
+                "kind": "file",
+                "template": "${HOME}/.void-editor/mcp.json"
+              },
+              {
+                "id": "user-data-linux",
+                "kind": "dir",
+                "template": "${XDG_CONFIG_HOME}/Void",
+                "platforms": [
+                  "linux"
+                ]
+              },
+              {
+                "id": "user-data-macos",
+                "kind": "dir",
+                "template": "${HOME}/Library/Application Support/Void",
+                "platforms": [
+                  "darwin"
+                ]
+              },
+              {
+                "id": "user-data-windows",
+                "kind": "dir",
+                "template": "${VOID_WIN_ROAMING}/Void",
+                "platforms": [
+                  "win32"
+                ]
+              }
+            ],
+            "sources": [
+              "https://github.com/voideditor/void/blob/b3166e7ef2aefbdfeb139445fdf248a561b85d4d/src/main.ts#L363-L428",
+              "https://github.com/voideditor/void/blob/b3166e7ef2aefbdfeb139445fdf248a561b85d4d/src/vs/platform/environment/node/userDataPath.ts#L18-L88",
+              "https://github.com/voideditor/void/blob/b3166e7ef2aefbdfeb139445fdf248a561b85d4d/src/vs/workbench/contrib/void/common/mcpService.ts#L227-L230"
+            ],
+            "confidence": "source",
+            "notes": "Void creates argv.json and mcp.json below the user-home .void-editor data folder, while editor user data is platform-specific. Portable mode, VSCODE_APPDATA, and --user-data-dir can relocate user data but are not modeled as detection surfaces."
+          },
+          "local": {
+            "status": "supported",
+            "paths": [
+              {
+                "id": "project-voidrules",
+                "kind": "file",
+                "template": "${CWD}/.voidrules"
+              }
+            ],
+            "sources": [
+              "https://github.com/voideditor/void/blob/b3166e7ef2aefbdfeb139445fdf248a561b85d4d/src/vs/workbench/contrib/void/browser/convertToLLMMessageService.ts#L548-L574",
+              "https://github.com/voideditor/void/blob/b3166e7ef2aefbdfeb139445fdf248a561b85d4d/src/vs/workbench/contrib/void/browser/convertToLLMMessageWorkbenchContrib.ts#L21-L32",
+              "https://github.com/voideditor/void/blob/b3166e7ef2aefbdfeb139445fdf248a561b85d4d/src/vs/workbench/contrib/void/browser/react/src/void-settings-tsx/Settings.tsx#L1493-L1504"
+            ],
+            "confidence": "source",
+            "notes": "Void initializes and reads .voidrules for every workspace folder, concatenating their contents into agent instructions. The registry anchors this shipped single-file surface at the caller-selected project root; proposed .void/rules directories are not implemented upstream."
+          }
+        },
+        "skills": {
+          "global": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          },
+          "local": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          }
+        },
+        "commands": {
+          "global": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          },
+          "local": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          }
+        },
+        "agents": {
+          "global": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          },
+          "local": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          }
+        },
+        "agentsSkills": {
+          "global": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          },
+          "local": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          }
+        }
+      },
+      "acp": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown",
+        "notes": "Checked 2026-11-29. No verified ACP agent launch evidence was found in the archived upstream source or release materials. Unknown rather than unsupported because absence of launch evidence is not proof that ACP is impossible."
+      },
+      "mcp": {
+        "status": "supported",
+        "mcpJson": "unsupported",
+        "global": {
+          "status": "supported",
+          "paths": [
+            {
+              "id": "user-mcp",
+              "kind": "file",
+              "template": "${HOME}/.void-editor/mcp.json"
+            }
+          ],
+          "format": "json",
+          "keyPath": [
+            "mcpServers"
+          ],
+          "sources": [
+            "https://github.com/voideditor/void/blob/b3166e7ef2aefbdfeb139445fdf248a561b85d4d/src/vs/workbench/contrib/void/common/mcpService.ts#L46-L49",
+            "https://github.com/voideditor/void/blob/b3166e7ef2aefbdfeb139445fdf248a561b85d4d/src/vs/workbench/contrib/void/common/mcpService.ts#L227-L230",
+            "https://github.com/voideditor/void/blob/b3166e7ef2aefbdfeb139445fdf248a561b85d4d/src/vs/workbench/contrib/void/common/mcpServiceTypes.ts#L119-L132"
+          ],
+          "confidence": "source",
+          "notes": "The MCP service auto-creates and watches this single user-home mcp.json file."
+        },
+        "local": {
+          "status": "unsupported",
+          "paths": [],
+          "sources": [
+            "https://github.com/voideditor/void/blob/b3166e7ef2aefbdfeb139445fdf248a561b85d4d/src/vs/workbench/contrib/void/common/mcpService.ts#L227-L230"
+          ],
+          "confidence": "source",
+          "notes": "The sole config path builder is userHome/dataFolderName/mcp.json; no workspace-scoped MCP file is read."
+        },
+        "serverFormat": {
+          "container": "map",
+          "stdio": {
+            "command": "command",
+            "args": "args",
+            "env": "env"
+          },
+          "http": {
+            "url": "url"
+          },
+          "sse": {
+            "url": "url"
+          }
+        },
+        "sources": [
+          "https://github.com/voideditor/void/blob/b3166e7ef2aefbdfeb139445fdf248a561b85d4d/src/vs/workbench/contrib/void/common/mcpService.ts#L46-L49",
+          "https://github.com/voideditor/void/blob/b3166e7ef2aefbdfeb139445fdf248a561b85d4d/src/vs/workbench/contrib/void/common/mcpService.ts#L227-L230",
+          "https://github.com/voideditor/void/blob/b3166e7ef2aefbdfeb139445fdf248a561b85d4d/src/vs/workbench/contrib/void/common/mcpServiceTypes.ts#L119-L132",
+          "https://github.com/voideditor/void/blob/b3166e7ef2aefbdfeb139445fdf248a561b85d4d/src/vs/workbench/contrib/void/electron-main/mcpChannel.ts#L171-L206"
+        ],
+        "confidence": "source",
+        "notes": "A URL entry is tried as streamable HTTP first and falls back to SSE. The TypeScript config interface declares headers, but mcpChannel.ts does not pass them to either remote transport, so headers are intentionally absent from serverFormat and header-bearing servers are skipped rather than silently dropping credentials. Void does not read the project-root .mcp.json or a project-local MCP config."
+      }
     }
   ]
 }

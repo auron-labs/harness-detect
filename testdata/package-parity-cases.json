@@ -16761,6 +16761,29 @@
         "executablePath": null,
         "matchedPathIds": []
       }
+    },
+    {
+      "id": "check-alias-void-project-voidrules",
+      "operation": "checkHarness",
+      "input": "voideditor/void",
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": ""
+      },
+      "setup": [
+        {
+          "type": "file",
+          "path": "${CWD}/.voidrules",
+          "content": "Use concise answers.\n"
+        }
+      ],
+      "expect": {
+        "key": "void",
+        "installed": true,
+        "executablePath": null,
+        "matchedPathIds": ["project-voidrules"]
+      }
     }
   ]
 }
