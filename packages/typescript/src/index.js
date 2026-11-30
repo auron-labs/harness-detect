@@ -526,7 +526,11 @@ export const checkHarness = (input, options = {}) => {
   const env = resolveHarnessRoots(harness, baseEnv);
   const executablePath = findExecutable(harness.executables || [], env);
   const paths = resolvePaths(harness, env);
-  const matchedPaths = paths.filter((entry) => entry.exists);
+
+  const matchedPaths = paths.filter(
+    (entry) => entry.exists && entry.shared !== true
+  );
+
   const reasons = [];
 
   if (executablePath) {

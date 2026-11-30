@@ -56,7 +56,7 @@ There is no root `Cargo.toml`; always `cd` into `packages/rust` first.
   - `detect_harnesses(options) -> Result<Vec<HarnessCheckResult>, HarnessError>`
   - `detect_installed_harnesses(options) -> Result<Vec<HarnessCheckResult>, HarnessError>`
 - Raw-registry APIs, `list_harnesses()`, and detection results that embed a full harness definition now expose required `support` metadata wherever they expose registry harness entries.
-- `support` is descriptive only. Detection still depends on executable matches and existing resolved `paths[]` entries.
+- `support` is descriptive only. Detection still depends on executable matches and existing resolved `paths[]` entries that are not marked `shared: true`.
 - The repo is still unpublished, so prefer a clean aligned API/schema over compatibility-only layers. Keep registry `version: 1` unless internal tooling truly requires a bump.
 
 ## Matrix Editing
@@ -77,7 +77,7 @@ See [../../docs/maintainers.md](../../docs/maintainers.md) for the registry edit
 - `packages/data/harnesses.json` is the canonical registry, but the Rust binary embeds `packages/rust/data/harnesses.json` via `include_str!`; keep that copy, plus `packages/typescript/data/harnesses.json` and `packages/golang/harnessdetect/data/harnesses.json`, byte-for-byte aligned after registry edits. The `embedded_data_matches_shared_file` test asserts this.
 - The registry uses Node.js platform names (`darwin`, `linux`, `win32`). `current_platform()` in `src/lib.rs` maps Rust `target_os` values to this convention.
 - Path normalization is a simple forward-slash implementation (`normalize_path`) mirroring Go's `filepath.Clean` / Node's `path.normalize`. On Windows it does not convert to backslashes; this is an acceptable simplification since the registry contains no Windows-only path entries.
-- Detection is intentionally evidence-based: a harness can count as installed from either an executable match or existing config/state paths.
+- Detection is intentionally evidence-based: a harness can count as installed from either an executable match or existing owned config/state paths. Existing `shared: true` paths stay in `paths` but do not enter `matched_paths` or `reasons`.
 
 ## Finding ACP metadata
 

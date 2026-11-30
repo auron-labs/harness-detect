@@ -91,6 +91,19 @@ test("getHarnessMatrix remains a compatibility alias for raw harness data", () =
   assert.deepEqual(getHarnessMatrix(), getRawHarnessData());
 });
 
+test("warp macOS app bundle is declared as a directory", () => {
+  const warp = getHarnessMatrix().harnesses.find(
+    (harness) => harness.key === "warp"
+  );
+
+  assert.ok(warp, "warp must exist in getHarnessMatrix()");
+
+  const appMacos = warp.paths.find((entry) => entry.id === "app-macos");
+
+  assert.equal(appMacos?.template, "/Applications/Warp.app");
+  assert.equal(appMacos?.kind, "dir");
+});
+
 test("public registry surfaces expose defensive installation clones", () => {
   const canonical = getRawHarnessData();
 
@@ -461,6 +474,75 @@ test("path-only match makes harness installed", () => {
     const settingsMatch = result.matchedPaths.find((p) => p.id === "settings");
     assert.ok(settingsMatch, "settings file should be matched");
     assert.ok(settingsMatch.exists);
+  } finally {
+    fs.rmSync(tmp, { force: true, recursive: true });
+  }
+});
+
+test("shared crush paths resolve but do not count as installation evidence", () => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "harness-test-"));
+
+  try {
+    const home = path.join(tmp, "home");
+    const cwd = path.join(tmp, "project");
+    fs.mkdirSync(path.join(home, ".claude", "skills"), { recursive: true });
+    fs.mkdirSync(path.join(cwd, ".cursor", "skills"), { recursive: true });
+
+    const result = checkHarness("crush", {
+      cwd,
+      env: { HOME: home, PATH: "" },
+    });
+
+    assert.equal(result.installed, false);
+    assert.equal(result.executablePath, null);
+    assert.deepEqual(result.matchedPaths, []);
+    assert.deepEqual(result.reasons, []);
+
+    for (const id of ["global-claude-skills", "project-cursor-skills"]) {
+      const entry = result.paths.find((candidate) => candidate.id === id);
+      assert.ok(entry, `missing ${id}`);
+      assert.equal(entry.exists, true);
+      assert.equal(entry.shared, true);
+    }
+
+    assert.ok(
+      !detectInstalledHarnesses({
+        cwd,
+        env: { HOME: home, PATH: "" },
+      }).some((entry) => entry.key === "crush"),
+      "shared paths must not make crush appear in detectInstalledHarnesses"
+    );
+  } finally {
+    fs.rmSync(tmp, { force: true, recursive: true });
+  }
+});
+
+test("shared .agents skills paths resolve but do not count as installation evidence", () => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "harness-test-"));
+
+  try {
+    const home = path.join(tmp, "home");
+    const cwd = path.join(tmp, "project");
+    fs.mkdirSync(path.join(home, ".agents", "skills"), { recursive: true });
+    fs.mkdirSync(cwd, { recursive: true });
+
+    const result = checkHarness("codex", {
+      cwd,
+      env: { HOME: home, PATH: "" },
+    });
+
+    assert.equal(result.installed, false);
+    assert.equal(result.executablePath, null);
+    assert.deepEqual(result.matchedPaths, []);
+    assert.deepEqual(result.reasons, []);
+
+    const entry = result.paths.find(
+      (candidate) => candidate.id === "global-agents-skills"
+    );
+
+    assert.ok(entry, "missing global-agents-skills");
+    assert.equal(entry.exists, true);
+    assert.equal(entry.shared, true);
   } finally {
     fs.rmSync(tmp, { force: true, recursive: true });
   }

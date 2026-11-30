@@ -25,7 +25,7 @@ var (
 	_ func(string, []byte, harnessdetect.MCPTranslateOptions) (harnessdetect.MCPTranslation, error) = harnessdetect.TranslateMCPJSON
 
 	_ = harnessdetect.HarnessEnvVar{Name: "NAME", Description: "desc"}
-	_ = harnessdetect.HarnessPathSpec{ID: "id", Category: "config", Kind: "file", Template: "${HOME}/file", Platforms: []string{"darwin"}}
+	_ = harnessdetect.HarnessPathSpec{ID: "id", Category: "config", Kind: "file", Template: "${HOME}/file", Shared: true, Platforms: []string{"darwin"}}
 	_ = harnessdetect.HarnessSupportPath{ID: "id", Kind: "file", Template: "${HOME}/file", Platforms: []string{"darwin"}, Description: "desc"}
 	_ = harnessdetect.HarnessSupportScope{Status: "supported", Paths: []harnessdetect.HarnessSupportPath{{ID: "id", Kind: "file", Template: "${HOME}/file"}}, Sources: []string{"https://example.com"}, Confidence: "official", Notes: "note"}
 	_ = harnessdetect.HarnessSupportArea{Global: harnessdetect.HarnessSupportScope{Status: "supported"}, Local: harnessdetect.HarnessSupportScope{Status: "unsupported"}}
@@ -111,6 +111,7 @@ func TestPublicAPIExportedStructJSONTags(t *testing.T) {
 		"Category":  "category",
 		"Kind":      "kind",
 		"Template":  "template",
+		"Shared":    "shared,omitempty",
 		"Platforms": "platforms,omitempty",
 	})
 	assertJSONTags(t, reflect.TypeOf(harnessdetect.HarnessRootDef{}), map[string]string{

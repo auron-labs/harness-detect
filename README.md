@@ -89,13 +89,15 @@ for result in detect_installed_harnesses(CheckOptions()):
 A harness counts as installed when at least one of these checks matches:
 
 1. A known executable is found on `PATH`.
-2. A known config, state, cache, install, or project path exists.
+2. An owned config, state, cache, install, or project path exists.
+
+A detection path marked `shared: true` means the harness reads or discovers that location but does not own it. Shared paths remain in `paths` with their resolved `path` and `exists` values, but they are excluded from `matchedPaths` and `reasons` and do not make the harness installed. Consumers that need every existing location should inspect `paths` and the per-entry `shared` flag.
 
 The registry contains harness keys, aliases, executable names, path templates, environment-variable notes, installation metadata, and source URLs. The canonical registry lives at `packages/data/harnesses.json` and is copied into each package for distribution.
 
 <!-- automd:repo-stats section="harness-count-sentence" -->
 
-The registry currently covers **148 harnesses**.
+The registry currently covers **149 harnesses**.
 
 <!-- /automd -->
 
