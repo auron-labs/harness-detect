@@ -81,6 +81,40 @@
       }
     },
     {
+      "id": "check-alias-augment",
+      "operation": "checkHarness",
+      "input": "augment",
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": ""
+      },
+      "setup": [],
+      "expect": {
+        "key": "auggie-cli",
+        "installed": false,
+        "executablePath": null,
+        "matchedPathIds": []
+      }
+    },
+    {
+      "id": "check-alias-augment-code",
+      "operation": "checkHarness",
+      "input": "augment-code",
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": ""
+      },
+      "setup": [],
+      "expect": {
+        "key": "auggie-cli",
+        "installed": false,
+        "executablePath": null,
+        "matchedPathIds": []
+      }
+    },
+    {
       "id": "check-env-root-override-codex",
       "operation": "checkHarness",
       "input": "codex",
@@ -15338,6 +15372,463 @@
       }
     },
     {
+      "id": "check-proliferate-production-config",
+      "operation": "checkHarness",
+      "input": "proliferate",
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": ""
+      },
+      "setup": [
+        {
+          "type": "dir",
+          "path": "${HOME}/.proliferate"
+        },
+        {
+          "type": "file",
+          "path": "${HOME}/.proliferate/config.json",
+          "content": "{}"
+        }
+      ],
+      "expect": {
+        "key": "proliferate",
+        "installed": true,
+        "executablePath": null,
+        "matchedPathIds": ["production-app-root", "production-config"],
+        "pathAssertions": [
+          {
+            "id": "production-config",
+            "path": "${HOME}/.proliferate/config.json",
+            "exists": true
+          },
+          {
+            "id": "development-config",
+            "path": "${HOME}/.proliferate-local/config.json",
+            "exists": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-proliferate-development-default-config",
+      "operation": "checkHarness",
+      "input": "proliferate-ai/proliferate",
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": ""
+      },
+      "setup": [
+        {
+          "type": "dir",
+          "path": "${HOME}/.proliferate-local"
+        },
+        {
+          "type": "file",
+          "path": "${HOME}/.proliferate-local/config.json",
+          "content": "{}"
+        }
+      ],
+      "expect": {
+        "key": "proliferate",
+        "installed": true,
+        "executablePath": null,
+        "matchedPathIds": ["development-app-root", "development-config"],
+        "pathAssertions": [
+          {
+            "id": "development-config",
+            "path": "${HOME}/.proliferate-local/config.json",
+            "exists": true
+          },
+          {
+            "id": "development-anyharness-runtime",
+            "path": "${HOME}/.proliferate-local/anyharness",
+            "exists": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-proliferate-active-dev-home-override",
+      "operation": "checkHarness",
+      "input": "proliferate",
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": "",
+        "PROLIFERATE_DEV": "1",
+        "PROLIFERATE_DEV_HOME": "${TMP}/proliferate-dev-home"
+      },
+      "setup": [
+        {
+          "type": "dir",
+          "path": "${TMP}/proliferate-dev-home"
+        },
+        {
+          "type": "file",
+          "path": "${TMP}/proliferate-dev-home/config.json",
+          "content": "{}"
+        }
+      ],
+      "expect": {
+        "key": "proliferate",
+        "installed": true,
+        "executablePath": null,
+        "matchedPathIds": ["development-app-root", "development-config"],
+        "pathAssertions": [
+          {
+            "id": "development-config",
+            "path": "${TMP}/proliferate-dev-home/config.json",
+            "exists": true
+          },
+          {
+            "id": "development-anyharness-runtime",
+            "path": "${TMP}/proliferate-dev-home/anyharness",
+            "exists": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-proliferate-inactive-dev-home-override",
+      "operation": "checkHarness",
+      "input": "proliferate",
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": "",
+        "PROLIFERATE_DEV_HOME": "${TMP}/inactive-proliferate-dev-home"
+      },
+      "setup": [
+        {
+          "type": "dir",
+          "path": "${TMP}/inactive-proliferate-dev-home"
+        },
+        {
+          "type": "file",
+          "path": "${TMP}/inactive-proliferate-dev-home/config.json",
+          "content": "{}"
+        }
+      ],
+      "expect": {
+        "key": "proliferate",
+        "installed": false,
+        "executablePath": null,
+        "matchedPathIds": [],
+        "pathAssertions": [
+          {
+            "id": "development-config",
+            "path": "${HOME}/.proliferate-local/config.json",
+            "exists": false
+          },
+          {
+            "id": "development-anyharness-runtime",
+            "path": "${HOME}/.proliferate-local/anyharness",
+            "exists": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-proliferate-active-anyharness-runtime-override",
+      "operation": "checkHarness",
+      "input": "proliferate",
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": "",
+        "PROLIFERATE_DEV": "1",
+        "ANYHARNESS_DEV_RUNTIME_HOME": "${TMP}/proliferate-anyharness-dev"
+      },
+      "setup": [
+        {
+          "type": "dir",
+          "path": "${TMP}/proliferate-anyharness-dev"
+        }
+      ],
+      "expect": {
+        "key": "proliferate",
+        "installed": true,
+        "executablePath": null,
+        "matchedPathIds": ["development-anyharness-runtime"],
+        "pathAssertions": [
+          {
+            "id": "development-anyharness-runtime",
+            "path": "${TMP}/proliferate-anyharness-dev",
+            "exists": true
+          },
+          {
+            "id": "development-config",
+            "path": "${HOME}/.proliferate-local/config.json",
+            "exists": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-proliferate-inactive-anyharness-runtime-override",
+      "operation": "checkHarness",
+      "input": "proliferate",
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": "",
+        "ANYHARNESS_DEV_RUNTIME_HOME": "${TMP}/inactive-proliferate-anyharness"
+      },
+      "setup": [
+        {
+          "type": "dir",
+          "path": "${TMP}/inactive-proliferate-anyharness"
+        }
+      ],
+      "expect": {
+        "key": "proliferate",
+        "installed": false,
+        "executablePath": null,
+        "matchedPathIds": [],
+        "pathAssertions": [
+          {
+            "id": "development-anyharness-runtime",
+            "path": "${HOME}/.proliferate-local/anyharness",
+            "exists": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-proliferate-empty-dev-flag-enables-override",
+      "operation": "checkHarness",
+      "input": "proliferate",
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": "",
+        "PROLIFERATE_DEV": "",
+        "PROLIFERATE_DEV_HOME": "${TMP}/empty-flag-proliferate-dev-home"
+      },
+      "setup": [
+        {
+          "type": "dir",
+          "path": "${TMP}/empty-flag-proliferate-dev-home"
+        },
+        {
+          "type": "file",
+          "path": "${TMP}/empty-flag-proliferate-dev-home/config.json",
+          "content": "{}"
+        }
+      ],
+      "expect": {
+        "key": "proliferate",
+        "installed": true,
+        "executablePath": null,
+        "matchedPathIds": ["development-app-root", "development-config"],
+        "pathAssertions": [
+          {
+            "id": "development-config",
+            "path": "${TMP}/empty-flag-proliferate-dev-home/config.json",
+            "exists": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "resolve-template-proliferate-production-config",
+      "operation": "resolveHarnessTemplate",
+      "input": "proliferate",
+      "template": "${PROLIFERATE_ROOT}/config.json",
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": ""
+      },
+      "setup": [],
+      "expect": {
+        "path": "${HOME}/.proliferate/config.json"
+      }
+    },
+    {
+      "id": "resolve-template-proliferate-development-config-default",
+      "operation": "resolveHarnessTemplate",
+      "input": "proliferate",
+      "template": "${PROLIFERATE_DEV_ROOT}/config.json",
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": ""
+      },
+      "setup": [],
+      "expect": {
+        "path": "${HOME}/.proliferate-local/config.json"
+      }
+    },
+    {
+      "id": "resolve-template-proliferate-development-config-active-override",
+      "operation": "resolveHarnessTemplate",
+      "input": "proliferate",
+      "template": "${PROLIFERATE_DEV_ROOT}/config.json",
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": "",
+        "PROLIFERATE_DEV": "",
+        "PROLIFERATE_DEV_HOME": "${TMP}/template-proliferate-dev-home"
+      },
+      "setup": [],
+      "expect": {
+        "path": "${TMP}/template-proliferate-dev-home/config.json"
+      }
+    },
+    {
+      "id": "resolve-template-proliferate-development-config-inactive-override",
+      "operation": "resolveHarnessTemplate",
+      "input": "proliferate",
+      "template": "${PROLIFERATE_DEV_ROOT}/config.json",
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": "",
+        "PROLIFERATE_DEV_HOME": "${TMP}/ignored-template-proliferate-dev-home"
+      },
+      "setup": [],
+      "expect": {
+        "path": "${HOME}/.proliferate-local/config.json"
+      }
+    },
+    {
+      "id": "check-executable-only-yylo-yylo",
+      "operation": "checkHarness",
+      "input": "yylo",
+      "platforms": ["darwin", "linux"],
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": "${BIN}"
+      },
+      "setup": [
+        {
+          "type": "executable",
+          "path": "${BIN}/yylo",
+          "content": "#!/bin/sh\nexit 0\n"
+        }
+      ],
+      "expect": {
+        "key": "yylo",
+        "installed": true,
+        "executablePath": "${BIN}/yylo",
+        "matchedPathIds": []
+      }
+    },
+    {
+      "id": "check-executable-only-yylo-yy-alias",
+      "operation": "checkHarness",
+      "input": "yy",
+      "platforms": ["darwin", "linux"],
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": "${BIN}"
+      },
+      "setup": [
+        {
+          "type": "executable",
+          "path": "${BIN}/yy",
+          "content": "#!/bin/sh\nexit 0\n"
+        }
+      ],
+      "expect": {
+        "key": "yylo",
+        "installed": true,
+        "executablePath": "${BIN}/yy",
+        "matchedPathIds": []
+      }
+    },
+    {
+      "id": "check-path-only-yylo-project-config",
+      "operation": "checkHarness",
+      "input": "yylo",
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": ""
+      },
+      "setup": [
+        {
+          "type": "file",
+          "path": "${CWD}/.juno_task/config.json",
+          "content": "{}"
+        }
+      ],
+      "expect": {
+        "key": "yylo",
+        "installed": true,
+        "executablePath": null,
+        "matchedPathIds": ["project-config"],
+        "pathAssertions": [
+          {
+            "id": "project-config",
+            "path": "${CWD}/.juno_task/config.json",
+            "exists": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-yylo-ignores-generic-and-shared-markers",
+      "operation": "checkHarness",
+      "input": "yylo",
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": ""
+      },
+      "setup": [
+        {
+          "type": "file",
+          "path": "${CWD}/flow.yaml",
+          "content": "steps: []\n"
+        },
+        {
+          "type": "file",
+          "path": "${CWD}/.juno_task/workflows/agent-chain.yaml",
+          "content": "steps: []\n"
+        },
+        {
+          "type": "dir",
+          "path": "${CWD}/.agents/skills"
+        },
+        {
+          "type": "dir",
+          "path": "${CWD}/.claude/skills"
+        },
+        {
+          "type": "dir",
+          "path": "${CWD}/.pi/skills"
+        },
+        {
+          "type": "file",
+          "path": "${CWD}/.mcp.json",
+          "content": "{}"
+        },
+        {
+          "type": "file",
+          "path": "${CWD}/AGENTS.md",
+          "content": "# Shared instructions\n"
+        },
+        {
+          "type": "file",
+          "path": "${CWD}/CLAUDE.md",
+          "content": "# Shared instructions\n"
+        }
+      ],
+      "expect": {
+        "key": "yylo",
+        "installed": false,
+        "executablePath": null,
+        "matchedPathIds": []
+      }
+    },
+    {
       "id": "resolve-template-claude-skills-default",
       "operation": "resolveHarnessTemplate",
       "input": "claude",
@@ -15442,6 +15933,833 @@
       "setup": [],
       "expect": {
         "error": "Unknown harness: not-a-harness"
+      }
+    },
+    {
+      "id": "check-no-human-executable",
+      "operation": "checkHarness",
+      "input": "no-human",
+      "platforms": ["darwin", "linux"],
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": "${BIN}"
+      },
+      "setup": [
+        {
+          "type": "executable",
+          "path": "${BIN}/no-human",
+          "content": "#!/bin/sh\nexit 0\n"
+        }
+      ],
+      "expect": {
+        "key": "no-human",
+        "installed": true,
+        "executablePath": "${BIN}/no-human",
+        "matchedPathIds": []
+      }
+    },
+    {
+      "id": "check-no-human-ignores-bare-nh",
+      "operation": "checkHarness",
+      "input": "no-human",
+      "platforms": ["darwin", "linux"],
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": "${BIN}"
+      },
+      "setup": [
+        {
+          "type": "executable",
+          "path": "${BIN}/nh",
+          "content": "#!/bin/sh\nexit 0\n"
+        }
+      ],
+      "expect": {
+        "key": "no-human",
+        "installed": false,
+        "executablePath": null,
+        "matchedPathIds": []
+      }
+    },
+    {
+      "id": "check-no-human-config",
+      "operation": "checkHarness",
+      "input": "no-human",
+      "platforms": ["darwin", "linux"],
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": ""
+      },
+      "setup": [
+        {
+          "type": "file",
+          "path": "${HOME}/.no_human/config.yaml"
+        }
+      ],
+      "expect": {
+        "key": "no-human",
+        "installed": true,
+        "executablePath": null,
+        "matchedPathIds": ["user-config-unix"]
+      }
+    },
+    {
+      "id": "check-no-human-database",
+      "operation": "checkHarness",
+      "input": "no-human",
+      "platforms": ["darwin", "linux"],
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": ""
+      },
+      "setup": [
+        {
+          "type": "file",
+          "path": "${HOME}/.no_human/no_human.db"
+        }
+      ],
+      "expect": {
+        "key": "no-human",
+        "installed": true,
+        "executablePath": null,
+        "matchedPathIds": ["database-unix"]
+      }
+    },
+    {
+      "id": "check-no-human-global-verifiers",
+      "operation": "checkHarness",
+      "input": "no-human",
+      "platforms": ["darwin", "linux"],
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": ""
+      },
+      "setup": [
+        {
+          "type": "file",
+          "path": "${HOME}/.no_human/verifiers.yaml"
+        }
+      ],
+      "expect": {
+        "key": "no-human",
+        "installed": true,
+        "executablePath": null,
+        "matchedPathIds": ["global-verifiers-unix"]
+      }
+    },
+    {
+      "id": "check-no-human-project-verifiers",
+      "operation": "checkHarness",
+      "input": "no-human",
+      "platforms": ["darwin", "linux"],
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": ""
+      },
+      "setup": [
+        {
+          "type": "file",
+          "path": "${CWD}/.no_human/verifiers.yaml"
+        }
+      ],
+      "expect": {
+        "key": "no-human",
+        "installed": true,
+        "executablePath": null,
+        "matchedPathIds": ["project-verifiers"]
+      }
+    },
+    {
+      "id": "check-no-human-windows-config",
+      "operation": "checkHarness",
+      "input": "no-human",
+      "platforms": ["win32"],
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": "",
+        "USERPROFILE": "${TMP}/no-human-profile"
+      },
+      "setup": [
+        {
+          "type": "file",
+          "path": "${TMP}/no-human-profile/.no_human/config.yaml"
+        }
+      ],
+      "expect": {
+        "key": "no-human",
+        "installed": true,
+        "executablePath": null,
+        "matchedPathIds": ["user-config-win32"]
+      }
+    },
+    {
+      "id": "check-no-human-ignores-env-secrets",
+      "operation": "checkHarness",
+      "input": "no-human",
+      "platforms": ["darwin", "linux"],
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": ""
+      },
+      "setup": [
+        {
+          "type": "file",
+          "path": "${HOME}/.no_human/.env",
+          "content": "CLAUDE_CODE_OAUTH_TOKEN=fixture\n"
+        }
+      ],
+      "expect": {
+        "key": "no-human",
+        "installed": false,
+        "executablePath": null,
+        "matchedPathIds": []
+      }
+    },
+    {
+      "id": "check-no-human-home-is-not-override",
+      "operation": "checkHarness",
+      "input": "no-human",
+      "platforms": ["darwin", "linux"],
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": "",
+        "NO_HUMAN_HOME": "${TMP}/alternate-no-human-home"
+      },
+      "setup": [
+        {
+          "type": "file",
+          "path": "${TMP}/alternate-no-human-home/config.yaml"
+        },
+        {
+          "type": "file",
+          "path": "${TMP}/alternate-no-human-home/no_human.db"
+        },
+        {
+          "type": "file",
+          "path": "${TMP}/alternate-no-human-home/verifiers.yaml"
+        }
+      ],
+      "expect": {
+        "key": "no-human",
+        "installed": false,
+        "executablePath": null,
+        "matchedPathIds": []
+      }
+    },
+    {
+      "id": "support-record-no-human",
+      "operation": "getHarnessSupport",
+      "input": "no-human-ai/no_human",
+      "expect": {
+        "key": "no-human"
+      }
+    },
+    {
+      "id": "mcp-no-human",
+      "operation": "getHarnessMcp",
+      "input": "no_human",
+      "expect": {
+        "key": "no-human"
+      }
+    },
+    {
+      "id": "resolve-template-no-human-claude-skills-default",
+      "operation": "resolveHarnessTemplate",
+      "input": "no-human",
+      "template": "${CLAUDE_ROOT}/skills",
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": ""
+      },
+      "setup": [],
+      "expect": {
+        "path": "${HOME}/.claude/skills"
+      }
+    },
+    {
+      "id": "resolve-template-no-human-claude-skills-env-override",
+      "operation": "resolveHarnessTemplate",
+      "input": "no-human",
+      "template": "${CLAUDE_ROOT}/skills",
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": "",
+        "CLAUDE_CONFIG_DIR": "${TMP}/claude-config"
+      },
+      "setup": [],
+      "expect": {
+        "path": "${TMP}/claude-config/skills"
+      }
+    },
+    {
+      "id": "check-crush-shared-claude-skills-not-evidence",
+      "operation": "checkHarness",
+      "input": "crush",
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${TMP}/crush-shared-home",
+        "PATH": ""
+      },
+      "setup": [
+        {
+          "type": "dir",
+          "path": "${TMP}/crush-shared-home/.claude/skills"
+        }
+      ],
+      "expect": {
+        "key": "crush",
+        "installed": false,
+        "executablePath": null,
+        "matchedPathIds": [],
+        "pathAssertions": [
+          {
+            "id": "global-claude-skills",
+            "path": "${TMP}/crush-shared-home/.claude/skills",
+            "exists": true,
+            "shared": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-codex-shared-agents-skills-not-evidence",
+      "operation": "checkHarness",
+      "input": "codex",
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${TMP}/codex-shared-home",
+        "PATH": ""
+      },
+      "setup": [
+        {
+          "type": "dir",
+          "path": "${TMP}/codex-shared-home/.agents/skills"
+        }
+      ],
+      "expect": {
+        "key": "codex",
+        "installed": false,
+        "executablePath": null,
+        "matchedPathIds": [],
+        "pathAssertions": [
+          {
+            "id": "global-agents-skills",
+            "path": "${TMP}/codex-shared-home/.agents/skills",
+            "exists": true,
+            "shared": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-ailice-alias-executable",
+      "operation": "checkHarness",
+      "input": "myshell-ai/ailice",
+      "platforms": ["darwin", "linux"],
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": "${BIN}"
+      },
+      "setup": [
+        {
+          "type": "executable",
+          "path": "${BIN}/ailice",
+          "content": "#!/bin/sh\nexit 0\n"
+        }
+      ],
+      "expect": {
+        "key": "ailice",
+        "installed": true,
+        "executablePath": "${BIN}/ailice",
+        "matchedPathIds": []
+      }
+    },
+    {
+      "id": "check-ailice-linux-config-default",
+      "operation": "checkHarness",
+      "input": "ailice",
+      "platforms": ["linux"],
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": ""
+      },
+      "setup": [
+        {
+          "type": "file",
+          "path": "${HOME}/.config/ailice/config.json",
+          "content": ""
+        }
+      ],
+      "expect": {
+        "key": "ailice",
+        "installed": true,
+        "executablePath": null,
+        "matchedPathIds": ["linux-config"],
+        "pathAssertions": [
+          {
+            "id": "linux-config",
+            "path": "${HOME}/.config/ailice/config.json",
+            "exists": true
+          },
+          {
+            "id": "linux-state",
+            "path": "${HOME}/.local/share/ailice",
+            "exists": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-ailice-linux-xdg-redirection",
+      "operation": "checkHarness",
+      "input": "ailice",
+      "platforms": ["linux"],
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": "",
+        "XDG_CONFIG_HOME": "${TMP}/ailice-xdg-config",
+        "XDG_DATA_HOME": "${TMP}/ailice-xdg-data"
+      },
+      "setup": [
+        {
+          "type": "file",
+          "path": "${TMP}/ailice-xdg-config/ailice/config.json",
+          "content": ""
+        },
+        {
+          "type": "dir",
+          "path": "${TMP}/ailice-xdg-data/ailice"
+        }
+      ],
+      "expect": {
+        "key": "ailice",
+        "installed": true,
+        "executablePath": null,
+        "matchedPathIds": ["linux-config", "linux-state"],
+        "pathAssertions": [
+          {
+            "id": "linux-config",
+            "path": "${TMP}/ailice-xdg-config/ailice/config.json",
+            "exists": true
+          },
+          {
+            "id": "linux-state",
+            "path": "${TMP}/ailice-xdg-data/ailice",
+            "exists": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-ailice-macos-config-application-support",
+      "operation": "checkHarness",
+      "input": "ailice",
+      "platforms": ["darwin"],
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": ""
+      },
+      "setup": [
+        {
+          "type": "file",
+          "path": "${HOME}/Library/Application Support/ailice/config.json",
+          "content": ""
+        }
+      ],
+      "expect": {
+        "key": "ailice",
+        "installed": true,
+        "executablePath": null,
+        "matchedPathIds": ["macos-config", "macos-state"],
+        "pathAssertions": [
+          {
+            "id": "macos-config",
+            "path": "${HOME}/Library/Application Support/ailice/config.json",
+            "exists": true
+          },
+          {
+            "id": "macos-state",
+            "path": "${HOME}/Library/Application Support/ailice",
+            "exists": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-ailice-macos-state-application-support",
+      "operation": "checkHarness",
+      "input": "ailice",
+      "platforms": ["darwin"],
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": ""
+      },
+      "setup": [
+        {
+          "type": "dir",
+          "path": "${HOME}/Library/Application Support/ailice"
+        }
+      ],
+      "expect": {
+        "key": "ailice",
+        "installed": true,
+        "executablePath": null,
+        "matchedPathIds": ["macos-state"],
+        "pathAssertions": [
+          {
+            "id": "macos-state",
+            "path": "${HOME}/Library/Application Support/ailice",
+            "exists": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-ailice-windows-localappdata-config-state",
+      "operation": "checkHarness",
+      "input": "ailice",
+      "platforms": ["win32"],
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": "",
+        "LOCALAPPDATA": "${TMP}/ailice-local-appdata",
+        "USERPROFILE": "${TMP}/ailice-profile"
+      },
+      "setup": [
+        {
+          "type": "file",
+          "path": "${TMP}/ailice-local-appdata/Steven Lu/ailice/config.json",
+          "content": ""
+        }
+      ],
+      "expect": {
+        "key": "ailice",
+        "installed": true,
+        "executablePath": null,
+        "matchedPathIds": ["windows-config", "windows-state"],
+        "pathAssertions": [
+          {
+            "id": "windows-config",
+            "path": "${TMP}/ailice-local-appdata/Steven Lu/ailice/config.json",
+            "exists": true
+          },
+          {
+            "id": "windows-state",
+            "path": "${TMP}/ailice-local-appdata/Steven Lu/ailice",
+            "exists": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-ailice-windows-userprofile-fallback",
+      "operation": "checkHarness",
+      "input": "ailice",
+      "platforms": ["win32"],
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": "",
+        "USERPROFILE": "${TMP}/ailice-profile"
+      },
+      "setup": [
+        {
+          "type": "file",
+          "path": "${TMP}/ailice-profile/AppData/Local/Steven Lu/ailice/config.json",
+          "content": ""
+        }
+      ],
+      "expect": {
+        "key": "ailice",
+        "installed": true,
+        "executablePath": null,
+        "matchedPathIds": ["windows-config", "windows-state"],
+        "pathAssertions": [
+          {
+            "id": "windows-config",
+            "path": "${TMP}/ailice-profile/AppData/Local/Steven Lu/ailice/config.json",
+            "exists": true
+          },
+          {
+            "id": "windows-state",
+            "path": "${TMP}/ailice-profile/AppData/Local/Steven Lu/ailice",
+            "exists": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-ailice-ignores-project-and-shared-files",
+      "operation": "checkHarness",
+      "input": "ailice",
+      "platforms": ["darwin", "linux", "win32"],
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": ""
+      },
+      "setup": [
+        {
+          "type": "file",
+          "path": "${CWD}/config.json",
+          "content": ""
+        },
+        {
+          "type": "file",
+          "path": "${CWD}/.mcp.json",
+          "content": ""
+        },
+        {
+          "type": "dir",
+          "path": "${CWD}/.agents/skills"
+        }
+      ],
+      "expect": {
+        "key": "ailice",
+        "installed": false,
+        "executablePath": null,
+        "matchedPathIds": []
+      }
+    },
+    {
+      "id": "check-claw-code-agent-ignores-shared-claude-and-codex-config",
+      "operation": "checkHarness",
+      "input": "claw-code-agent",
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": ""
+      },
+      "setup": [
+        {
+          "type": "file",
+          "path": "${CWD}/.claude/settings.json",
+          "content": "{}"
+        },
+        {
+          "type": "file",
+          "path": "${CWD}/.claude/settings.local.json",
+          "content": "{}"
+        },
+        {
+          "type": "file",
+          "path": "${CWD}/.codex-config.json",
+          "content": "{}"
+        }
+      ],
+      "expect": {
+        "key": "claw-code-agent",
+        "installed": false,
+        "executablePath": null,
+        "matchedPathIds": []
+      }
+    },
+    {
+      "id": "translate-claw-code-agent-local-mcp-servers",
+      "operation": "translateMcpJson",
+      "input": "claw-code-agent",
+      "scope": "local",
+      "mcpJson": {
+        "mcpServers": {
+          "docs": {
+            "type": "http",
+            "url": "https://example.com/mcp"
+          },
+          "workspace": {
+            "command": "fixture-server",
+            "args": ["--stdio"],
+            "env": {
+              "PROFILE": "fixture"
+            }
+          }
+        }
+      },
+      "expect": {
+        "scope": "local",
+        "format": "json",
+        "keyPath": ["mcpServers"],
+        "config": {
+          "mcpServers": {
+            "workspace": {
+              "command": "fixture-server",
+              "args": ["--stdio"],
+              "env": {
+                "PROFILE": "fixture"
+              }
+            }
+          }
+        },
+        "skipped": [
+          {
+            "name": "docs",
+            "reason": "unsupported transport: http"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-babyagi-functionz-checkout",
+      "operation": "checkHarness",
+      "input": "babyagi",
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": ""
+      },
+      "setup": [
+        {
+          "type": "file",
+          "path": "${CWD}/babyagi/functionz/db/local_db.py",
+          "content": "# BabyAGI checkout sentinel\n"
+        }
+      ],
+      "expect": {
+        "key": "babyagi",
+        "installed": true,
+        "executablePath": null,
+        "matchedPathIds": ["functionz-local-db-source"]
+      }
+    },
+    {
+      "id": "check-babyagi-functionz-database",
+      "operation": "checkHarness",
+      "input": "babyagi",
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": ""
+      },
+      "setup": [
+        {
+          "type": "file",
+          "path": "${CWD}/funztionz.db"
+        }
+      ],
+      "expect": {
+        "key": "babyagi",
+        "installed": true,
+        "executablePath": null,
+        "matchedPathIds": ["functionz-database"]
+      }
+    },
+    {
+      "id": "check-babyagi-archive-alias-script",
+      "operation": "checkHarness",
+      "input": "yoheinakajima/babyagi_archive",
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": ""
+      },
+      "setup": [
+        {
+          "type": "file",
+          "path": "${CWD}/babyagi.py",
+          "content": "#!/usr/bin/env python3\n"
+        }
+      ],
+      "expect": {
+        "key": "babyagi-archive",
+        "installed": true,
+        "executablePath": null,
+        "matchedPathIds": ["task-loop-script"]
+      }
+    },
+    {
+      "id": "check-babyagi-ignores-generic-markers",
+      "operation": "checkHarness",
+      "input": "babyagi",
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": ""
+      },
+      "setup": [
+        {
+          "type": "file",
+          "path": "${CWD}/.env",
+          "content": "OBJECTIVE=Solve world hunger\nINITIAL_TASK=Develop a task list\nRESULTS_STORE_NAME=baby-agi-test-table\nINSTANCE_NAME=BabyAGI\n"
+        },
+        {
+          "type": "dir",
+          "path": "${CWD}/chroma"
+        },
+        {
+          "type": "file",
+          "path": "${CWD}/encryption_key.json",
+          "content": "{}"
+        },
+        {
+          "type": "file",
+          "path": "${CWD}/database.sqlite"
+        },
+        {
+          "type": "file",
+          "path": "${CWD}/functions.db"
+        }
+      ],
+      "expect": {
+        "key": "babyagi",
+        "installed": false,
+        "executablePath": null,
+        "matchedPathIds": []
+      }
+    },
+    {
+      "id": "check-babyagi-archive-ignores-generic-markers",
+      "operation": "checkHarness",
+      "input": "babyagi-archive",
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": ""
+      },
+      "setup": [
+        {
+          "type": "file",
+          "path": "${CWD}/.env",
+          "content": "OBJECTIVE=Solve world hunger\nINITIAL_TASK=Develop a task list\nRESULTS_STORE_NAME=baby-agi-test-table\nINSTANCE_NAME=BabyAGI\n"
+        },
+        {
+          "type": "dir",
+          "path": "${CWD}/chroma"
+        },
+        {
+          "type": "file",
+          "path": "${CWD}/encryption_key.json",
+          "content": "{}"
+        },
+        {
+          "type": "file",
+          "path": "${CWD}/database.sqlite"
+        },
+        {
+          "type": "file",
+          "path": "${CWD}/functions.db"
+        }
+      ],
+      "expect": {
+        "key": "babyagi-archive",
+        "installed": false,
+        "executablePath": null,
+        "matchedPathIds": []
       }
     },
     {

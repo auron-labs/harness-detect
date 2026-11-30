@@ -128,6 +128,7 @@ class HarnessPathSpec:
     kind: str
     template: str
     platforms: tuple[str, ...] = ()
+    shared: bool = False
 
     @classmethod
     def from_dict(cls, d: dict) -> HarnessPathSpec:
@@ -137,6 +138,7 @@ class HarnessPathSpec:
             kind=d["kind"],
             template=d["template"],
             platforms=tuple(d.get("platforms", [])),
+            shared=d.get("shared", False),
         )
 
 
@@ -231,6 +233,7 @@ class HarnessRootDef:
     env: str = ""
     use: str = ""
     fallback_env: str = ""
+    override_when: str = ""
     fallback: str = ""
 
     @classmethod
@@ -240,6 +243,7 @@ class HarnessRootDef:
             env=d.get("env", ""),
             use=d.get("use", ""),
             fallback_env=d.get("fallbackEnv", ""),
+            override_when=d.get("overrideWhen", ""),
             fallback=d["fallback"],
         )
 
@@ -579,6 +583,7 @@ class ResolvedHarnessPath:
     platforms: tuple[str, ...]
     path: str | None
     exists: bool
+    shared: bool = False
 
 
 @dataclass
@@ -896,7 +901,7 @@ def check_harness(
     env = _resolve_harness_roots(harness, base_env)
     executable_path = _find_executable(harness.executables, env)
     paths = _resolve_paths(harness, env)
-    matched_paths = [p for p in paths if p.exists]
+    matched_paths = [p for p in paths if p.exists and not p.shared]
     reasons: list[str] = []
 
     if executable_path is not None:
@@ -971,6 +976,15 @@ def _find_harness_definition(input: str) -> HarnessDefinition | None:
 # ---------------------------------------------------------------------------
 # Internal: environment defaults
 # ---------------------------------------------------------------------------
+
+
+def _has_env(env: dict[str, str], key: str) -> bool:
+    if key in env:
+        return True
+    if sys.platform != "win32":
+        return False
+    upper_key = key.upper()
+    return any(name.upper() == upper_key for name in env)
 
 
 def _lookup_env(env: dict[str, str], key: str) -> str:
@@ -1048,9 +1062,16 @@ def _resolve_harness_roots(
     out = dict(base_env)
 
     for root in harness.roots:
-        env_val = _lookup_env(base_env, root.env) if root.env else ""
+        overrides_enabled = not root.override_when or _has_env(
+            base_env, root.override_when
+        )
+        env_val = (
+            _lookup_env(base_env, root.env) if overrides_enabled and root.env else ""
+        )
         fallback_env_val = (
-            _lookup_env(base_env, root.fallback_env) if root.fallback_env else ""
+            _lookup_env(base_env, root.fallback_env)
+            if overrides_enabled and root.fallback_env
+            else ""
         )
 
         if root.env and env_val:
@@ -1193,6 +1214,7 @@ def _resolve_paths(
                 platforms=entry.platforms,
                 path=resolved,
                 exists=exists,
+                shared=entry.shared,
             )
         )
     return out

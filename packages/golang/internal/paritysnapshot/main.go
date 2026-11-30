@@ -82,6 +82,7 @@ type normalizedPathResult struct {
 	ID     string  `json:"id"`
 	Path   *string `json:"path"`
 	Exists bool    `json:"exists"`
+	Shared bool    `json:"shared"`
 }
 
 type normalizedDetectResult struct {
@@ -608,6 +609,7 @@ func normalizeCheckResult(result harnessdetect.HarnessCheckResult, roots sandbox
 			ID:     path.ID,
 			Path:   normalizePathValue(path.Path, roots),
 			Exists: path.Exists,
+			Shared: path.Shared,
 		})
 	}
 	sort.Slice(paths, func(i, j int) bool {
