@@ -52,13 +52,15 @@
           "id": "global-agents-skills",
           "category": "config",
           "kind": "dir",
-          "template": "${HOME}/.agents/skills"
+          "template": "${HOME}/.agents/skills",
+          "shared": true
         },
         {
           "id": "project-agents-skills",
           "category": "project",
           "kind": "dir",
-          "template": "${CWD}/.agents/skills"
+          "template": "${CWD}/.agents/skills",
+          "shared": true
         },
         {
           "id": "global-agents",
@@ -387,13 +389,15 @@
           "id": "global-agents-skills",
           "category": "config",
           "kind": "dir",
-          "template": "${HOME}/.agents/skills"
+          "template": "${HOME}/.agents/skills",
+          "shared": true
         },
         {
           "id": "project-agents-skills",
           "category": "project",
           "kind": "dir",
-          "template": "${CWD}/.agents/skills"
+          "template": "${CWD}/.agents/skills",
+          "shared": true
         }
       ],
       "env": [
@@ -1169,13 +1173,15 @@
           "id": "global-agents-skills",
           "category": "config",
           "kind": "dir",
-          "template": "${HOME}/.agents/skills"
+          "template": "${HOME}/.agents/skills",
+          "shared": true
         },
         {
           "id": "project-agents-skills",
           "category": "project",
           "kind": "dir",
-          "template": "${CWD}/.agents/skills"
+          "template": "${CWD}/.agents/skills",
+          "shared": true
         },
         {
           "id": "global-commands",
@@ -2615,13 +2621,15 @@
           "id": "global-agents-skills",
           "category": "config",
           "kind": "dir",
-          "template": "${HOME}/.agents/skills"
+          "template": "${HOME}/.agents/skills",
+          "shared": true
         },
         {
           "id": "project-agents-skills",
           "category": "project",
           "kind": "dir",
-          "template": "${CWD}/.agents/skills"
+          "template": "${CWD}/.agents/skills",
+          "shared": true
         }
       ],
       "env": [],
@@ -3668,13 +3676,15 @@
           "id": "global-agents-skills",
           "category": "config",
           "kind": "dir",
-          "template": "${HOME}/.agents/skills"
+          "template": "${HOME}/.agents/skills",
+          "shared": true
         },
         {
           "id": "project-agents-skills",
           "category": "project",
           "kind": "dir",
-          "template": "${CWD}/.agents/skills"
+          "template": "${CWD}/.agents/skills",
+          "shared": true
         },
         {
           "id": "global-agents",
@@ -4447,37 +4457,43 @@
           "id": "global-xdg-agents-skills",
           "category": "config",
           "kind": "dir",
-          "template": "${XDG_CONFIG_HOME}/agents/skills"
+          "template": "${XDG_CONFIG_HOME}/agents/skills",
+          "shared": true
         },
         {
           "id": "global-agents-skills",
           "category": "config",
           "kind": "dir",
-          "template": "${HOME}/.agents/skills"
+          "template": "${HOME}/.agents/skills",
+          "shared": true
         },
         {
           "id": "global-claude-skills",
           "category": "config",
           "kind": "dir",
-          "template": "${HOME}/.claude/skills"
+          "template": "${HOME}/.claude/skills",
+          "shared": true
         },
         {
           "id": "project-agents-skills",
           "category": "project",
           "kind": "dir",
-          "template": "${CWD}/.agents/skills"
+          "template": "${CWD}/.agents/skills",
+          "shared": true
         },
         {
           "id": "project-claude-skills",
           "category": "project",
           "kind": "dir",
-          "template": "${CWD}/.claude/skills"
+          "template": "${CWD}/.claude/skills",
+          "shared": true
         },
         {
           "id": "project-cursor-skills",
           "category": "project",
           "kind": "dir",
-          "template": "${CWD}/.cursor/skills"
+          "template": "${CWD}/.cursor/skills",
+          "shared": true
         }
       ],
       "env": [
@@ -4921,13 +4937,15 @@
           "id": "global-agents-skills",
           "category": "config",
           "kind": "dir",
-          "template": "${HOME}/.agents/skills"
+          "template": "${HOME}/.agents/skills",
+          "shared": true
         },
         {
           "id": "project-agents-skills",
           "category": "project",
           "kind": "dir",
-          "template": "${CWD}/.agents/skills"
+          "template": "${CWD}/.agents/skills",
+          "shared": true
         },
         {
           "id": "global-rules",
@@ -5567,31 +5585,36 @@
           "id": "global-devin-skills",
           "category": "config",
           "kind": "dir",
-          "template": "${XDG_CONFIG_HOME}/devin/skills"
+          "template": "${XDG_CONFIG_HOME}/devin/skills",
+          "shared": true
         },
         {
           "id": "project-devin-skills",
           "category": "project",
           "kind": "dir",
-          "template": "${CWD}/.devin/skills"
+          "template": "${CWD}/.devin/skills",
+          "shared": true
         },
         {
           "id": "project-devin-workflows",
           "category": "project",
           "kind": "dir",
-          "template": "${CWD}/.devin/workflows"
+          "template": "${CWD}/.devin/workflows",
+          "shared": true
         },
         {
           "id": "project-devin-mcp",
           "category": "project",
           "kind": "file",
-          "template": "${CWD}/.devin/mcp_config.json"
+          "template": "${CWD}/.devin/mcp_config.json",
+          "shared": true
         },
         {
           "id": "user-devin-mcp",
           "category": "config",
           "kind": "file",
-          "template": "${XDG_CONFIG_HOME}/devin/mcp_config.json"
+          "template": "${XDG_CONFIG_HOME}/devin/mcp_config.json",
+          "shared": true
         }
       ],
       "env": [],
@@ -6523,13 +6546,15 @@
           "id": "project-agents",
           "kind": "dir",
           "template": "${CWD}/.agents/agents",
-          "category": "project"
+          "category": "project",
+          "shared": true
         },
         {
           "id": "project-skills",
           "kind": "dir",
           "template": "${CWD}/.agents/skills",
-          "category": "project"
+          "category": "project",
+          "shared": true
         },
         {
           "id": "global-agents",
@@ -6547,7 +6572,8 @@
           "id": "global-agents-skills",
           "kind": "dir",
           "template": "${HOME}/.agents/skills",
-          "category": "config"
+          "category": "config",
+          "shared": true
         },
         {
           "id": "project-microagents",
@@ -6931,7 +6957,8 @@
           "id": "project-agents-md",
           "kind": "file",
           "template": "${CWD}/AGENTS.md",
-          "category": "project"
+          "category": "project",
+          "shared": true
         }
       ],
       "env": [
@@ -7281,7 +7308,8 @@
           "id": "global-agents-skills",
           "kind": "dir",
           "template": "${HOME}/.agents/skills",
-          "category": "config"
+          "category": "config",
+          "shared": true
         }
       ],
       "env": [
@@ -7819,7 +7847,8 @@
           "id": "project-mcp",
           "category": "project",
           "kind": "file",
-          "template": "${CWD}/.agents/mcp_config.json"
+          "template": "${CWD}/.agents/mcp_config.json",
+          "shared": true
         },
         {
           "id": "conversations",
@@ -8082,7 +8111,9 @@
       "name": "Auggie CLI",
       "version": "0.37.1",
       "aliases": [
-        "augmentcode/auggie"
+        "augmentcode/auggie",
+        "augment",
+        "augment-code"
       ],
       "executables": [
         "auggie"
@@ -8206,13 +8237,15 @@
           "id": "global-agents-skills",
           "kind": "dir",
           "template": "${HOME}/.agents/skills",
-          "category": "config"
+          "category": "config",
+          "shared": true
         },
         {
           "id": "project-agents-skills",
           "kind": "dir",
           "template": "${CWD}/.agents/skills",
-          "category": "project"
+          "category": "project",
+          "shared": true
         }
       ],
       "env": [
@@ -8705,13 +8738,15 @@
           "id": "global-agents-skills",
           "kind": "dir",
           "template": "${HOME}/.agents/skills",
-          "category": "config"
+          "category": "config",
+          "shared": true
         },
         {
           "id": "project-agents-skills",
           "kind": "dir",
           "template": "${CWD}/.agents/skills",
-          "category": "project"
+          "category": "project",
+          "shared": true
         },
         {
           "id": "global-agents",
@@ -9626,13 +9661,15 @@
           "id": "global-agents-skills",
           "kind": "dir",
           "template": "${HOME}/.agents/skills",
-          "category": "config"
+          "category": "config",
+          "shared": true
         },
         {
           "id": "global-agents-commands",
           "kind": "dir",
           "template": "${HOME}/.agents/commands",
-          "category": "config"
+          "category": "config",
+          "shared": true
         },
         {
           "id": "global-agents",
@@ -11284,13 +11321,15 @@
           "id": "global-agents-skills",
           "kind": "dir",
           "template": "${HOME}/.agents/skills",
-          "category": "config"
+          "category": "config",
+          "shared": true
         },
         {
           "id": "project-agents-skills",
           "kind": "dir",
           "template": "${CWD}/.agents/skills",
-          "category": "project"
+          "category": "project",
+          "shared": true
         }
       ],
       "env": [
@@ -11746,13 +11785,15 @@
           "id": "global-agents-skills",
           "kind": "dir",
           "template": "${HOME}/.agents/skills",
-          "category": "config"
+          "category": "config",
+          "shared": true
         },
         {
           "id": "project-agents-skills",
           "kind": "dir",
           "template": "${CWD}/.agents/skills",
-          "category": "project"
+          "category": "project",
+          "shared": true
         }
       ],
       "env": [
@@ -12197,13 +12238,15 @@
           "id": "global-agents-skills",
           "kind": "dir",
           "template": "${HOME}/.agents/skills",
-          "category": "config"
+          "category": "config",
+          "shared": true
         },
         {
           "id": "project-agents-skills",
           "kind": "dir",
           "template": "${CWD}/.agents/skills",
-          "category": "project"
+          "category": "project",
+          "shared": true
         },
         {
           "id": "global-agents-md",
@@ -12940,7 +12983,8 @@
           "id": "project-skills",
           "kind": "dir",
           "template": "${CWD}/.agents/skills",
-          "category": "project"
+          "category": "project",
+          "shared": true
         },
         {
           "id": "global-commands",
@@ -14399,13 +14443,15 @@
           "id": "global-agents-skills",
           "kind": "dir",
           "template": "${HOME}/.agents/skills",
-          "category": "config"
+          "category": "config",
+          "shared": true
         },
         {
           "id": "project-agents-skills",
           "kind": "dir",
           "template": "${CWD}/.agents/skills",
-          "category": "project"
+          "category": "project",
+          "shared": true
         }
       ],
       "env": [
@@ -14811,7 +14857,8 @@
           "id": "global-agents-skills",
           "category": "config",
           "kind": "dir",
-          "template": "${HOME}/.agents/skills"
+          "template": "${HOME}/.agents/skills",
+          "shared": true
         },
         {
           "id": "project-config-dir",
@@ -15471,7 +15518,7 @@
         {
           "id": "app-macos",
           "category": "install",
-          "kind": "file",
+          "kind": "dir",
           "template": "/Applications/Warp.app",
           "platforms": [
             "darwin"
@@ -15547,7 +15594,8 @@
       "env": [],
       "sources": [
         "https://docs.warp.dev/terminal/settings/file-locations/",
-        "https://docs.warp.dev/terminal/settings/"
+        "https://docs.warp.dev/terminal/settings/",
+        "https://docs.warp.dev/terminal/integrations-and-plugins/"
       ],
       "installations": [
         {
@@ -15972,13 +16020,15 @@
           "id": "global-agents-skills",
           "kind": "dir",
           "template": "${HOME}/.agents/skills",
-          "category": "config"
+          "category": "config",
+          "shared": true
         },
         {
           "id": "project-agents-skills",
           "kind": "dir",
           "template": "${CWD}/.agents/skills",
-          "category": "project"
+          "category": "project",
+          "shared": true
         }
       ],
       "env": [],
@@ -16884,13 +16934,15 @@
           "id": "global-agents-skills",
           "kind": "dir",
           "template": "${HOME}/.agents/skills",
-          "category": "config"
+          "category": "config",
+          "shared": true
         },
         {
           "id": "project-agents-skills",
           "kind": "dir",
           "template": "${CWD}/.agents/skills",
-          "category": "project"
+          "category": "project",
+          "shared": true
         }
       ],
       "env": [
@@ -17266,13 +17318,15 @@
           "id": "project-agents-dir",
           "kind": "dir",
           "template": "${CWD}/.agents",
-          "category": "project"
+          "category": "project",
+          "shared": true
         },
         {
           "id": "project-agents-skills",
           "kind": "dir",
           "template": "${CWD}/.agents/skills",
-          "category": "project"
+          "category": "project",
+          "shared": true
         },
         {
           "id": "project-knowledge",
@@ -17284,19 +17338,22 @@
           "id": "project-agents-md",
           "kind": "file",
           "template": "${CWD}/AGENTS.md",
-          "category": "project"
+          "category": "project",
+          "shared": true
         },
         {
           "id": "global-agents-dir",
           "kind": "dir",
           "template": "${HOME}/.agents",
-          "category": "config"
+          "category": "config",
+          "shared": true
         },
         {
           "id": "global-agents-skills",
           "kind": "dir",
           "template": "${HOME}/.agents/skills",
-          "category": "config"
+          "category": "config",
+          "shared": true
         }
       ],
       "env": [
@@ -42719,6 +42776,448 @@
             "paths": [],
             "sources": [],
             "confidence": "unknown"
+          }
+        },
+        "skills": {
+          "global": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          },
+          "local": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          }
+        },
+        "commands": {
+          "global": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          },
+          "local": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          }
+        },
+        "agents": {
+          "global": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          },
+          "local": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          }
+        },
+        "agentsSkills": {
+          "global": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          },
+          "local": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          }
+        }
+      }
+    },
+    {
+      "key": "yylo",
+      "name": "YYLO",
+      "version": "0.2.16",
+      "aliases": [
+        "yy",
+        "@yylo/cli",
+        "yylo-dev/yylo"
+      ],
+      "executables": [
+        "yylo",
+        "yy"
+      ],
+      "paths": [
+        {
+          "id": "project-config",
+          "category": "project",
+          "kind": "file",
+          "template": "${CWD}/.juno_task/config.json"
+        }
+      ],
+      "env": [],
+      "sources": [
+        "https://github.com/yylo-dev/yylo/blob/v0.2.16/package.json#L35-L40",
+        "https://github.com/yylo-dev/yylo/blob/v0.2.16/README.md#L24-L39",
+        "https://github.com/yylo-dev/yylo/blob/v0.2.16/README.md#L249-L259",
+        "https://github.com/yylo-dev/yylo/blob/v0.2.16/README.md#L277-L299",
+        "https://github.com/yylo-dev/yylo/blob/v0.2.16/src/core/config.ts#L524-L527",
+        "https://github.com/yylo-dev/yylo/blob/v0.2.16/src/core/config.ts#L877-L885"
+      ],
+      "installations": [
+        {
+          "method": "npm",
+          "package": "@yylo/cli",
+          "command": "npm install --global '@yylo/cli@latest'",
+          "url": "https://github.com/yylo-dev/yylo/blob/v0.2.16/README.md#L24-L39",
+          "notes": "Requires Node.js 20.10 or newer, npm, and Git."
+        }
+      ],
+      "support": {
+        "config": {
+          "global": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          },
+          "local": {
+            "status": "supported",
+            "paths": [
+              {
+                "id": "project-config",
+                "kind": "file",
+                "template": "${CWD}/.juno_task/config.json"
+              }
+            ],
+            "sources": [
+              "https://github.com/yylo-dev/yylo/blob/v0.2.16/src/core/config.ts#L524-L527",
+              "https://github.com/yylo-dev/yylo/blob/v0.2.16/src/core/config.ts#L877-L885",
+              "https://github.com/yylo-dev/yylo/blob/v0.2.16/README.md#L249-L259"
+            ],
+            "confidence": "source"
+          }
+        },
+        "skills": {
+          "global": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          },
+          "local": {
+            "status": "supported",
+            "paths": [
+              {
+                "id": "project-agents-skills",
+                "kind": "dir",
+                "template": "${CWD}/.agents/skills"
+              },
+              {
+                "id": "project-claude-skills",
+                "kind": "dir",
+                "template": "${CWD}/.claude/skills"
+              },
+              {
+                "id": "project-pi-skills",
+                "kind": "dir",
+                "template": "${CWD}/.pi/skills"
+              }
+            ],
+            "sources": [
+              "https://github.com/yylo-dev/yylo/blob/v0.2.16/README.md#L95-L110",
+              "https://github.com/yylo-dev/yylo/blob/v0.2.16/src/cli/commands/skills.ts#L19-L25",
+              "https://github.com/yylo-dev/yylo/blob/v0.2.16/src/utils/skill-installer.ts#L85-L89"
+            ],
+            "confidence": "official",
+            "notes": "YYLO installs canonical skills into shared host-agent skill directories; those shared directories are not detection markers."
+          }
+        },
+        "commands": {
+          "global": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          },
+          "local": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          }
+        },
+        "agents": {
+          "global": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          },
+          "local": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          }
+        },
+        "agentsSkills": {
+          "global": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          },
+          "local": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown",
+            "notes": "YYLO installs skills into .agents/skills for host agents, but that does not prove YYLO itself discovers shared Agent Skills by default."
+          }
+        }
+      },
+      "acp": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
+      },
+      "mcp": {
+        "status": "unsupported",
+        "mcpJson": "unsupported",
+        "global": {
+          "status": "unsupported",
+          "paths": [],
+          "sources": [
+            "https://github.com/yylo-dev/yylo/blob/v0.2.16/src/types/index.ts#L5-L10",
+            "https://github.com/yylo-dev/yylo/blob/v0.2.16/src/core/errors.ts#L1-L10"
+          ],
+          "confidence": "source"
+        },
+        "local": {
+          "status": "unsupported",
+          "paths": [],
+          "sources": [
+            "https://github.com/yylo-dev/yylo/blob/v0.2.16/src/types/index.ts#L5-L10",
+            "https://github.com/yylo-dev/yylo/blob/v0.2.16/src/core/errors.ts#L1-L10"
+          ],
+          "confidence": "source"
+        },
+        "sources": [
+          "https://github.com/yylo-dev/yylo/blob/v0.2.16/src/types/index.ts#L5-L10",
+          "https://github.com/yylo-dev/yylo/blob/v0.2.16/src/core/config.ts#L91-L95",
+          "https://github.com/yylo-dev/yylo/blob/v0.2.16/src/core/errors.ts#L1-L10",
+          "https://github.com/yylo-dev/yylo/blob/v0.2.16/src/core/errors.ts#L1203-L1208"
+        ],
+        "confidence": "source",
+        "notes": "The current backend type and schema accept only shell, and upstream error-compatibility comments say the MCP system has been removed. Legacy mcpTimeout/mcpRetries/mcpServerPath/mcpServerName keys are vestigial compatibility settings, not MCP server configuration."
+      }
+    },
+    {
+      "key": "ailice",
+      "name": "AIlice",
+      "version": "0.4.0",
+      "aliases": [
+        "myshell-ai/ailice"
+      ],
+      "executables": [
+        "ailice",
+        "ailice_main",
+        "ailice_web",
+        "ailice_turbo",
+        "ailice_mcp_wrapper"
+      ],
+      "paths": [
+        {
+          "id": "linux-config",
+          "category": "config",
+          "kind": "file",
+          "template": "${XDG_CONFIG_HOME}/ailice/config.json",
+          "platforms": [
+            "linux"
+          ]
+        },
+        {
+          "id": "linux-state",
+          "category": "state",
+          "kind": "dir",
+          "template": "${XDG_DATA_HOME}/ailice",
+          "platforms": [
+            "linux"
+          ]
+        },
+        {
+          "id": "macos-config",
+          "category": "config",
+          "kind": "file",
+          "template": "${HOME}/Library/Application Support/ailice/config.json",
+          "platforms": [
+            "darwin"
+          ]
+        },
+        {
+          "id": "macos-state",
+          "category": "state",
+          "kind": "dir",
+          "template": "${HOME}/Library/Application Support/ailice",
+          "platforms": [
+            "darwin"
+          ]
+        },
+        {
+          "id": "windows-config",
+          "category": "config",
+          "kind": "file",
+          "template": "${AILICE_WINDOWS_LOCAL_APPDATA}/Steven Lu/ailice/config.json",
+          "platforms": [
+            "win32"
+          ]
+        },
+        {
+          "id": "windows-state",
+          "category": "state",
+          "kind": "dir",
+          "template": "${AILICE_WINDOWS_LOCAL_APPDATA}/Steven Lu/ailice",
+          "platforms": [
+            "win32"
+          ]
+        }
+      ],
+      "env": [
+        {
+          "name": "XDG_CONFIG_HOME",
+          "description": "On Linux, redirects the appdirs config parent used for ailice/config.json."
+        },
+        {
+          "name": "XDG_DATA_HOME",
+          "description": "On Linux, redirects the appdirs data parent used for AIlice conversation state."
+        },
+        {
+          "name": "LOCALAPPDATA",
+          "description": "On Windows, provides the local application-data parent. If unset, detection falls back to USERPROFILE/AppData/Local."
+        }
+      ],
+      "roots": [
+        {
+          "name": "AILICE_WINDOWS_LOCAL_APPDATA",
+          "env": "LOCALAPPDATA",
+          "fallback": "${USERPROFILE}/AppData/Local"
+        }
+      ],
+      "sources": [
+        "https://github.com/myshell-ai/AIlice/blob/63a22105cdf8c0d297af332010f46e4153bbc1ec/pyproject.toml#L1-L3",
+        "https://github.com/myshell-ai/AIlice/blob/63a22105cdf8c0d297af332010f46e4153bbc1ec/pyproject.toml#L16",
+        "https://github.com/myshell-ai/AIlice/blob/63a22105cdf8c0d297af332010f46e4153bbc1ec/pyproject.toml#L58-L63",
+        "https://github.com/myshell-ai/AIlice/blob/63a22105cdf8c0d297af332010f46e4153bbc1ec/ailice/app/app.py#L26",
+        "https://github.com/myshell-ai/AIlice/blob/63a22105cdf8c0d297af332010f46e4153bbc1ec/ailice/app/app.py#L41-L51",
+        "https://github.com/myshell-ai/AIlice/blob/63a22105cdf8c0d297af332010f46e4153bbc1ec/ailice/AIliceMain.py#L128",
+        "https://github.com/myshell-ai/AIlice/blob/63a22105cdf8c0d297af332010f46e4153bbc1ec/ailice/ui/app.py#L158",
+        "https://github.com/myshell-ai/AIlice/blob/63a22105cdf8c0d297af332010f46e4153bbc1ec/ailice/common/AConfig.py#L15",
+        "https://github.com/myshell-ai/AIlice/blob/63a22105cdf8c0d297af332010f46e4153bbc1ec/ailice/common/AConfig.py#L197-L218",
+        "https://github.com/myshell-ai/AIlice/blob/63a22105cdf8c0d297af332010f46e4153bbc1ec/README.md#L229-L245",
+        "https://github.com/myshell-ai/AIlice/blob/63a22105cdf8c0d297af332010f46e4153bbc1ec/README.md#L341-L380",
+        "https://github.com/ActiveState/appdirs/blob/1.4.4/appdirs.py#L65-L96",
+        "https://github.com/ActiveState/appdirs/blob/1.4.4/appdirs.py#L165-L199"
+      ],
+      "installations": [
+        {
+          "method": "manual",
+          "command": "git clone https://github.com/myshell-ai/AIlice.git && cd AIlice && pip install -e .",
+          "url": "https://github.com/myshell-ai/AIlice/blob/63a22105cdf8c0d297af332010f46e4153bbc1ec/README.md#L237-L245",
+          "notes": "Documented editable source installation. The source version is 0.4.0, but PyPI has no ailice release and the only GitHub release is the stale v0.2.0-alpha."
+        },
+        {
+          "method": "manual",
+          "command": "git clone https://github.com/myshell-ai/AIlice.git && cd AIlice && docker build -t ailice . && docker run -it -p 127.0.0.1:5000:5000 --name ailice ailice --expose=1 --contextWindowRatio=0.2",
+          "url": "https://github.com/myshell-ai/AIlice/blob/63a22105cdf8c0d297af332010f46e4153bbc1ec/README.md#L105-L121",
+          "notes": "Documented Docker sandbox route. This installs and runs AIlice only inside the container, so it leaves no host executables or appdirs paths for harness-detect to find. Upstream recommends Docker or WSL for Windows users because native Windows command execution is less mature."
+        }
+      ],
+      "acp": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
+      },
+      "mcp": {
+        "status": "supported",
+        "mcpJson": "unsupported",
+        "global": {
+          "status": "supported",
+          "paths": [],
+          "sources": [
+            "https://github.com/myshell-ai/AIlice/blob/63a22105cdf8c0d297af332010f46e4153bbc1ec/README.md#L341-L380",
+            "https://github.com/myshell-ai/AIlice/blob/63a22105cdf8c0d297af332010f46e4153bbc1ec/pyproject.toml#L58-L63"
+          ],
+          "confidence": "official",
+          "notes": "MCP servers are manually configured as services in the user config.json: cmd invokes ailice_mcp_wrapper with a user-selected unique --addr and addr must match it. The generic translator cannot allocate those addresses or represent the wrapper command rewrite, so no file translation target is modeled."
+        },
+        "local": {
+          "status": "unknown",
+          "paths": [],
+          "sources": [],
+          "confidence": "unknown"
+        },
+        "sources": [
+          "https://github.com/myshell-ai/AIlice/blob/63a22105cdf8c0d297af332010f46e4153bbc1ec/README.md#L341-L380",
+          "https://github.com/myshell-ai/AIlice/blob/63a22105cdf8c0d297af332010f46e4153bbc1ec/pyproject.toml#L58-L63"
+        ],
+        "confidence": "official",
+        "notes": "AIlice supports stdio and SSE MCP servers through manual ailice_mcp_wrapper service entries under services in config.json. It does not read project-root .mcp.json, and automatic translation is not modeled because each wrapper needs a unique user-selected address/port."
+      },
+      "support": {
+        "config": {
+          "global": {
+            "status": "supported",
+            "paths": [
+              {
+                "id": "linux-config",
+                "kind": "file",
+                "template": "${XDG_CONFIG_HOME}/ailice/config.json",
+                "platforms": [
+                  "linux"
+                ]
+              },
+              {
+                "id": "macos-config",
+                "kind": "file",
+                "template": "${HOME}/Library/Application Support/ailice/config.json",
+                "platforms": [
+                  "darwin"
+                ]
+              },
+              {
+                "id": "windows-config",
+                "kind": "file",
+                "template": "${AILICE_WINDOWS_LOCAL_APPDATA}/Steven Lu/ailice/config.json",
+                "platforms": [
+                  "win32"
+                ]
+              }
+            ],
+            "sources": [
+              "https://github.com/myshell-ai/AIlice/blob/63a22105cdf8c0d297af332010f46e4153bbc1ec/ailice/app/app.py#L26",
+              "https://github.com/myshell-ai/AIlice/blob/63a22105cdf8c0d297af332010f46e4153bbc1ec/ailice/AIliceMain.py#L128",
+              "https://github.com/myshell-ai/AIlice/blob/63a22105cdf8c0d297af332010f46e4153bbc1ec/ailice/ui/app.py#L158",
+              "https://github.com/myshell-ai/AIlice/blob/63a22105cdf8c0d297af332010f46e4153bbc1ec/ailice/common/AConfig.py#L197-L218",
+              "https://github.com/ActiveState/appdirs/blob/1.4.4/appdirs.py#L65-L96",
+              "https://github.com/ActiveState/appdirs/blob/1.4.4/appdirs.py#L165-L199"
+            ],
+            "confidence": "source",
+            "notes": "Startup initializes and writes this user-level config.json. It can contain provider API keys or other secrets; detection checks only path existence and type, never file contents."
+          },
+          "local": {
+            "status": "unsupported",
+            "paths": [],
+            "sources": [
+              "https://github.com/myshell-ai/AIlice/blob/63a22105cdf8c0d297af332010f46e4153bbc1ec/ailice/app/app.py#L26",
+              "https://github.com/myshell-ai/AIlice/blob/63a22105cdf8c0d297af332010f46e4153bbc1ec/ailice/app/app.py#L41-L51",
+              "https://github.com/myshell-ai/AIlice/blob/63a22105cdf8c0d297af332010f46e4153bbc1ec/ailice/AIliceMain.py#L128",
+              "https://github.com/myshell-ai/AIlice/blob/63a22105cdf8c0d297af332010f46e4153bbc1ec/ailice/ui/app.py#L158"
+            ],
+            "confidence": "source",
+            "notes": "The entrypoints initialize the appdirs user config path at startup; no project-local config file is documented or read."
           }
         },
         "skills": {
