@@ -98,7 +98,7 @@ cmp -s packages/data/harnesses.json packages/golang/harnessdetect/data/harnesses
 
 ### Likely causes
 
-1. **A config/state path exists on your machine.** Detection is evidence-based: if any known path (e.g. `~/.claude/settings.json`) exists, the harness counts as installed even without the executable.
+1. **An owned config/state path exists on your machine.** Detection is evidence-based: if any non-shared known path (e.g. `~/.claude/settings.json`) exists, the harness counts as installed even without the executable. Existing paths marked `shared: true` are still visible in `paths` but do not enter `matchedPaths` or trigger installation.
 2. **An executable with the same name is on your PATH.** For example, a different tool named `q` would trigger `amazon-q-cli` detection.
 3. **Leftover config directories from a previous install.** Uninstalling a harness CLI may not remove its config directory.
 

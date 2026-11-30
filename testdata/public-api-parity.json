@@ -228,6 +228,40 @@
         "nullable": true
       }
     ],
+    "HarnessPathSpec": [
+      {
+        "json": "id",
+        "typescript": "id",
+        "go": "ID"
+      },
+      {
+        "json": "category",
+        "typescript": "category",
+        "go": "Category"
+      },
+      {
+        "json": "kind",
+        "typescript": "kind",
+        "go": "Kind"
+      },
+      {
+        "json": "template",
+        "typescript": "template",
+        "go": "Template"
+      },
+      {
+        "json": "shared",
+        "typescript": "shared",
+        "go": "Shared",
+        "nullable": true
+      },
+      {
+        "json": "platforms",
+        "typescript": "platforms",
+        "go": "Platforms",
+        "nullable": true
+      }
+    ],
     "HarnessSupportPath": [
       {
         "json": "id",
@@ -335,6 +369,12 @@
         "json": "exists",
         "typescript": "exists",
         "go": "Exists"
+      },
+      {
+        "json": "shared",
+        "typescript": "shared",
+        "go": "Shared",
+        "nullable": true
       }
     ],
     "HarnessCheckResult": [
