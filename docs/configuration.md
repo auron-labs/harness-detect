@@ -376,6 +376,7 @@ The following table lists harness-specific env vars that affect path resolution 
 | Harness key | Override env var | Derived root | Default fallback |
 |---|---|---|---|
 | `agent-swarm` | `AGENT_SWARM_DIR` | `AGENT_SWARM_INSTALL_ROOT` | `${HOME}/agent-swarm` |
+| `ailice` | `LOCALAPPDATA` | `AILICE_WINDOWS_LOCAL_APPDATA` | `${USERPROFILE}/AppData/Local` |
 | `aiwg` | `AIWG_PROJECT_AIWG_DIR` | `AIWG_LEGACY_ARTIFACT_ROOT` | (empty — path resolves to null) |
 | `aiwg` | `AIWG_ARTIFACTS_PATH` | `AIWG_EXPLICIT_ARTIFACT_ROOT` | `${AIWG_LEGACY_ARTIFACT_ROOT}` |
 | `aiwg` | `AIWG_CONFIG` | `AIWG_EXPLICIT_USER_CONFIG` | (empty — path resolves to null) |
@@ -629,7 +630,7 @@ const require = createRequire(import.meta.url);
 const harnesses = require("@auron-labs/harness-detect/data");
 
 console.log(harnesses.version);
-console.log(harnesses.harnesses.length);  // 148
+console.log(harnesses.harnesses.length);  // 149
 ```
 
 <!-- /automd -->

@@ -43014,6 +43014,269 @@
         "confidence": "source",
         "notes": "The current backend type and schema accept only shell, and upstream error-compatibility comments say the MCP system has been removed. Legacy mcpTimeout/mcpRetries/mcpServerPath/mcpServerName keys are vestigial compatibility settings, not MCP server configuration."
       }
+    },
+    {
+      "key": "ailice",
+      "name": "AIlice",
+      "version": "0.4.0",
+      "aliases": [
+        "myshell-ai/ailice"
+      ],
+      "executables": [
+        "ailice",
+        "ailice_main",
+        "ailice_web",
+        "ailice_turbo",
+        "ailice_mcp_wrapper"
+      ],
+      "paths": [
+        {
+          "id": "linux-config",
+          "category": "config",
+          "kind": "file",
+          "template": "${XDG_CONFIG_HOME}/ailice/config.json",
+          "platforms": [
+            "linux"
+          ]
+        },
+        {
+          "id": "linux-state",
+          "category": "state",
+          "kind": "dir",
+          "template": "${XDG_DATA_HOME}/ailice",
+          "platforms": [
+            "linux"
+          ]
+        },
+        {
+          "id": "macos-config",
+          "category": "config",
+          "kind": "file",
+          "template": "${HOME}/Library/Application Support/ailice/config.json",
+          "platforms": [
+            "darwin"
+          ]
+        },
+        {
+          "id": "macos-state",
+          "category": "state",
+          "kind": "dir",
+          "template": "${HOME}/Library/Application Support/ailice",
+          "platforms": [
+            "darwin"
+          ]
+        },
+        {
+          "id": "windows-config",
+          "category": "config",
+          "kind": "file",
+          "template": "${AILICE_WINDOWS_LOCAL_APPDATA}/Steven Lu/ailice/config.json",
+          "platforms": [
+            "win32"
+          ]
+        },
+        {
+          "id": "windows-state",
+          "category": "state",
+          "kind": "dir",
+          "template": "${AILICE_WINDOWS_LOCAL_APPDATA}/Steven Lu/ailice",
+          "platforms": [
+            "win32"
+          ]
+        }
+      ],
+      "env": [
+        {
+          "name": "XDG_CONFIG_HOME",
+          "description": "On Linux, redirects the appdirs config parent used for ailice/config.json."
+        },
+        {
+          "name": "XDG_DATA_HOME",
+          "description": "On Linux, redirects the appdirs data parent used for AIlice conversation state."
+        },
+        {
+          "name": "LOCALAPPDATA",
+          "description": "On Windows, provides the local application-data parent. If unset, detection falls back to USERPROFILE/AppData/Local."
+        }
+      ],
+      "roots": [
+        {
+          "name": "AILICE_WINDOWS_LOCAL_APPDATA",
+          "env": "LOCALAPPDATA",
+          "fallback": "${USERPROFILE}/AppData/Local"
+        }
+      ],
+      "sources": [
+        "https://github.com/myshell-ai/AIlice/blob/63a22105cdf8c0d297af332010f46e4153bbc1ec/pyproject.toml#L1-L3",
+        "https://github.com/myshell-ai/AIlice/blob/63a22105cdf8c0d297af332010f46e4153bbc1ec/pyproject.toml#L16",
+        "https://github.com/myshell-ai/AIlice/blob/63a22105cdf8c0d297af332010f46e4153bbc1ec/pyproject.toml#L58-L63",
+        "https://github.com/myshell-ai/AIlice/blob/63a22105cdf8c0d297af332010f46e4153bbc1ec/ailice/app/app.py#L26",
+        "https://github.com/myshell-ai/AIlice/blob/63a22105cdf8c0d297af332010f46e4153bbc1ec/ailice/app/app.py#L41-L51",
+        "https://github.com/myshell-ai/AIlice/blob/63a22105cdf8c0d297af332010f46e4153bbc1ec/ailice/AIliceMain.py#L128",
+        "https://github.com/myshell-ai/AIlice/blob/63a22105cdf8c0d297af332010f46e4153bbc1ec/ailice/ui/app.py#L158",
+        "https://github.com/myshell-ai/AIlice/blob/63a22105cdf8c0d297af332010f46e4153bbc1ec/ailice/common/AConfig.py#L15",
+        "https://github.com/myshell-ai/AIlice/blob/63a22105cdf8c0d297af332010f46e4153bbc1ec/ailice/common/AConfig.py#L197-L218",
+        "https://github.com/myshell-ai/AIlice/blob/63a22105cdf8c0d297af332010f46e4153bbc1ec/README.md#L229-L245",
+        "https://github.com/myshell-ai/AIlice/blob/63a22105cdf8c0d297af332010f46e4153bbc1ec/README.md#L341-L380",
+        "https://github.com/ActiveState/appdirs/blob/1.4.4/appdirs.py#L65-L96",
+        "https://github.com/ActiveState/appdirs/blob/1.4.4/appdirs.py#L165-L199"
+      ],
+      "installations": [
+        {
+          "method": "manual",
+          "command": "git clone https://github.com/myshell-ai/AIlice.git && cd AIlice && pip install -e .",
+          "url": "https://github.com/myshell-ai/AIlice/blob/63a22105cdf8c0d297af332010f46e4153bbc1ec/README.md#L237-L245",
+          "notes": "Documented editable source installation. The source version is 0.4.0, but PyPI has no ailice release and the only GitHub release is the stale v0.2.0-alpha."
+        },
+        {
+          "method": "manual",
+          "command": "git clone https://github.com/myshell-ai/AIlice.git && cd AIlice && docker build -t ailice . && docker run -it -p 127.0.0.1:5000:5000 --name ailice ailice --expose=1 --contextWindowRatio=0.2",
+          "url": "https://github.com/myshell-ai/AIlice/blob/63a22105cdf8c0d297af332010f46e4153bbc1ec/README.md#L105-L121",
+          "notes": "Documented Docker sandbox route. This installs and runs AIlice only inside the container, so it leaves no host executables or appdirs paths for harness-detect to find. Upstream recommends Docker or WSL for Windows users because native Windows command execution is less mature."
+        }
+      ],
+      "acp": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
+      },
+      "mcp": {
+        "status": "supported",
+        "mcpJson": "unsupported",
+        "global": {
+          "status": "supported",
+          "paths": [],
+          "sources": [
+            "https://github.com/myshell-ai/AIlice/blob/63a22105cdf8c0d297af332010f46e4153bbc1ec/README.md#L341-L380",
+            "https://github.com/myshell-ai/AIlice/blob/63a22105cdf8c0d297af332010f46e4153bbc1ec/pyproject.toml#L58-L63"
+          ],
+          "confidence": "official",
+          "notes": "MCP servers are manually configured as services in the user config.json: cmd invokes ailice_mcp_wrapper with a user-selected unique --addr and addr must match it. The generic translator cannot allocate those addresses or represent the wrapper command rewrite, so no file translation target is modeled."
+        },
+        "local": {
+          "status": "unknown",
+          "paths": [],
+          "sources": [],
+          "confidence": "unknown"
+        },
+        "sources": [
+          "https://github.com/myshell-ai/AIlice/blob/63a22105cdf8c0d297af332010f46e4153bbc1ec/README.md#L341-L380",
+          "https://github.com/myshell-ai/AIlice/blob/63a22105cdf8c0d297af332010f46e4153bbc1ec/pyproject.toml#L58-L63"
+        ],
+        "confidence": "official",
+        "notes": "AIlice supports stdio and SSE MCP servers through manual ailice_mcp_wrapper service entries under services in config.json. It does not read project-root .mcp.json, and automatic translation is not modeled because each wrapper needs a unique user-selected address/port."
+      },
+      "support": {
+        "config": {
+          "global": {
+            "status": "supported",
+            "paths": [
+              {
+                "id": "linux-config",
+                "kind": "file",
+                "template": "${XDG_CONFIG_HOME}/ailice/config.json",
+                "platforms": [
+                  "linux"
+                ]
+              },
+              {
+                "id": "macos-config",
+                "kind": "file",
+                "template": "${HOME}/Library/Application Support/ailice/config.json",
+                "platforms": [
+                  "darwin"
+                ]
+              },
+              {
+                "id": "windows-config",
+                "kind": "file",
+                "template": "${AILICE_WINDOWS_LOCAL_APPDATA}/Steven Lu/ailice/config.json",
+                "platforms": [
+                  "win32"
+                ]
+              }
+            ],
+            "sources": [
+              "https://github.com/myshell-ai/AIlice/blob/63a22105cdf8c0d297af332010f46e4153bbc1ec/ailice/app/app.py#L26",
+              "https://github.com/myshell-ai/AIlice/blob/63a22105cdf8c0d297af332010f46e4153bbc1ec/ailice/AIliceMain.py#L128",
+              "https://github.com/myshell-ai/AIlice/blob/63a22105cdf8c0d297af332010f46e4153bbc1ec/ailice/ui/app.py#L158",
+              "https://github.com/myshell-ai/AIlice/blob/63a22105cdf8c0d297af332010f46e4153bbc1ec/ailice/common/AConfig.py#L197-L218",
+              "https://github.com/ActiveState/appdirs/blob/1.4.4/appdirs.py#L65-L96",
+              "https://github.com/ActiveState/appdirs/blob/1.4.4/appdirs.py#L165-L199"
+            ],
+            "confidence": "source",
+            "notes": "Startup initializes and writes this user-level config.json. It can contain provider API keys or other secrets; detection checks only path existence and type, never file contents."
+          },
+          "local": {
+            "status": "unsupported",
+            "paths": [],
+            "sources": [
+              "https://github.com/myshell-ai/AIlice/blob/63a22105cdf8c0d297af332010f46e4153bbc1ec/ailice/app/app.py#L26",
+              "https://github.com/myshell-ai/AIlice/blob/63a22105cdf8c0d297af332010f46e4153bbc1ec/ailice/app/app.py#L41-L51",
+              "https://github.com/myshell-ai/AIlice/blob/63a22105cdf8c0d297af332010f46e4153bbc1ec/ailice/AIliceMain.py#L128",
+              "https://github.com/myshell-ai/AIlice/blob/63a22105cdf8c0d297af332010f46e4153bbc1ec/ailice/ui/app.py#L158"
+            ],
+            "confidence": "source",
+            "notes": "The entrypoints initialize the appdirs user config path at startup; no project-local config file is documented or read."
+          }
+        },
+        "skills": {
+          "global": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          },
+          "local": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          }
+        },
+        "commands": {
+          "global": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          },
+          "local": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          }
+        },
+        "agents": {
+          "global": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          },
+          "local": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          }
+        },
+        "agentsSkills": {
+          "global": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          },
+          "local": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          }
+        }
+      }
     }
   ]
 }
