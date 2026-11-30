@@ -368,6 +368,55 @@ def test_check_harness_path_match_installs(tmp):
 
 
 # ---------------------------------------------------------------------------
+# Shared paths are not installation evidence
+# ---------------------------------------------------------------------------
+
+
+def test_check_harness_shared_crush_paths_are_not_evidence(tmp):
+    home = tmp / "home"
+    cwd = tmp / "project"
+    (home / ".claude" / "skills").mkdir(parents=True)
+    (cwd / ".cursor" / "skills").mkdir(parents=True)
+
+    options = CheckOptions(env=_env_home(str(home)), cwd=str(cwd))
+    result = check_harness("crush", options)
+
+    assert not result.installed
+    assert result.executable_path is None
+    assert result.matched_paths == []
+    assert result.reasons == []
+
+    for path_id in ("global-claude-skills", "project-cursor-skills"):
+        entry = _find_path(result, path_id)
+        assert entry is not None
+        assert entry.exists
+        assert entry.shared
+
+    installed = detect_installed_harnesses(options)
+    assert all(entry.key != "crush" for entry in installed)
+
+
+def test_check_harness_shared_agents_skills_are_not_evidence(tmp):
+    home = tmp / "home"
+    cwd = tmp / "project"
+    (home / ".agents" / "skills").mkdir(parents=True)
+    cwd.mkdir(parents=True)
+
+    result = check_harness(
+        "codex", CheckOptions(env=_env_home(str(home)), cwd=str(cwd))
+    )
+
+    assert not result.installed
+    assert result.matched_paths == []
+    assert result.reasons == []
+
+    entry = _find_path(result, "global-agents-skills")
+    assert entry is not None
+    assert entry.exists
+    assert entry.shared
+
+
+# ---------------------------------------------------------------------------
 # Executable match installs
 # ---------------------------------------------------------------------------
 

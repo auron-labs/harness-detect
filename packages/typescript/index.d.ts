@@ -46,6 +46,8 @@ export interface HarnessPathSpec {
   category: HarnessPathCategory;
   kind: "file" | "dir";
   template: string;
+  /** True when this location is read or discovered but not owned by the harness. */
+  shared?: boolean;
   platforms?: HarnessPlatform[];
 }
 
@@ -234,6 +236,7 @@ export interface HarnessRootDef {
   env?: string;
   use?: string;
   fallbackEnv?: string;
+  overrideWhen?: string;
   fallback: string;
 }
 
