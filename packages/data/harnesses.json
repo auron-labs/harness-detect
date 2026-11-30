@@ -42837,6 +42837,340 @@
       }
     },
     {
+      "key": "no-human",
+      "name": "No Human",
+      "version": "0.2.4",
+      "aliases": [
+        "no_human",
+        "no-human-ai/no_human"
+      ],
+      "executables": [
+        "no-human"
+      ],
+      "paths": [
+        {
+          "id": "user-config-unix",
+          "category": "config",
+          "kind": "file",
+          "template": "${HOME}/.no_human/config.yaml",
+          "platforms": [
+            "darwin",
+            "linux"
+          ]
+        },
+        {
+          "id": "user-config-win32",
+          "category": "config",
+          "kind": "file",
+          "template": "${USERPROFILE}/.no_human/config.yaml",
+          "platforms": [
+            "win32"
+          ]
+        },
+        {
+          "id": "database-unix",
+          "category": "state",
+          "kind": "file",
+          "template": "${HOME}/.no_human/no_human.db",
+          "platforms": [
+            "darwin",
+            "linux"
+          ]
+        },
+        {
+          "id": "database-win32",
+          "category": "state",
+          "kind": "file",
+          "template": "${USERPROFILE}/.no_human/no_human.db",
+          "platforms": [
+            "win32"
+          ]
+        },
+        {
+          "id": "global-verifiers-unix",
+          "category": "config",
+          "kind": "file",
+          "template": "${HOME}/.no_human/verifiers.yaml",
+          "platforms": [
+            "darwin",
+            "linux"
+          ]
+        },
+        {
+          "id": "global-verifiers-win32",
+          "category": "config",
+          "kind": "file",
+          "template": "${USERPROFILE}/.no_human/verifiers.yaml",
+          "platforms": [
+            "win32"
+          ]
+        },
+        {
+          "id": "project-verifiers",
+          "category": "project",
+          "kind": "file",
+          "template": "${CWD}/.no_human/verifiers.yaml"
+        }
+      ],
+      "env": [
+        {
+          "name": "CLAUDE_CONFIG_DIR",
+          "description": "Relocates the Claude user-skills root that no_human discovers; upstream honors it only when it names an existing directory."
+        },
+        {
+          "name": "NH_NO_UPDATE_CHECK",
+          "description": "Set to a non-empty value other than 0 to disable no-human's PyPI update check."
+        }
+      ],
+      "sources": [
+        "https://github.com/no-human-ai/no_human/blob/v0.2.4/pyproject.toml#L1-L56",
+        "https://github.com/no-human-ai/no_human/blob/v0.2.4/src/no_human/config.py#L34-L37",
+        "https://github.com/no-human-ai/no_human/blob/v0.2.4/docs/configuration.md#L59-L67",
+        "https://github.com/no-human-ai/no_human/blob/v0.2.4/docs/quickstart.md#L382-L389",
+        "https://github.com/no-human-ai/no_human/blob/v0.2.4/src/no_human/cli/verifiers_cmd.py#L76-L83",
+        "https://github.com/no-human-ai/no_human/blob/v0.2.4/docs/verification.md#L74-L77",
+        "https://github.com/no-human-ai/no_human/blob/v0.2.4/README.md#L57-L82",
+        "https://github.com/no-human-ai/no_human/blob/v0.2.4/src/no_human/updates.py#L16-L57"
+      ],
+      "installations": [
+        {
+          "method": "uv",
+          "package": "no-human",
+          "command": "uv tool install no-human",
+          "url": "https://github.com/no-human-ai/no_human/blob/v0.2.4/README.md#L57-L64",
+          "platforms": [
+            "darwin",
+            "linux",
+            "win32"
+          ],
+          "notes": "Requires Python 3.12 or newer. The wheel installs both the nh and no-human entry points; only the less ambiguous no-human executable is used for detection."
+        },
+        {
+          "method": "pipx",
+          "package": "no-human",
+          "command": "pipx install no-human",
+          "url": "https://github.com/no-human-ai/no_human/blob/v0.2.4/README.md#L57-L64",
+          "platforms": [
+            "darwin",
+            "linux",
+            "win32"
+          ],
+          "notes": "Requires Python 3.12 or newer. The wheel installs both the nh and no-human entry points; only the less ambiguous no-human executable is used for detection."
+        },
+        {
+          "method": "binary",
+          "url": "https://github.com/no-human-ai/no_human/releases/tag/v0.2.4",
+          "platforms": [
+            "darwin",
+            "linux",
+            "win32"
+          ],
+          "notes": "Desktop release assets cover macOS, Linux, and Windows. Fixed desktop install locations are not detection paths; first use still creates the config or database markers."
+        }
+      ],
+      "roots": [
+        {
+          "name": "CLAUDE_ROOT",
+          "env": "CLAUDE_CONFIG_DIR",
+          "fallback": "${HOME}/.claude"
+        }
+      ],
+      "support": {
+        "config": {
+          "global": {
+            "status": "supported",
+            "paths": [
+              {
+                "id": "user-config-unix",
+                "kind": "file",
+                "template": "${HOME}/.no_human/config.yaml",
+                "platforms": [
+                  "darwin",
+                  "linux"
+                ]
+              },
+              {
+                "id": "user-config-win32",
+                "kind": "file",
+                "template": "${USERPROFILE}/.no_human/config.yaml",
+                "platforms": [
+                  "win32"
+                ]
+              },
+              {
+                "id": "global-verifiers-unix",
+                "kind": "file",
+                "template": "${HOME}/.no_human/verifiers.yaml",
+                "platforms": [
+                  "darwin",
+                  "linux"
+                ],
+                "description": "User-wide review verifier rules."
+              },
+              {
+                "id": "global-verifiers-win32",
+                "kind": "file",
+                "template": "${USERPROFILE}/.no_human/verifiers.yaml",
+                "platforms": [
+                  "win32"
+                ],
+                "description": "User-wide review verifier rules."
+              }
+            ],
+            "sources": [
+              "https://github.com/no-human-ai/no_human/blob/v0.2.4/docs/configuration.md#L59-L67",
+              "https://github.com/no-human-ai/no_human/blob/v0.2.4/src/no_human/cli/verifiers_cmd.py#L80-L83",
+              "https://github.com/no-human-ai/no_human/blob/v0.2.4/docs/verification.md#L74-L77"
+            ],
+            "confidence": "source",
+            "notes": "config.yaml is auto-generated with defaults on first run and deep-merged over defaults. The adjacent .env file is secret material and is intentionally neither a detection nor support path."
+          },
+          "local": {
+            "status": "supported",
+            "paths": [
+              {
+                "id": "project-profile",
+                "kind": "file",
+                "template": "${CWD}/.no_human/project.yml",
+                "description": "Per-repository profile for test, lint, CI, and UI-evidence settings."
+              },
+              {
+                "id": "repo-config",
+                "kind": "file",
+                "template": "${CWD}/.no_human.yml",
+                "description": "Repository-carried untrusted hints and tightened safety rules."
+              },
+              {
+                "id": "project-verifiers",
+                "kind": "file",
+                "template": "${CWD}/.no_human/verifiers.yaml",
+                "description": "Repository-scoped review verifier rules."
+              }
+            ],
+            "sources": [
+              "https://github.com/no-human-ai/no_human/blob/v0.2.4/docs/quickstart.md#L382-L389",
+              "https://github.com/no-human-ai/no_human/blob/v0.2.4/docs/configuration.md#L923-L933",
+              "https://github.com/no-human-ai/no_human/blob/v0.2.4/docs/configuration.md#L1156-L1189",
+              "https://github.com/no-human-ai/no_human/blob/v0.2.4/docs/verification.md#L74-L77"
+            ],
+            "confidence": "official",
+            "notes": "The repository-carried .no_human.yml is untrusted input limited to routing hints, playbook hints, and additional forbidden paths; operator profiles win conflicts."
+          }
+        },
+        "skills": {
+          "global": {
+            "status": "supported",
+            "paths": [
+              {
+                "id": "claude-user-skills",
+                "kind": "dir",
+                "template": "${CLAUDE_ROOT}/skills"
+              }
+            ],
+            "sources": [
+              "https://github.com/no-human-ai/no_human/blob/v0.2.4/src/no_human/history/skills.py#L24-L45",
+              "https://github.com/no-human-ai/no_human/blob/v0.2.4/src/no_human/core/orchestrator.py#L18099-L18120"
+            ],
+            "confidence": "source",
+            "notes": "User Claude skills are relevance-filtered and copied into project .claude/skills for coder sessions. Upstream honors CLAUDE_CONFIG_DIR only when it names an existing directory; this registry root cannot express that conditional fallback exactly."
+          },
+          "local": {
+            "status": "supported",
+            "paths": [
+              {
+                "id": "project-claude-skills",
+                "kind": "dir",
+                "template": "${CWD}/.claude/skills"
+              }
+            ],
+            "sources": [
+              "https://github.com/no-human-ai/no_human/blob/v0.2.4/src/no_human/history/skills.py#L1-L5",
+              "https://github.com/no-human-ai/no_human/blob/v0.2.4/src/no_human/history/skills.py#L70-L79",
+              "https://github.com/no-human-ai/no_human/blob/v0.2.4/src/no_human/core/orchestrator.py#L4765-L4784"
+            ],
+            "confidence": "source",
+            "notes": "Project Claude skills are discovered from the task repository and delivered to the Claude backend."
+          }
+        },
+        "commands": {
+          "global": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          },
+          "local": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          }
+        },
+        "agents": {
+          "global": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          },
+          "local": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          }
+        },
+        "agentsSkills": {
+          "global": {
+            "status": "unsupported",
+            "paths": [],
+            "sources": [
+              "https://github.com/no-human-ai/no_human/blob/v0.2.4/src/no_human/history/skills.py#L1-L5",
+              "https://github.com/no-human-ai/no_human/blob/v0.2.4/src/no_human/history/skills.py#L70-L79"
+            ],
+            "confidence": "source",
+            "notes": "Skill discovery is hardwired to Claude .claude/skills locations, not the shared .agents/skills directory."
+          },
+          "local": {
+            "status": "unsupported",
+            "paths": [],
+            "sources": [
+              "https://github.com/no-human-ai/no_human/blob/v0.2.4/src/no_human/history/skills.py#L1-L5",
+              "https://github.com/no-human-ai/no_human/blob/v0.2.4/src/no_human/history/skills.py#L70-L79"
+            ],
+            "confidence": "source",
+            "notes": "Skill discovery is hardwired to Claude .claude/skills locations, not the shared .agents/skills directory."
+          }
+        }
+      },
+      "acp": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
+      },
+      "mcp": {
+        "status": "unknown",
+        "mcpJson": "unknown",
+        "global": {
+          "status": "unknown",
+          "paths": [],
+          "sources": [],
+          "confidence": "unknown"
+        },
+        "local": {
+          "status": "unknown",
+          "paths": [],
+          "sources": [],
+          "confidence": "unknown"
+        },
+        "sources": [
+          "https://github.com/no-human-ai/no_human/blob/v0.2.4/README.md#L348-L380"
+        ],
+        "confidence": "unknown",
+        "notes": "Upstream documents nh mcp-serve as an MCP server consumed by other agents. No evidence was verified for no_human acting as a configurable MCP client or reading project .mcp.json files."
+      }
+    },
+    {
       "key": "proliferate",
       "name": "Proliferate",
       "version": "0.4.30",

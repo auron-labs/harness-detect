@@ -15936,6 +15936,273 @@
       }
     },
     {
+      "id": "check-no-human-executable",
+      "operation": "checkHarness",
+      "input": "no-human",
+      "platforms": ["darwin", "linux"],
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": "${BIN}"
+      },
+      "setup": [
+        {
+          "type": "executable",
+          "path": "${BIN}/no-human",
+          "content": "#!/bin/sh\nexit 0\n"
+        }
+      ],
+      "expect": {
+        "key": "no-human",
+        "installed": true,
+        "executablePath": "${BIN}/no-human",
+        "matchedPathIds": []
+      }
+    },
+    {
+      "id": "check-no-human-ignores-bare-nh",
+      "operation": "checkHarness",
+      "input": "no-human",
+      "platforms": ["darwin", "linux"],
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": "${BIN}"
+      },
+      "setup": [
+        {
+          "type": "executable",
+          "path": "${BIN}/nh",
+          "content": "#!/bin/sh\nexit 0\n"
+        }
+      ],
+      "expect": {
+        "key": "no-human",
+        "installed": false,
+        "executablePath": null,
+        "matchedPathIds": []
+      }
+    },
+    {
+      "id": "check-no-human-config",
+      "operation": "checkHarness",
+      "input": "no-human",
+      "platforms": ["darwin", "linux"],
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": ""
+      },
+      "setup": [
+        {
+          "type": "file",
+          "path": "${HOME}/.no_human/config.yaml"
+        }
+      ],
+      "expect": {
+        "key": "no-human",
+        "installed": true,
+        "executablePath": null,
+        "matchedPathIds": ["user-config-unix"]
+      }
+    },
+    {
+      "id": "check-no-human-database",
+      "operation": "checkHarness",
+      "input": "no-human",
+      "platforms": ["darwin", "linux"],
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": ""
+      },
+      "setup": [
+        {
+          "type": "file",
+          "path": "${HOME}/.no_human/no_human.db"
+        }
+      ],
+      "expect": {
+        "key": "no-human",
+        "installed": true,
+        "executablePath": null,
+        "matchedPathIds": ["database-unix"]
+      }
+    },
+    {
+      "id": "check-no-human-global-verifiers",
+      "operation": "checkHarness",
+      "input": "no-human",
+      "platforms": ["darwin", "linux"],
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": ""
+      },
+      "setup": [
+        {
+          "type": "file",
+          "path": "${HOME}/.no_human/verifiers.yaml"
+        }
+      ],
+      "expect": {
+        "key": "no-human",
+        "installed": true,
+        "executablePath": null,
+        "matchedPathIds": ["global-verifiers-unix"]
+      }
+    },
+    {
+      "id": "check-no-human-project-verifiers",
+      "operation": "checkHarness",
+      "input": "no-human",
+      "platforms": ["darwin", "linux"],
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": ""
+      },
+      "setup": [
+        {
+          "type": "file",
+          "path": "${CWD}/.no_human/verifiers.yaml"
+        }
+      ],
+      "expect": {
+        "key": "no-human",
+        "installed": true,
+        "executablePath": null,
+        "matchedPathIds": ["project-verifiers"]
+      }
+    },
+    {
+      "id": "check-no-human-windows-config",
+      "operation": "checkHarness",
+      "input": "no-human",
+      "platforms": ["win32"],
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": "",
+        "USERPROFILE": "${TMP}/no-human-profile"
+      },
+      "setup": [
+        {
+          "type": "file",
+          "path": "${TMP}/no-human-profile/.no_human/config.yaml"
+        }
+      ],
+      "expect": {
+        "key": "no-human",
+        "installed": true,
+        "executablePath": null,
+        "matchedPathIds": ["user-config-win32"]
+      }
+    },
+    {
+      "id": "check-no-human-ignores-env-secrets",
+      "operation": "checkHarness",
+      "input": "no-human",
+      "platforms": ["darwin", "linux"],
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": ""
+      },
+      "setup": [
+        {
+          "type": "file",
+          "path": "${HOME}/.no_human/.env",
+          "content": "CLAUDE_CODE_OAUTH_TOKEN=fixture\n"
+        }
+      ],
+      "expect": {
+        "key": "no-human",
+        "installed": false,
+        "executablePath": null,
+        "matchedPathIds": []
+      }
+    },
+    {
+      "id": "check-no-human-home-is-not-override",
+      "operation": "checkHarness",
+      "input": "no-human",
+      "platforms": ["darwin", "linux"],
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": "",
+        "NO_HUMAN_HOME": "${TMP}/alternate-no-human-home"
+      },
+      "setup": [
+        {
+          "type": "file",
+          "path": "${TMP}/alternate-no-human-home/config.yaml"
+        },
+        {
+          "type": "file",
+          "path": "${TMP}/alternate-no-human-home/no_human.db"
+        },
+        {
+          "type": "file",
+          "path": "${TMP}/alternate-no-human-home/verifiers.yaml"
+        }
+      ],
+      "expect": {
+        "key": "no-human",
+        "installed": false,
+        "executablePath": null,
+        "matchedPathIds": []
+      }
+    },
+    {
+      "id": "support-record-no-human",
+      "operation": "getHarnessSupport",
+      "input": "no-human-ai/no_human",
+      "expect": {
+        "key": "no-human"
+      }
+    },
+    {
+      "id": "mcp-no-human",
+      "operation": "getHarnessMcp",
+      "input": "no_human",
+      "expect": {
+        "key": "no-human"
+      }
+    },
+    {
+      "id": "resolve-template-no-human-claude-skills-default",
+      "operation": "resolveHarnessTemplate",
+      "input": "no-human",
+      "template": "${CLAUDE_ROOT}/skills",
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": ""
+      },
+      "setup": [],
+      "expect": {
+        "path": "${HOME}/.claude/skills"
+      }
+    },
+    {
+      "id": "resolve-template-no-human-claude-skills-env-override",
+      "operation": "resolveHarnessTemplate",
+      "input": "no-human",
+      "template": "${CLAUDE_ROOT}/skills",
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": "",
+        "CLAUDE_CONFIG_DIR": "${TMP}/claude-config"
+      },
+      "setup": [],
+      "expect": {
+        "path": "${TMP}/claude-config/skills"
+      }
+    },
+    {
       "id": "check-crush-shared-claude-skills-not-evidence",
       "operation": "checkHarness",
       "input": "crush",

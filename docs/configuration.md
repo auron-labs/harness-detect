@@ -473,6 +473,7 @@ The following table lists harness-specific env vars that affect path resolution 
 | `n8n` | `N8N_USER_FOLDER` | — | `N8N_STATE_PARENT` | `${HOME}` |
 | `n8n` | `N8N_USER_FOLDER` | — | `N8N_WINDOWS_STATE_PARENT` | `${USERPROFILE}` |
 | `nac` | `NAC_HOME` | — | `NAC_CONFIG_ROOT` | `${XDG_CONFIG_HOME}/nac` |
+| `no-human` | `CLAUDE_CONFIG_DIR` | — | `CLAUDE_ROOT` | `${HOME}/.claude` |
 | `oh-my-pi` | `PI_CODING_AGENT_DIR` | — | `OMP_ROOT` | `${HOME}/.omp/agent` |
 | `omnigent` | `OMNIGENT_CONFIG_HOME` | — | `OMNIGENT_CONFIG_ROOT` | `${HOME}/.omnigent` |
 | `omnigent` | `OMNIGENT_DATA_DIR` | — | `OMNIGENT_DATA_ROOT` | `${HOME}/.omnigent` |
@@ -636,7 +637,7 @@ const require = createRequire(import.meta.url);
 const harnesses = require("@auron-labs/harness-detect/data");
 
 console.log(harnesses.version);
-console.log(harnesses.harnesses.length);  // 151
+console.log(harnesses.harnesses.length);  // 152
 ```
 
 <!-- /automd -->
