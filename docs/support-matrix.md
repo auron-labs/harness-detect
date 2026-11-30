@@ -4,7 +4,7 @@
 
 Generated from `packages/data/harnesses.json`. Rows are sorted by `harness.key`.
 
-Support leaf status totals: supported: 668; unsupported: 197; unknown: 655. Unknown leaves stay explicit until the registry support metadata is verified.
+Support leaf status totals: supported: 669; unsupported: 197; unknown: 674. Unknown leaves stay explicit until the registry support metadata is verified.
 
 | Harness | global config | local config | global skills | local skills | global commands | local commands | global agents | local agents | global `.agents/skills` | local `.agents/skills` | notes/source confidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -31,6 +31,8 @@ Support leaf status totals: supported: 668; unsupported: 197; unknown: 655. Unkn
 | `autogenstudio` — AutoGen Studio (0.4.2.2) | yes<br>`${AUTOGENSTUDIO_ROOT}`<br>`${AUTOGENSTUDIO_ROOT}/.env` | no | no | no | no | no | no | no | no | no | official: 9 areas; inferred: 1 area; sources: 3<br>AutoGen Studio is a web-based tool; configuration is database-driven through the UI, not file-based. |
 | `autohand` — AutoHand (0.9.11) | yes<br>`${AUTOHAND_HOME}`<br>`${AUTOHAND_CONFIG}`<br>`${HOME}/.autohand`<br>`${HOME}/.autohand/config.toml`<br>`${HOME}/.autohand/config.yaml`<br>`${HOME}/.autohand/config.yml`<br>`${HOME}/.autohand/config.json` | yes<br>`${CWD}/.autohand/settings.local.json`<br>`${CWD}/.autohand/config.json`<br>`${CWD}/.autohand/config.toml`<br>`${CWD}/.autohand/config.yaml`<br>`${CWD}/.autohand/config.yml` | yes<br>`${HOME}/.autohand/skills`<br>`${HOME}/.agents/skills` | yes<br>`${CWD}/.autohand/skills`<br>`${CWD}/.agents/skills` | no | no | yes<br>`${HOME}/.autohand/agents` | no | yes<br>`${HOME}/.agents/skills` | yes<br>`${CWD}/.agents/skills` | official: 4 areas; inferred: 6 areas; sources: 4<br>Project-level settings stored in .autohand/settings.local.json for permissions overrides.<br>AutoHand uses the skills system for slash commands; no dedicated commands directory is documented.<br>AutoHand has no project-level commands directory.<br>User-defined agents are loaded from ~/.autohand/agents/.<br>No auto-discovery from project-level .autohand/agents/; external agents can be configured via externalAgents.paths.<br>Skill Discovery table lists it as a shared skills location (recursive). |
 | `autoresearchclaw` — AutoResearchClaw (0.5.0) | unknown | yes<br>`${CWD}/config.arc.yaml`<br>`${CWD}/config.yaml` | yes<br>`${HOME}/.researchclaw/skills`<br>`${USERPROFILE}/.researchclaw/skills` | yes<br>`${CWD}/.claude/skills` | unknown | unknown | unknown | unknown | no | no | source: 5 areas; unknown: 5 areas; sources: 2<br>An explicit --config path takes precedence, followed by config.arc.yaml and config.yaml. The generic fallback and explicit paths are not detection signals.<br>The Windows path models USERPROFILE, not Python's HOMEDRIVE/HOMEPATH-only fallback.<br>This path assumes CWD is the checkout root. The pipeline loads it relative to its source checkout, not an arbitrary working directory.<br>The shared .agents/skills directory is not scanned by default. Configure additional directories explicitly.<br>The checkout defaults to .claude/skills, not .agents/skills. |
+| `babyagi` — BabyAGI (0.1.4) | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown: 10 areas; sources: 0 |
+| `babyagi-archive` — BabyAGI Archive (unknown) | unknown | yes<br>`${CWD}/.env` | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | source: 1 area; unknown: 9 areas; sources: 2<br>Descriptive configuration metadata only: .env is a generic filename shared by many tools and is deliberately not detection evidence. |
 | `bolt-diy` — bolt.diy (1.0.3) | unknown | yes<br>`${CWD}/.env.local` | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | official: 1 area; unknown: 9 areas; sources: 1<br>Provider configuration for the application checkout, not for an end-user project. A standalone .env.local does not identify bolt.diy. |
 | `boltai` — BoltAI (2.18.5) | yes<br>`${HOME}/Library/Application Support/co.podzim.BoltGPT`<br>`${HOME}/Library/Application Support/co.podzim.BoltGPT-setapp` | no | no | no | no | no | no | no | no | no | inferred: 10 areas; sources: 1<br>BoltAI is a macOS desktop application with no CLI-style skills, commands, agents, or .agents/skills support. |
 | `bossconsole` — BossConsole (9.5.45) | yes<br>`${HOME}/.boss/app-theme-settings.json`<br>`${HOME}/.boss/performance-settings.json`<br>`${HOME}/.boss/workspace-settings.json`<br>`${HOME}/.boss_debug/app-theme-settings.json`<br>`${HOME}/.boss_debug/performance-settings.json`<br>`${HOME}/.boss_debug/workspace-settings.json`<br>`${BOSSCONSOLE_WINDOWS_PROFILE}/.boss/app-theme-settings.json`<br>`${BOSSCONSOLE_WINDOWS_PROFILE}/.boss/performance-settings.json`<br>`${BOSSCONSOLE_WINDOWS_PROFILE}/.boss/workspace-settings.json`<br>`${BOSSCONSOLE_WINDOWS_PROFILE}/.boss_debug/app-theme-settings.json`<br>`${BOSSCONSOLE_WINDOWS_PROFILE}/.boss_debug/performance-settings.json`<br>`${BOSSCONSOLE_WINDOWS_PROFILE}/.boss_debug/workspace-settings.json` | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | source: 1 area; unknown: 9 areas; sources: 4<br>Settings are relative to JVM user.home. The detector uses HOME on Unix and USERPROFILE on Windows with a HOME fallback, and checks both normal and developer settings. A custom JVM user.home is not resolved. |
@@ -163,7 +165,7 @@ Support leaf status totals: supported: 668; unsupported: 197; unknown: 655. Unkn
 
 ## MCP
 
-MCP client status: supported: 107; unsupported: 12; unknown: 33. Project-root `.mcp.json`: supported: 18; unsupported: 58; unknown: 76. The translation column lists the server container and the transports `translateMcpJson` can write.
+MCP client status: supported: 107; unsupported: 12; unknown: 35. Project-root `.mcp.json`: supported: 18; unsupported: 58; unknown: 78. The translation column lists the server container and the transports `translateMcpJson` can write.
 
 | Harness | MCP | `.mcp.json` | global config | local config | translation |
 | --- | --- | --- | --- | --- | --- |
@@ -190,6 +192,8 @@ MCP client status: supported: 107; unsupported: 12; unknown: 33. Project-root `.
 | `autogenstudio` | supported | unknown | supported (no config file) | unsupported | — |
 | `autohand` | supported | unsupported | `${HOME}/.autohand/config.json`<br>json: `mcp` → `servers` | `${CWD}/.autohand/settings.local.json`<br>`${CWD}/.autohand/config.json`<br>json: `mcp` → `servers` | array; stdio, http |
 | `autoresearchclaw` | unsupported | unsupported | unknown | unknown | — |
+| `babyagi` | unknown | unknown | unknown | unknown | — |
+| `babyagi-archive` | unknown | unknown | unknown | unknown | — |
 | `bolt-diy` | supported | unsupported | supported (no config file) | unknown | — |
 | `boltai` | supported | unsupported | `${HOME}/.boltai/mcp.json` (darwin)<br>json: `mcpServers` | unsupported | map; stdio |
 | `bossconsole` | unknown | unknown | unknown | unknown | — |

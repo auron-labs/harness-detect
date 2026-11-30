@@ -16613,6 +16613,154 @@
           }
         ]
       }
+    },
+    {
+      "id": "check-babyagi-functionz-checkout",
+      "operation": "checkHarness",
+      "input": "babyagi",
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": ""
+      },
+      "setup": [
+        {
+          "type": "file",
+          "path": "${CWD}/babyagi/functionz/db/local_db.py",
+          "content": "# BabyAGI checkout sentinel\n"
+        }
+      ],
+      "expect": {
+        "key": "babyagi",
+        "installed": true,
+        "executablePath": null,
+        "matchedPathIds": ["functionz-local-db-source"]
+      }
+    },
+    {
+      "id": "check-babyagi-functionz-database",
+      "operation": "checkHarness",
+      "input": "babyagi",
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": ""
+      },
+      "setup": [
+        {
+          "type": "file",
+          "path": "${CWD}/funztionz.db"
+        }
+      ],
+      "expect": {
+        "key": "babyagi",
+        "installed": true,
+        "executablePath": null,
+        "matchedPathIds": ["functionz-database"]
+      }
+    },
+    {
+      "id": "check-babyagi-archive-alias-script",
+      "operation": "checkHarness",
+      "input": "yoheinakajima/babyagi_archive",
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": ""
+      },
+      "setup": [
+        {
+          "type": "file",
+          "path": "${CWD}/babyagi.py",
+          "content": "#!/usr/bin/env python3\n"
+        }
+      ],
+      "expect": {
+        "key": "babyagi-archive",
+        "installed": true,
+        "executablePath": null,
+        "matchedPathIds": ["task-loop-script"]
+      }
+    },
+    {
+      "id": "check-babyagi-ignores-generic-markers",
+      "operation": "checkHarness",
+      "input": "babyagi",
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": ""
+      },
+      "setup": [
+        {
+          "type": "file",
+          "path": "${CWD}/.env",
+          "content": "OBJECTIVE=Solve world hunger\nINITIAL_TASK=Develop a task list\nRESULTS_STORE_NAME=baby-agi-test-table\nINSTANCE_NAME=BabyAGI\n"
+        },
+        {
+          "type": "dir",
+          "path": "${CWD}/chroma"
+        },
+        {
+          "type": "file",
+          "path": "${CWD}/encryption_key.json",
+          "content": "{}"
+        },
+        {
+          "type": "file",
+          "path": "${CWD}/database.sqlite"
+        },
+        {
+          "type": "file",
+          "path": "${CWD}/functions.db"
+        }
+      ],
+      "expect": {
+        "key": "babyagi",
+        "installed": false,
+        "executablePath": null,
+        "matchedPathIds": []
+      }
+    },
+    {
+      "id": "check-babyagi-archive-ignores-generic-markers",
+      "operation": "checkHarness",
+      "input": "babyagi-archive",
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": ""
+      },
+      "setup": [
+        {
+          "type": "file",
+          "path": "${CWD}/.env",
+          "content": "OBJECTIVE=Solve world hunger\nINITIAL_TASK=Develop a task list\nRESULTS_STORE_NAME=baby-agi-test-table\nINSTANCE_NAME=BabyAGI\n"
+        },
+        {
+          "type": "dir",
+          "path": "${CWD}/chroma"
+        },
+        {
+          "type": "file",
+          "path": "${CWD}/encryption_key.json",
+          "content": "{}"
+        },
+        {
+          "type": "file",
+          "path": "${CWD}/database.sqlite"
+        },
+        {
+          "type": "file",
+          "path": "${CWD}/functions.db"
+        }
+      ],
+      "expect": {
+        "key": "babyagi-archive",
+        "installed": false,
+        "executablePath": null,
+        "matchedPathIds": []
+      }
     }
   ]
 }
