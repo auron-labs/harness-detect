@@ -155,11 +155,11 @@ A supported ACP entry has either a nonempty local stdio `launches` list or an `a
    - `path`, which is nullable when placeholders cannot be resolved;
    - `exists`, which is `false` when `path` is unresolved or missing on disk.
 4. `paths` contains every resolved, platform-applicable path entry, including non-existent entries.
-5. `matchedPaths` is the subset of `paths` where `exists == true`.
+5. `matchedPaths` is the subset of `paths` where `exists == true` and `shared` is not true. Existing shared entries remain in `paths` with `shared == true`, but they are not installation evidence.
 6. `reasons` must explain installation using the current parity format:
    - `executable:<basename>` for executable matches;
-   - `<category>:<id>` for matched paths.
-7. Support metadata must not affect installation outcomes; detection semantics stay executable/path based.
+   - `<category>:<id>` for matched non-shared paths.
+7. Support metadata must not affect installation outcomes; detection semantics stay executable/owned-path based.
 8. Unknown harness lookup must fail with `Unknown harness: <input>` semantics.
 9. Key/alias lookup must be case-insensitive and trim surrounding whitespace.
 10. Project-relative paths must use the explicit `cwd` option or the process working directory when that option is omitted. They must not read a `CWD` environment variable as the source of truth.

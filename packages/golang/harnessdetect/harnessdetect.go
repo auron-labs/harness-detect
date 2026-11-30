@@ -89,10 +89,12 @@ type HarnessEnvVar struct {
 
 // HarnessPathSpec is one path template to check for a harness.
 type HarnessPathSpec struct {
-	ID        string   `json:"id"`
-	Category  string   `json:"category"`
-	Kind      string   `json:"kind"`
-	Template  string   `json:"template"`
+	ID       string `json:"id"`
+	Category string `json:"category"`
+	Kind     string `json:"kind"`
+	Template string `json:"template"`
+	// Shared marks a location the harness reads or discovers but does not own.
+	Shared    bool     `json:"shared,omitempty"`
 	Platforms []string `json:"platforms,omitempty"`
 }
 
@@ -428,6 +430,7 @@ func clonePathSpecs(paths []HarnessPathSpec) []HarnessPathSpec {
 			Category:  path.Category,
 			Kind:      path.Kind,
 			Template:  path.Template,
+			Shared:    path.Shared,
 			Platforms: slices.Clone(path.Platforms),
 		}
 	}
@@ -478,6 +481,7 @@ func cloneResolvedPaths(paths []ResolvedHarnessPath) []ResolvedHarnessPath {
 				Category:  path.Category,
 				Kind:      path.Kind,
 				Template:  path.Template,
+				Shared:    path.Shared,
 				Platforms: slices.Clone(path.Platforms),
 			},
 			Path:   path.Path,
@@ -527,7 +531,7 @@ func CheckHarness(input string, options CheckOptions) (HarnessCheckResult, error
 	}
 
 	for _, entry := range paths {
-		if entry.Exists {
+		if entry.Exists && !entry.Shared {
 			matchedPaths = append(matchedPaths, entry)
 			reasons = append(reasons, entry.Category+":"+entry.ID)
 		}
@@ -866,6 +870,7 @@ func resolvePaths(harness HarnessDefinition, env map[string]string) []ResolvedHa
 				Category:  entry.Category,
 				Kind:      entry.Kind,
 				Template:  entry.Template,
+				Shared:    entry.Shared,
 				Platforms: slices.Clone(entry.Platforms),
 			},
 			Path:   stringPointerOrNil(resolved),

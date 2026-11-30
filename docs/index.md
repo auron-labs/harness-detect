@@ -11,7 +11,7 @@ harness-detect is a data-driven library — not a CLI. It ships in four language
 - **Rust** — `harness-detect` crate (`packages/rust`). A library-only port that embeds the registry into the binary via `include_str!`.
 - **Python** — `harness-detect` package (`packages/python`). A library-only port that bundles the registry and reads it at load time via `importlib.resources`.
 
-All four packages expose the same API surface and use the same detection logic: a harness counts as **installed** when a matching executable is found on `PATH` **or** one or more known config/state/cache/install/project paths exist on disk. New registry `support` metadata and support-list APIs are descriptive only; they do not change detection behavior.
+All four packages expose the same API surface and use the same detection logic: a harness counts as **installed** when a matching executable is found on `PATH` **or** one or more owned config/state/cache/install/project paths exist on disk. A detection path marked `shared: true` is still resolved and reported in `paths` with `exists`, but it is read/discovery metadata rather than installation evidence: it cannot enter `matchedPaths` or `reasons`. New registry `support` metadata and support-list APIs are descriptive only; they do not change detection behavior.
 
 Supported distribution targets are npm (`@auron-labs/harness-detect`), Go modules (`github.com/auron-labs/harness-detect/packages/golang/harnessdetect`, released by `packages/golang/vX.Y.Z` tags), crates.io (`harness-detect`), and PyPI (`harness-detect`). Before the first public release for an ecosystem, these install commands are the intended consumer coordinates and may not resolve yet.
 
@@ -19,7 +19,7 @@ Prefer a clean aligned API/schema over backwards-compatibility layers, while kee
 
 <!-- automd:repo-stats section="harness-count-sentence" -->
 
-The registry currently covers **148 harnesses**.
+The registry currently covers **151 harnesses**.
 
 <!-- /automd -->
 

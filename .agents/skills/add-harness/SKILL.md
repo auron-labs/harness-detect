@@ -27,7 +27,7 @@ For each support category, investigate global and local/project behavior separat
 
 Record the latest released upstream version you verified against in `version` (package registry or GitHub release, no leading `v`; `unknown` only when nothing is published). Prefer `npm view`, PyPI JSON, crates.io, or `gh release list` over memory.
 
-Distinguish evidence that a product reads a shared file from evidence that it is installed. A generic `AGENTS.md`, `.mcp.json`, `.agents/skills`, `.claude/skills`, or parent config directory can be shared by many products. Do not promote shared paths into detection `paths`; keep them in `support` or `mcp` metadata. Assess false positives before adding any path to `paths`. Require at least one verified executable or usable detection path for a new detection entry. If neither can be established, report the evidence gap.
+Distinguish evidence that a product reads a shared file from evidence that it is installed. A generic `AGENTS.md`, `.mcp.json`, `.agents/skills`, `.claude/skills`, or parent config directory can be shared by many products. Do not promote shared paths into unqualified detection `paths`; keep them in `support` or `mcp` metadata when possible. If a read-only discovery location is intentionally retained in `paths`, mark it `shared: true` so it is resolved but not installation evidence. Assess false positives before adding any path to `paths`. Require at least one verified executable or usable non-shared detection path for a new detection entry. If neither can be established, report the evidence gap.
 
 ## Find and research ACP records
 

@@ -413,6 +413,11 @@
           "type": "string",
           "pattern": "^(?:[^$]|\\$(?!\\{)|\\$\\{[A-Z_][A-Z0-9_]*\\})*$"
         },
+        "shared": {
+          "type": "boolean",
+          "default": false,
+          "description": "True when the harness reads or discovers this location but does not own it; shared paths are resolved and reported but are not installation evidence."
+        },
         "platforms": {
           "type": "array",
           "items": { "$ref": "#/$defs/Platform" }

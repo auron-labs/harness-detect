@@ -52,8 +52,15 @@ pub struct HarnessPathSpec {
     pub category: String,
     pub kind: String,
     pub template: String,
+    /// True when this location is read or discovered but not owned by the harness.
+    #[serde(default, skip_serializing_if = "is_false")]
+    pub shared: bool,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub platforms: Vec<String>,
+}
+
+fn is_false(value: &bool) -> bool {
+    !*value
 }
 
 /// One support-related path template.
@@ -392,6 +399,8 @@ pub struct ResolvedHarnessPath {
     pub category: String,
     pub kind: String,
     pub template: String,
+    #[serde(default, skip_serializing_if = "is_false")]
+    pub shared: bool,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub platforms: Vec<String>,
     /// `None` when a template placeholder was unresolved (the path is skipped).
@@ -743,8 +752,11 @@ pub fn check_harness(
     let env = resolve_harness_roots(&harness, &base_env);
     let executable_path = find_executable(&harness.executables, &env, false);
     let paths = resolve_paths(&harness, &env);
-    let matched_paths: Vec<ResolvedHarnessPath> =
-        paths.iter().filter(|p| p.exists).cloned().collect();
+    let matched_paths: Vec<ResolvedHarnessPath> = paths
+        .iter()
+        .filter(|p| p.exists && !p.shared)
+        .cloned()
+        .collect();
     let mut reasons: Vec<String> = Vec::new();
 
     if let Some(ref exe) = executable_path {
@@ -1218,6 +1230,7 @@ fn resolve_paths(
                 category: entry.category.clone(),
                 kind: entry.kind.clone(),
                 template: entry.template.clone(),
+                shared: entry.shared,
                 platforms: entry.platforms.clone(),
                 path: resolved,
                 exists,

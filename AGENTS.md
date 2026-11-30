@@ -11,7 +11,7 @@ Multi-package project for detecting installed LLM harnesses (Codex, Claude Code,
 - **Rust** — `harness-detect` crate (`packages/rust`).
 - **Python** — `harness-detect` package (`packages/python`).
 
-Detection is data-driven: a harness counts as installed when an executable matches or a known config/state path exists. Package implementations read the same registry, so most new-harness work is a data edit, not a code change. Support metadata is descriptive only and does not affect detection.
+Detection is data-driven: a harness counts as installed when an executable matches or an owned (unshared) known config/state path exists. Detection paths marked `shared: true` are still resolved and reported with `exists`, but are read/discovery locations rather than installation evidence. Package implementations read the same registry, so most new-harness work is a data edit, not a code change. Support metadata is descriptive only and does not affect detection.
 
 ## Source-of-truth files
 

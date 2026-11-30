@@ -149,6 +149,8 @@ Repository-tool regression tests live in `packages/typescript/test/registry-tool
 | `unresolved env placeholder yields null path` | `amazon-q-cli`'s `data-root-env` path is null when `Q_CLI_DATA_DIR` is unset |
 | `platform-gated entries are included on matching platform` | Cursor's `app-macos` path is present on `darwin` |
 | `path-only match makes harness installed` | A config file on disk triggers `installed: true` without an executable |
+| `shared crush paths resolve but do not count as installation evidence` | Crush's Claude/Cursor skills entries stay in `paths` with `shared` but cannot install Crush |
+| `shared .agents skills paths resolve but do not count as installation evidence` | Codex's shared `.agents/skills` entries stay in `paths` but cannot install Codex |
 | `executable match makes harness installed` | An executable on PATH triggers `installed: true` |
 | `non-executable PATH file does not make harness installed` | A non-executable file on PATH does not trigger detection (non-Windows) |
 | `reasons and matchedPaths are populated` | Both executable and path reasons appear in the result |
@@ -183,6 +185,8 @@ Source: `packages/golang/harnessdetect/harnessdetect_test.go`
 | `TestCheckHarness_UnresolvedPlaceholder` | Unresolved placeholder yields a nullable path (`nil` in Go / JSON `null`) and `exists = false` |
 | `TestCheckHarness_PlatformGated` | Platform-gated paths are included on matching platform (darwin only) |
 | `TestCheckHarness_PathMatchInstalls` | Path existence triggers `installed: true` |
+| `TestCheckHarness_SharedCrushPathsAreNotEvidence` | Existing Crush shared paths stay in `Paths` but not `MatchedPaths`/`Reasons` |
+| `TestCheckHarness_SharedAgentsSkillsAreNotEvidence` | Existing Codex `.agents/skills` shared paths do not install Codex |
 | `TestCheckHarness_ExecutableMatchInstalls` | Executable on PATH triggers `installed: true` |
 | `TestCheckHarness_NonExecutableDoesNotMatch` | Non-executable file does not trigger detection (non-Windows) |
 | `TestCheckHarness_ReasonsAndMatchedPaths` | Both executable and path reasons appear |
@@ -211,6 +215,8 @@ Source: `packages/rust/tests/behavior.rs` (integration tests), `packages/rust/sr
 | `test_check_harness_unresolved_placeholder` | Unresolved placeholder yields `None` path and `exists = false` |
 | `test_check_harness_platform_gated` | Platform-gated paths are included on matching platform |
 | `test_check_harness_path_match_installs` | Path existence triggers `installed: true` |
+| `test_check_harness_shared_crush_paths_are_not_evidence` | Existing Crush shared paths stay in `paths` but not `matched_paths`/`reasons` |
+| `test_check_harness_shared_agents_skills_are_not_evidence` | Existing Codex `.agents/skills` shared paths do not install Codex |
 | `test_check_harness_executable_match_installs` | Executable on PATH triggers `installed: true` |
 | `test_check_harness_non_executable_does_not_match` | Non-executable file does not trigger detection (non-Windows) |
 | `test_check_harness_reasons_and_matched_paths` | Both executable and path reasons appear |
@@ -244,6 +250,8 @@ Source: `packages/python/tests/test_behavior.py`
 | `test_check_harness_unresolved_placeholder` | Unresolved placeholder yields `None` path and `exists = false` |
 | `test_check_harness_platform_gated` | Platform-gated paths are included on matching platform |
 | `test_check_harness_path_match_installs` | Path existence triggers `installed: true` |
+| `test_check_harness_shared_crush_paths_are_not_evidence` | Existing Crush shared paths stay in `paths` but not `matched_paths`/`reasons` |
+| `test_check_harness_shared_agents_skills_are_not_evidence` | Existing Codex `.agents/skills` shared paths do not install Codex |
 | `test_check_harness_executable_match_installs` | Executable on PATH triggers `installed: true` |
 | `test_check_harness_non_executable_does_not_match` | Non-executable file does not trigger detection (non-Windows) |
 | `test_check_harness_reasons_and_matched_paths` | Both executable and path reasons appear |
@@ -264,7 +272,7 @@ The smoke test is a hermetic, end-to-end fixture test. It:
 3. For each harness in the registry:
    - Verifies there is no executable or matching path in the clean fixture tree.
    - Tests every executable on its own, without creating detection paths.
-   - Tests every fixtureable config/state/install/project path on its own, without an executable. Checks the exact expected path ID matches.
+   - Tests every fixtureable owned config/state/install/project path on its own, without an executable. Checks the exact expected path ID matches. Shared paths are exercised as non-evidence scenarios: they may exist in `paths` but must not enter `matchedPaths`.
    - Verifies detection succeeds for each scenario and removes its tree.
 4. Prints a JSON summary with `platform`, `exercisedCount`, `scenarioCount`, `skippedCount`, harness keys in `exercised`, individual `scenarios`, and `skipped`.
 
@@ -375,7 +383,7 @@ Every package with a bundled/embedded registry copy includes a test that verifie
 
 These tests fail if you edit the canonical registry without syncing it to all package copies. See [troubleshooting.md](./troubleshooting.md) for the fix.
 
-Support metadata does not change the detection contract under test: installed status still comes only from executable matches and existing `paths[]` entries.
+Support metadata does not change the detection contract under test: installed status still comes only from executable matches and existing `paths[]` entries that are not marked `shared`.
 
 ## Documentation verification
 
