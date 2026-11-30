@@ -99,6 +99,47 @@ const acpErrors = (harness, byKey) => {
   return errors;
 };
 
+// Detection evidence must have at most one owner for an exact template. Other
+// harnesses may keep the same read/discovery location only as shared.
+const sharedOwnershipErrors = (harnesses) => {
+  const errors = [];
+  const byTemplate = new Map();
+
+  for (const harness of harnesses) {
+    for (const entry of harness.paths) {
+      if (!byTemplate.has(entry.template)) {
+        byTemplate.set(entry.template, []);
+      }
+
+      byTemplate.get(entry.template).push({ entry, harness });
+    }
+  }
+
+  for (const [template, uses] of byTemplate) {
+    const harnessKeys = [...new Set(uses.map((use) => use.harness.key))];
+
+    if (harnessKeys.length <= 1) {
+      continue;
+    }
+
+    const unsharedOwners = [
+      ...new Set(
+        uses
+          .filter((use) => use.entry.shared !== true)
+          .map((use) => use.harness.key)
+      ),
+    ];
+
+    if (unsharedOwners.length > 1) {
+      errors.push(
+        `Template ${JSON.stringify(template)} is unshared detection evidence in multiple harnesses (${unsharedOwners.join(", ")}); mark it shared on all but at most one owner`
+      );
+    }
+  }
+
+  return errors;
+};
+
 export const validateRegistry = (registry) => {
   if (!validate(registry)) {
     return validate.errors.map(
@@ -108,6 +149,8 @@ export const validateRegistry = (registry) => {
   }
 
   const errors = identifierErrors(registry.harnesses);
+
+  errors.push(...sharedOwnershipErrors(registry.harnesses));
 
   const checkIds = (entries, label, field = "id") => {
     const seen = new Set();

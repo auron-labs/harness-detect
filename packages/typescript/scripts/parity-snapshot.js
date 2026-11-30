@@ -328,6 +328,7 @@ const normalizeHarnessResult = (result, roots) => ({
     id: entry.id,
     path: normalizePathString(entry.path, roots),
     exists: Boolean(entry.exists),
+    shared: entry.shared === true,
   })),
 });
 

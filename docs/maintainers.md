@@ -257,7 +257,7 @@ Strict consumers are part of the compatibility audience here: if downstream code
 | `platforms` | string[] | no | Use only schema-approved `process.platform` values: `aix`, `android`, `cygwin`, `darwin`, `freebsd`, `haiku`, `linux`, `netbsd`, `openbsd`, `sunos`, `win32`. |
 | `notes` | string | no | Short factual qualifier; do not speculate. |
 
-Installation metadata is descriptive, not detection evidence. A harness still counts as installed only from executable matches and/or existing `paths[]` entries.
+Installation metadata is descriptive, not detection evidence. A harness still counts as installed only from executable matches and/or existing `paths[]` entries that are not marked `shared`.
 
 Codex npm example:
 
@@ -326,7 +326,7 @@ The validator CLI also accepts a registry JSON filename:
 node scripts/validate-registry.mjs /tmp/candidate-registry.json
 ```
 
-The schema owns field requirements, supported values, installation evidence, and evidence/confidence for non-`unknown` support claims. Stored ACP is optional, but current entries populate it explicitly; see [ACP metadata](./configuration.md#acp-metadata-acp) for the `launches`/adapter contract and [the agent lookup workflow](./harness-guide.md#finding-and-updating-acp-records) for discovery. Schema validation checks ACP claims and launch shapes; semantic validation requires adapter keys to target a different supported entry with direct launches and rejects overlapping or unscoped platform variants. Documented source-only ACP launch records may omit detection signals when setup notes explain the limitation. Semantic checks also cover normalized key/alias collisions across entries and duplicate detection/support path IDs or root names within their owning scope. A self-alias is permitted. Validation cannot prove that a URL substantiates a rule; reviewers still check the upstream evidence and possible shared-file false positives.
+The schema owns field requirements, supported values, installation evidence, and evidence/confidence for non-`unknown` support claims. Stored ACP is optional, but current entries populate it explicitly; see [ACP metadata](./configuration.md#acp-metadata-acp) for the `launches`/adapter contract and [the agent lookup workflow](./harness-guide.md#finding-and-updating-acp-records) for discovery. Schema validation checks ACP claims and launch shapes; semantic validation requires adapter keys to target a different supported entry with direct launches and rejects overlapping or unscoped platform variants. Documented source-only ACP launch records may omit detection signals when setup notes explain the limitation. Semantic checks also cover normalized key/alias collisions across entries, duplicate detection/support path IDs or root names within their owning scope, and cross-harness duplicate detection templates. When multiple harnesses use one exact detection template, at most one may leave it unshared; the rest must mark it `shared: true`. A self-alias is permitted. Validation cannot prove that a URL substantiates a rule; reviewers still check the upstream evidence and possible shared-file false positives.
 
 The Markdown summary compares the working canonical registry against `HEAD` by default, including staged and unstaged edits. Use `--base` for committed branch changes; missing revisions fail explicitly. It lists additions, removals, and changed fields, with support broken down by area and scope. CI uses the PR base revision and publishes the result in the job summary.
 

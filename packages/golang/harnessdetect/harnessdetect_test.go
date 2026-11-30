@@ -869,6 +869,104 @@ func TestCheckHarness_PathMatchInstalls(t *testing.T) {
 	}
 }
 
+func TestCheckHarness_SharedCrushPathsAreNotEvidence(t *testing.T) {
+	tmp := tempDir(t)
+	home := filepath.Join(tmp, "home")
+	cwd := filepath.Join(tmp, "project")
+	if err := os.MkdirAll(filepath.Join(home, ".claude", "skills"), 0o750); err != nil {
+		t.Fatalf("mkdir claude skills: %v", err)
+	}
+	if err := os.MkdirAll(filepath.Join(cwd, ".cursor", "skills"), 0o750); err != nil {
+		t.Fatalf("mkdir cursor skills: %v", err)
+	}
+
+	options := CheckOptions{
+		Env: map[string]string{"HOME": home, "PATH": ""},
+		CWD: cwd,
+	}
+	result, err := CheckHarness("crush", options)
+	if err != nil {
+		t.Fatalf("unexpected error: %v", err)
+	}
+
+	if result.Installed {
+		t.Fatal("shared paths must not make crush installed")
+	}
+	if result.ExecutablePath != nil {
+		t.Fatalf("expected no executable match, got %v", result.ExecutablePath)
+	}
+	if len(result.MatchedPaths) != 0 {
+		t.Fatalf("shared paths entered matched paths: %#v", result.MatchedPaths)
+	}
+	if len(result.Reasons) != 0 {
+		t.Fatalf("shared paths emitted reasons: %#v", result.Reasons)
+	}
+
+	for _, id := range []string{"global-claude-skills", "project-cursor-skills"} {
+		entry := findPath(result, id)
+		if entry == nil {
+			t.Fatalf("missing %s", id)
+		}
+		if !entry.Exists {
+			t.Fatalf("%s should exist", id)
+		}
+		if !entry.Shared {
+			t.Fatalf("%s should remain marked shared", id)
+		}
+	}
+
+	installed, err := DetectInstalledHarnesses(options)
+	if err != nil {
+		t.Fatalf("DetectInstalledHarnesses: %v", err)
+	}
+	for _, entry := range installed {
+		if entry.Key == "crush" {
+			t.Fatal("shared paths must not make crush appear in DetectInstalledHarnesses")
+		}
+	}
+}
+
+func TestCheckHarness_SharedAgentsSkillsAreNotEvidence(t *testing.T) {
+	tmp := tempDir(t)
+	home := filepath.Join(tmp, "home")
+	cwd := filepath.Join(tmp, "project")
+	if err := os.MkdirAll(filepath.Join(home, ".agents", "skills"), 0o750); err != nil {
+		t.Fatalf("mkdir agents skills: %v", err)
+	}
+	if err := os.MkdirAll(cwd, 0o750); err != nil {
+		t.Fatalf("mkdir cwd: %v", err)
+	}
+
+	result, err := CheckHarness("codex", CheckOptions{
+		Env: map[string]string{"HOME": home, "PATH": ""},
+		CWD: cwd,
+	})
+	if err != nil {
+		t.Fatalf("unexpected error: %v", err)
+	}
+
+	if result.Installed {
+		t.Fatal("shared .agents skills must not make codex installed")
+	}
+	if len(result.MatchedPaths) != 0 {
+		t.Fatalf("shared paths entered matched paths: %#v", result.MatchedPaths)
+	}
+	if len(result.Reasons) != 0 {
+		t.Fatalf("shared paths emitted reasons: %#v", result.Reasons)
+	}
+
+	entry := findPath(result, "global-agents-skills")
+	if entry == nil {
+		t.Fatal("missing global-agents-skills")
+	}
+	if !entry.Exists {
+		t.Fatal("global-agents-skills should exist")
+	}
+	if !entry.Shared {
+		t.Fatal("global-agents-skills should remain marked shared")
+	}
+}
+
 func TestCheckHarness_ExecutableMatchInstalls(t *testing.T) {
 	tmp := tempDir(t)
 	binDir := filepath.Join(tmp, "bin")
