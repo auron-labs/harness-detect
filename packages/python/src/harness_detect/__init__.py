@@ -233,6 +233,7 @@ class HarnessRootDef:
     env: str = ""
     use: str = ""
     fallback_env: str = ""
+    override_when: str = ""
     fallback: str = ""
 
     @classmethod
@@ -242,6 +243,7 @@ class HarnessRootDef:
             env=d.get("env", ""),
             use=d.get("use", ""),
             fallback_env=d.get("fallbackEnv", ""),
+            override_when=d.get("overrideWhen", ""),
             fallback=d["fallback"],
         )
 
@@ -976,6 +978,15 @@ def _find_harness_definition(input: str) -> HarnessDefinition | None:
 # ---------------------------------------------------------------------------
 
 
+def _has_env(env: dict[str, str], key: str) -> bool:
+    if key in env:
+        return True
+    if sys.platform != "win32":
+        return False
+    upper_key = key.upper()
+    return any(name.upper() == upper_key for name in env)
+
+
 def _lookup_env(env: dict[str, str], key: str) -> str:
     if key not in env and sys.platform == "win32":
         upper_key = key.upper()
@@ -1051,9 +1062,16 @@ def _resolve_harness_roots(
     out = dict(base_env)
 
     for root in harness.roots:
-        env_val = _lookup_env(base_env, root.env) if root.env else ""
+        overrides_enabled = not root.override_when or _has_env(
+            base_env, root.override_when
+        )
+        env_val = (
+            _lookup_env(base_env, root.env) if overrides_enabled and root.env else ""
+        )
         fallback_env_val = (
-            _lookup_env(base_env, root.fallback_env) if root.fallback_env else ""
+            _lookup_env(base_env, root.fallback_env)
+            if overrides_enabled and root.fallback_env
+            else ""
         )
 
         if root.env and env_val:

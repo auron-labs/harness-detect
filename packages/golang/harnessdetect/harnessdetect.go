@@ -190,11 +190,12 @@ type HarnessACPRecord struct {
 
 // HarnessRootDef declares a derived template variable for a harness.
 type HarnessRootDef struct {
-	Name        string `json:"name"`
-	Env         string `json:"env,omitempty"`
-	Use         string `json:"use,omitempty"`
-	Fallback    string `json:"fallback"`
-	FallbackEnv string `json:"fallbackEnv,omitempty"`
+	Name         string `json:"name"`
+	Env          string `json:"env,omitempty"`
+	Use          string `json:"use,omitempty"`
+	Fallback     string `json:"fallback"`
+	FallbackEnv  string `json:"fallbackEnv,omitempty"`
+	OverrideWhen string `json:"overrideWhen,omitempty"`
 }
 
 // HarnessInstallation describes one documented installation method.
@@ -722,12 +723,16 @@ func resolveHarnessRoots(harness HarnessDefinition, baseEnv map[string]string) m
 
 	for _, root := range harness.Roots {
 		var value string
+		overridesEnabled := root.OverrideWhen == ""
+		if !overridesEnabled {
+			_, overridesEnabled = lookupEnv(baseEnv, root.OverrideWhen)
+		}
 		envVal := ""
-		if root.Env != "" {
+		if overridesEnabled && root.Env != "" {
 			envVal = envValue(baseEnv, root.Env)
 		}
 		fallbackEnvVal := ""
-		if root.FallbackEnv != "" {
+		if overridesEnabled && root.FallbackEnv != "" {
 			fallbackEnvVal = envValue(baseEnv, root.FallbackEnv)
 		}
 

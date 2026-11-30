@@ -88,9 +88,13 @@ checkHarness(input, options)
   │
   ├─ 3. Resolve harness-specific roots (resolveHarnessRoots)
   │     ├─ For each root in harness.roots[] (in declaration order):
-  │     │   ├─ If root.env is set and env var has a value:
+  │     │   ├─ If root.overrideWhen is set but that variable is absent
+  │     │   │   (an empty value still counts as present), ignore overrides
+  │     │   ├─ When overrides are enabled and root.env has a non-empty value:
   │     │   │   ├─ If root.use is set: resolve root.use template
   │     │   │   └─ Else: use env var value directly
+  │     │   ├─ Else when overrides are enabled and fallbackEnv has a value:
+  │     │   │   use that secondary override
   │     │   └─ Else: resolve root.fallback template
   │     └─ Add resolved root names to the env map
   │

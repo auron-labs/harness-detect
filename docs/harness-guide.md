@@ -150,7 +150,8 @@ Rules:
 
 - Prefer derived roots like `${CODEX_ROOT}` or `${GEMINI_ROOT}` over repeating raw `${HOME}/...` templates.
 - Use `use` when the documented override needs transformation before becoming the effective root. Use `fallbackEnv` when an upstream primary override falls back to a legacy environment variable before the static fallback.
-- Keep `env[]` descriptions in sync with any root overrides you model.
+- Use `overrideWhen` when upstream honors overrides only under a feature-flag variable. The gate checks presence, not truthiness: an empty flag value still enables the override chain, while an absent flag makes the root resolve its static `fallback`.
+- Keep `env[]` descriptions in sync with any root overrides and gates you model.
 - Do not add env vars to `env[]` unless they are real, documented variables.
 
 ## 6. Source URL expectations

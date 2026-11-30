@@ -142,6 +142,7 @@ Repository-tool regression tests live in `packages/typescript/test/registry-tool
 | `support APIs expose canonical support metadata and return defensive deep copies` | `getHarnessSupport()` / `listHarnessSupport()` mirror registry `support` data without mutation leaks |
 | `checkHarness resolves env overrides` | `CODEX_HOME` override resolves `config` and `project-config` paths correctly |
 | `checkHarness resolves harness-specific derived roots` | `HERMES_HOME` override resolves `config` and `sessions` paths via `roots[]` |
+| `checkHarness gates Proliferate dev overrides on flag presence` | `PROLIFERATE_DEV_HOME` is ignored without `PROLIFERATE_DEV` and honored when the flag is present, even empty |
 | `aliases map to the same harness` | `checkHarness("claude")` and `checkHarness("claude-code")` return the same key |
 | `detectHarnesses checks the whole registry` | `detectHarnesses()` returns one result per harness |
 | `checkHarness throws for unknown harness` | Unknown key throws `Error: Unknown harness: ...` |

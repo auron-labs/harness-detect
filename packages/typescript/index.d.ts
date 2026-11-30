@@ -236,6 +236,7 @@ export interface HarnessRootDef {
   env?: string;
   use?: string;
   fallbackEnv?: string;
+  overrideWhen?: string;
   fallback: string;
 }
 

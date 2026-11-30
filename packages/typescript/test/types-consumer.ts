@@ -121,6 +121,7 @@ type _HarnessRootsStayOptional = Assert<
         env?: string;
         use?: string;
         fallbackEnv?: string;
+        overrideWhen?: string;
         fallback: string;
       }[]
     | undefined
