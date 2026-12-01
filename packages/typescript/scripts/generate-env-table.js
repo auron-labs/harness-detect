@@ -24,6 +24,7 @@ const generateEnvTable = () => {
       rows.push({
         key: harness.key,
         env: root.env ? `\`${root.env}\`` : "—",
+        gate: root.overrideWhen ? `\`${root.overrideWhen}\` present` : "—",
         name: `\`${root.name}\``,
         fallback: formatFallback(root),
       });
@@ -33,13 +34,13 @@ const generateEnvTable = () => {
   rows.sort((a, b) => a.key.localeCompare(b.key));
 
   const lines = [
-    "| Harness key | Override env var | Derived root | Default fallback |",
-    "|---|---|---|---|",
+    "| Harness key | Override env var | Override gate | Derived root | Default fallback |",
+    "|---|---|---|---|---|",
   ];
 
   for (const row of rows) {
     lines.push(
-      `| \`${row.key}\` | ${row.env} | ${row.name} | ${row.fallback} |`
+      `| \`${row.key}\` | ${row.env} | ${row.gate} | ${row.name} | ${row.fallback} |`
     );
   }
 

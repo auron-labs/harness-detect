@@ -461,6 +461,107 @@ fn test_check_harness_path_match_installs() {
 }
 
 // ---------------------------------------------------------------------------
+// Shared paths are not installation evidence
+// ---------------------------------------------------------------------------
+
+#[test]
+fn test_check_harness_shared_crush_paths_are_not_evidence() {
+    let tmp = temp_dir();
+    let home = tmp.join("home");
+    let cwd = tmp.join("project");
+    fs::create_dir_all(home.join(".claude").join("skills")).expect("mkdir claude skills");
+    fs::create_dir_all(cwd.join(".cursor").join("skills")).expect("mkdir cursor skills");
+
+    let result = check_harness(
+        "crush",
+        CheckOptions {
+            env: Some(env_home(home.to_str().unwrap())),
+            cwd: Some(cwd.to_string_lossy().into_owned()),
+        },
+    )
+    .expect("unexpected error");
+
+    assert!(
+        !result.installed,
+        "shared paths must not make crush installed"
+    );
+    assert!(
+        result.executable_path.is_none(),
+        "expected no executable match"
+    );
+    assert!(
+        result.matched_paths.is_empty(),
+        "shared paths entered matched paths: {:?}",
+        result.matched_paths
+    );
+    assert!(
+        result.reasons.is_empty(),
+        "shared paths emitted reasons: {:?}",
+        result.reasons
+    );
+
+    for id in ["global-claude-skills", "project-cursor-skills"] {
+        let entry = find_path(&result, id).unwrap_or_else(|| panic!("missing {id}"));
+        assert!(entry.exists, "{id} should exist");
+        assert!(entry.shared, "{id} should remain marked shared");
+    }
+
+    let installed = detect_installed_harnesses(CheckOptions {
+        env: Some(env_home(home.to_str().unwrap())),
+        cwd: Some(cwd.to_string_lossy().into_owned()),
+    })
+    .expect("detect installed");
+    assert!(
+        !installed.iter().any(|entry| entry.key == "crush"),
+        "shared paths must not make crush appear in detect_installed_harnesses"
+    );
+
+    cleanup(&tmp);
+}
+
+#[test]
+fn test_check_harness_shared_agents_skills_are_not_evidence() {
+    let tmp = temp_dir();
+    let home = tmp.join("home");
+    let cwd = tmp.join("project");
+    fs::create_dir_all(home.join(".agents").join("skills")).expect("mkdir agents skills");
+    fs::create_dir_all(&cwd).expect("mkdir cwd");
+
+    let result = check_harness(
+        "codex",
+        CheckOptions {
+            env: Some(env_home(home.to_str().unwrap())),
+            cwd: Some(cwd.to_string_lossy().into_owned()),
+        },
+    )
+    .expect("unexpected error");
+
+    assert!(
+        !result.installed,
+        "shared .agents skills must not make codex installed"
+    );
+    assert!(
+        result.matched_paths.is_empty(),
+        "shared paths entered matched paths: {:?}",
+        result.matched_paths
+    );
+    assert!(
+        result.reasons.is_empty(),
+        "shared paths emitted reasons: {:?}",
+        result.reasons
+    );
+
+    let entry = find_path(&result, "global-agents-skills").expect("missing global-agents-skills");
+    assert!(entry.exists, "global-agents-skills should exist");
+    assert!(
+        entry.shared,
+        "global-agents-skills should remain marked shared"
+    );
+
+    cleanup(&tmp);
+}
+
+// ---------------------------------------------------------------------------
 // Executable match installs
 // ---------------------------------------------------------------------------
 
