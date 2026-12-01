@@ -88,9 +88,13 @@ checkHarness(input, options)
   │
   ├─ 3. Resolve harness-specific roots (resolveHarnessRoots)
   │     ├─ For each root in harness.roots[] (in declaration order):
-  │     │   ├─ If root.env is set and env var has a value:
+  │     │   ├─ If root.overrideWhen is set but that variable is absent
+  │     │   │   (an empty value still counts as present), ignore overrides
+  │     │   ├─ When overrides are enabled and root.env has a non-empty value:
   │     │   │   ├─ If root.use is set: resolve root.use template
   │     │   │   └─ Else: use env var value directly
+  │     │   ├─ Else when overrides are enabled and fallbackEnv has a value:
+  │     │   │   use that secondary override
   │     │   └─ Else: resolve root.fallback template
   │     └─ Add resolved root names to the env map
   │
@@ -120,7 +124,7 @@ checkHarness(input, options)
         ├─ installed = executablePath || matchedPaths.length > 0
         ├─ executablePath
         ├─ paths (all resolved)
-        ├─ matchedPaths (exists = true)
+        ├─ matchedPaths (exists = true and shared != true)
         └─ reasons
 ```
 
@@ -139,7 +143,7 @@ This means a path like `${Q_CLI_DATA_ROOT}/amazon-q/data.sqlite3` resolves to nu
 - **Generic code, specific data.** `src/index.js`, `harnessdetect.go`, `src/lib.rs`, and `__init__.py` contain no harness-specific logic. All harness-specific behavior is encoded in the registry JSON.
 - **Registry is public API.** The JSON is exported by the TS package (`./data` subpath) and embedded or bundled into package artifacts. Schema changes are breaking changes for every package.
 - **Keys are immutable.** A harness `key` is part of the public API and must never be renamed.
-- **Evidence-based detection.** A harness counts as installed from either an executable match or existing paths — no version checks, no process inspection, no network calls.
+- **Evidence-based detection.** A harness counts as installed from either an executable match or existing owned paths — no version checks, no process inspection, no network calls. Paths marked `shared: true` remain visible in `paths` but are excluded from evidence because another product or shared convention owns them.
 - **No side effects.** Detection is read-only: it checks the filesystem and PATH. It does not modify anything.
 
 ## CI pipeline

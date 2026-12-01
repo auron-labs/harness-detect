@@ -46,7 +46,7 @@ import { getHarnessMatrix } from "@auron-labs/harness-detect";
 
 const matrix = getHarnessMatrix();
 console.log(matrix.version);           // 1
-console.log(matrix.harnesses.length);  // 148
+console.log(matrix.harnesses.length);  // 160
 ```
 
 <!-- /automd -->
@@ -310,7 +310,7 @@ console.log(skillsDirs); // ["/home/me/.claude/skills"], or "$CLAUDE_CONFIG_DIR/
 
 ### `checkHarness(input, options?)`
 
-Checks a single harness by key or alias. Returns resolved paths, matched paths, and reasons. Detection behavior is unchanged by `support`: installed status still depends only on executable matches and existing resolved `paths[]` entries.
+Checks a single harness by key or alias. Returns resolved paths, matched paths, and reasons. Detection behavior is unchanged by `support`: installed status still depends only on executable matches and existing resolved `paths[]` entries that are not marked `shared`. Existing shared entries remain in `paths` with accurate `exists` values but are not installation evidence.
 
 ```ts
 function checkHarness(
@@ -387,6 +387,7 @@ interface HarnessPathSpec {
   category: HarnessPathCategory;
   kind: "file" | "dir";
   template: string;
+  shared?: boolean;
   platforms?: NodeJS.Platform[];
 }
 
@@ -395,6 +396,7 @@ interface HarnessRootDef {
   env?: string;
   use?: string;
   fallbackEnv?: string;
+  overrideWhen?: string;
   fallback: string;
 }
 
@@ -572,7 +574,7 @@ interface HarnessCheckResult {
 }
 ```
 
-`installations[]` and `support` are public registry metadata. They are returned by `getRawHarnessData()`, `getHarnessMatrix()`, `listHarnesses()`, and the embedded `harness` field on detection results. `getHarnessSupport()` and `listHarnessSupport()` expose just the support subset; resolve its path templates with `resolveHarnessTemplate()`. None of that metadata is detection evidence: detection still depends only on executable matches and existing resolved `paths[]` entries.
+`installations[]` and `support` are public registry metadata. They are returned by `getRawHarnessData()`, `getHarnessMatrix()`, `listHarnesses()`, and the embedded `harness` field on detection results. `getHarnessSupport()` and `listHarnessSupport()` expose just the support subset; resolve its path templates with `resolveHarnessTemplate()`. None of that metadata is detection evidence: detection still depends only on executable matches and existing resolved `paths[]` entries that are not marked `shared`.
 
 For cross-language usage, the same support categories and `global`/`local` scopes are exposed in Go, Rust, and Python under idiomatic function/type names. Use the dedicated support APIs when you only need support metadata rather than the full raw registry.
 
@@ -605,7 +607,7 @@ const require = createRequire(import.meta.url);
 const harnesses = require("@auron-labs/harness-detect/data");
 
 console.log(harnesses.version);
-console.log(harnesses.harnesses.length);  // 148
+console.log(harnesses.harnesses.length);  // 160
 ```
 
 <!-- /automd -->
@@ -795,6 +797,7 @@ type HarnessPathSpec struct {
     Category  string
     Kind      string
     Template  string
+    Shared    bool
     Platforms []string
 }
 
@@ -887,11 +890,11 @@ The full path to the matched executable. In Go this is a nil `*string` when no e
 
 ### `paths`
 
-All resolved path entries (including non-existent ones), filtered by platform. Each entry has `path` (resolved template or null; in Go this is a nil `*string` when unresolved and marshals to JSON `null`) and `exists` (boolean).
+All resolved path entries (including non-existent ones), filtered by platform. Each entry has `path` (resolved template or null; in Go this is a nil `*string` when unresolved and marshals to JSON `null`), `exists` (boolean), and `shared` (true when the harness reads or discovers the location but does not own it).
 
 ### `matchedPaths`
 
-Subset of `paths` where `exists` is `true`.
+Subset of `paths` where `exists` is `true` and `shared` is not true. This is a behavior contract for installation evidence, not a list of every existing location; consumers that need all existing locations should inspect `paths` and the per-entry `shared` flag.
 
 `paths` (the resolved paths), `matchedPaths`, and `executablePath` may expose absolute usernames, home directories, project paths, executable paths, and harness config/state paths. Redact those values before logs, telemetry, bug reports, screenshots, or analytics.
 
@@ -900,7 +903,7 @@ Subset of `paths` where `exists` is `true`.
 Array of strings explaining why the harness counts as installed:
 
 - `"executable:<basename>"` for each executable match.
-- `"<category>:<id>"` for each matched path (e.g. `"config:settings"`).
+- `"<category>:<id>"` for each non-shared matched path (e.g. `"config:settings"`).
 
 ## Key and alias lookup
 
