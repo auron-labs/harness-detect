@@ -65,6 +65,13 @@ test("schema validation rejects invalid structure and evidence claims", () => {
       /allowed values/u,
     ],
     [
+      "non-boolean shared flag",
+      (h) => {
+        h.paths[0].shared = "yes";
+      },
+      /shared.*boolean/u,
+    ],
+    [
       "no detection signal",
       (h) => {
         h.paths = [];
@@ -135,6 +142,61 @@ test("semantic validation rejects ambiguous lookup and repeated path/root IDs", 
   assert.match(errors, /\.paths: duplicate id/u);
   assert.match(errors, /\.roots: duplicate name/u);
   assert.match(errors, /support.config.global.paths: duplicate id/u);
+});
+
+test("semantic validation requires one owner for duplicated detection templates", () => {
+  const template = `\${HOME}/duplicated-skills`;
+
+  const pathFor = (id, shared) => {
+    const pathSpec = {
+      id,
+      category: "config",
+      kind: "dir",
+      template,
+    };
+
+    if (shared) {
+      pathSpec.shared = true;
+    }
+
+    return pathSpec;
+  };
+
+  const errorsFor = (firstShared, secondShared) => {
+    const candidate = minimal();
+    const [first] = candidate.harnesses;
+    first.paths = [pathFor("first-use", firstShared)];
+
+    const second = structuredClone(first);
+    second.key = "second-harness";
+    second.aliases = [];
+    second.paths = [pathFor("second-use", secondShared)];
+    candidate.harnesses.push(second);
+
+    return validateRegistry(candidate).filter((error) =>
+      error.includes("duplicated-skills")
+    );
+  };
+
+  assert.match(
+    errorsFor(false, false).join("\n"),
+    /unshared detection evidence in multiple harnesses/u
+  );
+  assert.deepEqual(
+    errorsFor(true, true),
+    [],
+    "shared-only readers may use the same template"
+  );
+  assert.deepEqual(
+    errorsFor(false, true),
+    [],
+    "one unshared owner may coexist with shared readers"
+  );
+  assert.deepEqual(
+    errorsFor(true, false),
+    [],
+    "the unshared entry may belong to either single owner"
+  );
 });
 
 test("global shared skills accept a derived home with the standard default", () => {

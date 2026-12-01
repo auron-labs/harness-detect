@@ -52,13 +52,15 @@
           "id": "global-agents-skills",
           "category": "config",
           "kind": "dir",
-          "template": "${HOME}/.agents/skills"
+          "template": "${HOME}/.agents/skills",
+          "shared": true
         },
         {
           "id": "project-agents-skills",
           "category": "project",
           "kind": "dir",
-          "template": "${CWD}/.agents/skills"
+          "template": "${CWD}/.agents/skills",
+          "shared": true
         },
         {
           "id": "global-agents",
@@ -387,13 +389,15 @@
           "id": "global-agents-skills",
           "category": "config",
           "kind": "dir",
-          "template": "${HOME}/.agents/skills"
+          "template": "${HOME}/.agents/skills",
+          "shared": true
         },
         {
           "id": "project-agents-skills",
           "category": "project",
           "kind": "dir",
-          "template": "${CWD}/.agents/skills"
+          "template": "${CWD}/.agents/skills",
+          "shared": true
         }
       ],
       "env": [
@@ -1169,13 +1173,15 @@
           "id": "global-agents-skills",
           "category": "config",
           "kind": "dir",
-          "template": "${HOME}/.agents/skills"
+          "template": "${HOME}/.agents/skills",
+          "shared": true
         },
         {
           "id": "project-agents-skills",
           "category": "project",
           "kind": "dir",
-          "template": "${CWD}/.agents/skills"
+          "template": "${CWD}/.agents/skills",
+          "shared": true
         },
         {
           "id": "global-commands",
@@ -2615,13 +2621,15 @@
           "id": "global-agents-skills",
           "category": "config",
           "kind": "dir",
-          "template": "${HOME}/.agents/skills"
+          "template": "${HOME}/.agents/skills",
+          "shared": true
         },
         {
           "id": "project-agents-skills",
           "category": "project",
           "kind": "dir",
-          "template": "${CWD}/.agents/skills"
+          "template": "${CWD}/.agents/skills",
+          "shared": true
         }
       ],
       "env": [],
@@ -3668,13 +3676,15 @@
           "id": "global-agents-skills",
           "category": "config",
           "kind": "dir",
-          "template": "${HOME}/.agents/skills"
+          "template": "${HOME}/.agents/skills",
+          "shared": true
         },
         {
           "id": "project-agents-skills",
           "category": "project",
           "kind": "dir",
-          "template": "${CWD}/.agents/skills"
+          "template": "${CWD}/.agents/skills",
+          "shared": true
         },
         {
           "id": "global-agents",
@@ -4447,37 +4457,43 @@
           "id": "global-xdg-agents-skills",
           "category": "config",
           "kind": "dir",
-          "template": "${XDG_CONFIG_HOME}/agents/skills"
+          "template": "${XDG_CONFIG_HOME}/agents/skills",
+          "shared": true
         },
         {
           "id": "global-agents-skills",
           "category": "config",
           "kind": "dir",
-          "template": "${HOME}/.agents/skills"
+          "template": "${HOME}/.agents/skills",
+          "shared": true
         },
         {
           "id": "global-claude-skills",
           "category": "config",
           "kind": "dir",
-          "template": "${HOME}/.claude/skills"
+          "template": "${HOME}/.claude/skills",
+          "shared": true
         },
         {
           "id": "project-agents-skills",
           "category": "project",
           "kind": "dir",
-          "template": "${CWD}/.agents/skills"
+          "template": "${CWD}/.agents/skills",
+          "shared": true
         },
         {
           "id": "project-claude-skills",
           "category": "project",
           "kind": "dir",
-          "template": "${CWD}/.claude/skills"
+          "template": "${CWD}/.claude/skills",
+          "shared": true
         },
         {
           "id": "project-cursor-skills",
           "category": "project",
           "kind": "dir",
-          "template": "${CWD}/.cursor/skills"
+          "template": "${CWD}/.cursor/skills",
+          "shared": true
         }
       ],
       "env": [
@@ -4921,13 +4937,15 @@
           "id": "global-agents-skills",
           "category": "config",
           "kind": "dir",
-          "template": "${HOME}/.agents/skills"
+          "template": "${HOME}/.agents/skills",
+          "shared": true
         },
         {
           "id": "project-agents-skills",
           "category": "project",
           "kind": "dir",
-          "template": "${CWD}/.agents/skills"
+          "template": "${CWD}/.agents/skills",
+          "shared": true
         },
         {
           "id": "global-rules",
@@ -5567,31 +5585,36 @@
           "id": "global-devin-skills",
           "category": "config",
           "kind": "dir",
-          "template": "${XDG_CONFIG_HOME}/devin/skills"
+          "template": "${XDG_CONFIG_HOME}/devin/skills",
+          "shared": true
         },
         {
           "id": "project-devin-skills",
           "category": "project",
           "kind": "dir",
-          "template": "${CWD}/.devin/skills"
+          "template": "${CWD}/.devin/skills",
+          "shared": true
         },
         {
           "id": "project-devin-workflows",
           "category": "project",
           "kind": "dir",
-          "template": "${CWD}/.devin/workflows"
+          "template": "${CWD}/.devin/workflows",
+          "shared": true
         },
         {
           "id": "project-devin-mcp",
           "category": "project",
           "kind": "file",
-          "template": "${CWD}/.devin/mcp_config.json"
+          "template": "${CWD}/.devin/mcp_config.json",
+          "shared": true
         },
         {
           "id": "user-devin-mcp",
           "category": "config",
           "kind": "file",
-          "template": "${XDG_CONFIG_HOME}/devin/mcp_config.json"
+          "template": "${XDG_CONFIG_HOME}/devin/mcp_config.json",
+          "shared": true
         }
       ],
       "env": [],
@@ -6523,13 +6546,15 @@
           "id": "project-agents",
           "kind": "dir",
           "template": "${CWD}/.agents/agents",
-          "category": "project"
+          "category": "project",
+          "shared": true
         },
         {
           "id": "project-skills",
           "kind": "dir",
           "template": "${CWD}/.agents/skills",
-          "category": "project"
+          "category": "project",
+          "shared": true
         },
         {
           "id": "global-agents",
@@ -6547,7 +6572,8 @@
           "id": "global-agents-skills",
           "kind": "dir",
           "template": "${HOME}/.agents/skills",
-          "category": "config"
+          "category": "config",
+          "shared": true
         },
         {
           "id": "project-microagents",
@@ -6931,7 +6957,8 @@
           "id": "project-agents-md",
           "kind": "file",
           "template": "${CWD}/AGENTS.md",
-          "category": "project"
+          "category": "project",
+          "shared": true
         }
       ],
       "env": [
@@ -7281,7 +7308,8 @@
           "id": "global-agents-skills",
           "kind": "dir",
           "template": "${HOME}/.agents/skills",
-          "category": "config"
+          "category": "config",
+          "shared": true
         }
       ],
       "env": [
@@ -7819,7 +7847,8 @@
           "id": "project-mcp",
           "category": "project",
           "kind": "file",
-          "template": "${CWD}/.agents/mcp_config.json"
+          "template": "${CWD}/.agents/mcp_config.json",
+          "shared": true
         },
         {
           "id": "conversations",
@@ -8082,7 +8111,9 @@
       "name": "Auggie CLI",
       "version": "0.37.1",
       "aliases": [
-        "augmentcode/auggie"
+        "augmentcode/auggie",
+        "augment",
+        "augment-code"
       ],
       "executables": [
         "auggie"
@@ -8206,13 +8237,15 @@
           "id": "global-agents-skills",
           "kind": "dir",
           "template": "${HOME}/.agents/skills",
-          "category": "config"
+          "category": "config",
+          "shared": true
         },
         {
           "id": "project-agents-skills",
           "kind": "dir",
           "template": "${CWD}/.agents/skills",
-          "category": "project"
+          "category": "project",
+          "shared": true
         }
       ],
       "env": [
@@ -8705,13 +8738,15 @@
           "id": "global-agents-skills",
           "kind": "dir",
           "template": "${HOME}/.agents/skills",
-          "category": "config"
+          "category": "config",
+          "shared": true
         },
         {
           "id": "project-agents-skills",
           "kind": "dir",
           "template": "${CWD}/.agents/skills",
-          "category": "project"
+          "category": "project",
+          "shared": true
         },
         {
           "id": "global-agents",
@@ -9626,13 +9661,15 @@
           "id": "global-agents-skills",
           "kind": "dir",
           "template": "${HOME}/.agents/skills",
-          "category": "config"
+          "category": "config",
+          "shared": true
         },
         {
           "id": "global-agents-commands",
           "kind": "dir",
           "template": "${HOME}/.agents/commands",
-          "category": "config"
+          "category": "config",
+          "shared": true
         },
         {
           "id": "global-agents",
@@ -11284,13 +11321,15 @@
           "id": "global-agents-skills",
           "kind": "dir",
           "template": "${HOME}/.agents/skills",
-          "category": "config"
+          "category": "config",
+          "shared": true
         },
         {
           "id": "project-agents-skills",
           "kind": "dir",
           "template": "${CWD}/.agents/skills",
-          "category": "project"
+          "category": "project",
+          "shared": true
         }
       ],
       "env": [
@@ -11746,13 +11785,15 @@
           "id": "global-agents-skills",
           "kind": "dir",
           "template": "${HOME}/.agents/skills",
-          "category": "config"
+          "category": "config",
+          "shared": true
         },
         {
           "id": "project-agents-skills",
           "kind": "dir",
           "template": "${CWD}/.agents/skills",
-          "category": "project"
+          "category": "project",
+          "shared": true
         }
       ],
       "env": [
@@ -12197,13 +12238,15 @@
           "id": "global-agents-skills",
           "kind": "dir",
           "template": "${HOME}/.agents/skills",
-          "category": "config"
+          "category": "config",
+          "shared": true
         },
         {
           "id": "project-agents-skills",
           "kind": "dir",
           "template": "${CWD}/.agents/skills",
-          "category": "project"
+          "category": "project",
+          "shared": true
         },
         {
           "id": "global-agents-md",
@@ -12940,7 +12983,8 @@
           "id": "project-skills",
           "kind": "dir",
           "template": "${CWD}/.agents/skills",
-          "category": "project"
+          "category": "project",
+          "shared": true
         },
         {
           "id": "global-commands",
@@ -14399,13 +14443,15 @@
           "id": "global-agents-skills",
           "kind": "dir",
           "template": "${HOME}/.agents/skills",
-          "category": "config"
+          "category": "config",
+          "shared": true
         },
         {
           "id": "project-agents-skills",
           "kind": "dir",
           "template": "${CWD}/.agents/skills",
-          "category": "project"
+          "category": "project",
+          "shared": true
         }
       ],
       "env": [
@@ -14811,7 +14857,8 @@
           "id": "global-agents-skills",
           "category": "config",
           "kind": "dir",
-          "template": "${HOME}/.agents/skills"
+          "template": "${HOME}/.agents/skills",
+          "shared": true
         },
         {
           "id": "project-config-dir",
@@ -15471,7 +15518,7 @@
         {
           "id": "app-macos",
           "category": "install",
-          "kind": "file",
+          "kind": "dir",
           "template": "/Applications/Warp.app",
           "platforms": [
             "darwin"
@@ -15547,7 +15594,8 @@
       "env": [],
       "sources": [
         "https://docs.warp.dev/terminal/settings/file-locations/",
-        "https://docs.warp.dev/terminal/settings/"
+        "https://docs.warp.dev/terminal/settings/",
+        "https://docs.warp.dev/terminal/integrations-and-plugins/"
       ],
       "installations": [
         {
@@ -15972,13 +16020,15 @@
           "id": "global-agents-skills",
           "kind": "dir",
           "template": "${HOME}/.agents/skills",
-          "category": "config"
+          "category": "config",
+          "shared": true
         },
         {
           "id": "project-agents-skills",
           "kind": "dir",
           "template": "${CWD}/.agents/skills",
-          "category": "project"
+          "category": "project",
+          "shared": true
         }
       ],
       "env": [],
@@ -16884,13 +16934,15 @@
           "id": "global-agents-skills",
           "kind": "dir",
           "template": "${HOME}/.agents/skills",
-          "category": "config"
+          "category": "config",
+          "shared": true
         },
         {
           "id": "project-agents-skills",
           "kind": "dir",
           "template": "${CWD}/.agents/skills",
-          "category": "project"
+          "category": "project",
+          "shared": true
         }
       ],
       "env": [
@@ -17266,13 +17318,15 @@
           "id": "project-agents-dir",
           "kind": "dir",
           "template": "${CWD}/.agents",
-          "category": "project"
+          "category": "project",
+          "shared": true
         },
         {
           "id": "project-agents-skills",
           "kind": "dir",
           "template": "${CWD}/.agents/skills",
-          "category": "project"
+          "category": "project",
+          "shared": true
         },
         {
           "id": "project-knowledge",
@@ -17284,19 +17338,22 @@
           "id": "project-agents-md",
           "kind": "file",
           "template": "${CWD}/AGENTS.md",
-          "category": "project"
+          "category": "project",
+          "shared": true
         },
         {
           "id": "global-agents-dir",
           "kind": "dir",
           "template": "${HOME}/.agents",
-          "category": "config"
+          "category": "config",
+          "shared": true
         },
         {
           "id": "global-agents-skills",
           "kind": "dir",
           "template": "${HOME}/.agents/skills",
-          "category": "config"
+          "category": "config",
+          "shared": true
         }
       ],
       "env": [
@@ -42777,6 +42834,3460 @@
             "confidence": "unknown"
           }
         }
+      }
+    },
+    {
+      "key": "gpt-engineer",
+      "name": "GPT Engineer",
+      "version": "0.3.1",
+      "aliases": [
+        "AntonOsika/gpt-engineer",
+        "gpt-engineer-org/gpt-engineer",
+        "gpte"
+      ],
+      "executables": [
+        "gpt-engineer",
+        "gpte"
+      ],
+      "paths": [
+        {
+          "id": "project-file-selection",
+          "category": "project",
+          "kind": "file",
+          "template": "${CWD}/.gpteng/file_selection.toml"
+        },
+        {
+          "id": "project-memory",
+          "category": "state",
+          "kind": "dir",
+          "template": "${CWD}/.gpteng/memory"
+        }
+      ],
+      "env": [
+        {
+          "name": "OPENAI_API_KEY",
+          "description": "OpenAI API key used for OpenAI and Azure OpenAI models; it can also be loaded from a .env file."
+        },
+        {
+          "name": "ANTHROPIC_API_KEY",
+          "description": "Anthropic API key used for Claude models; it can also be loaded from a .env file."
+        },
+        {
+          "name": "OPENAI_API_BASE",
+          "description": "OpenAI-compatible API base URL used for local, open, or Open Router models."
+        },
+        {
+          "name": "OPENAI_API_VERSION",
+          "description": "Azure OpenAI API version; defaults to 2023-05-15 when unset."
+        },
+        {
+          "name": "LOCAL_MODEL",
+          "description": "Marks use of a local or OpenAI-compatible model for zero-cost reporting."
+        }
+      ],
+      "sources": [
+        "https://github.com/AntonOsika/gpt-engineer/blob/v0.3.1/pyproject.toml#L1-L21",
+        "https://github.com/AntonOsika/gpt-engineer/blob/v0.3.1/pyproject.toml#L66-L71",
+        "https://github.com/AntonOsika/gpt-engineer/blob/v0.3.1/gpt_engineer/core/default/paths.py#L43-L86",
+        "https://github.com/AntonOsika/gpt-engineer/blob/v0.3.1/gpt_engineer/applications/cli/file_selector.py#L54-L77",
+        "https://github.com/AntonOsika/gpt-engineer/blob/v0.3.1/gpt_engineer/applications/cli/file_selector.py#L143-L160",
+        "https://github.com/AntonOsika/gpt-engineer/blob/v0.3.1/gpt_engineer/applications/cli/main.py#L240-L325",
+        "https://github.com/AntonOsika/gpt-engineer/blob/v0.3.1/gpt_engineer/applications/cli/main.py#L408-L442",
+        "https://github.com/AntonOsika/gpt-engineer/blob/v0.3.1/README.md#L17-L29",
+        "https://github.com/AntonOsika/gpt-engineer/blob/v0.3.1/README.md#L31-L40",
+        "https://github.com/AntonOsika/gpt-engineer/blob/v0.3.1/README.md#L49-L59",
+        "https://github.com/AntonOsika/gpt-engineer/blob/v0.3.1/docs/open_models.md#L96-L136",
+        "https://github.com/AntonOsika/gpt-engineer/blob/v0.3.1/gpt_engineer/core/ai.py#L346-L354"
+      ],
+      "installations": [
+        {
+          "method": "pip",
+          "package": "gpt-engineer",
+          "command": "python -m pip install gpt-engineer",
+          "url": "https://github.com/AntonOsika/gpt-engineer/blob/v0.3.1/docs/installation.rst#L11-L17",
+          "notes": "Stable PyPI install. Verified release 0.3.1 requires Python >=3.10,<3.13; the upstream repository is archived, but existing installations remain detectable."
+        },
+        {
+          "method": "manual",
+          "command": "git clone https://github.com/gpt-engineer-org/gpt-engineer.git && cd gpt-engineer && poetry install && poetry shell",
+          "url": "https://github.com/AntonOsika/gpt-engineer/blob/v0.3.1/docs/installation.rst#L26-L46",
+          "notes": "Documented development install from a source checkout with Poetry."
+        }
+      ],
+      "support": {
+        "config": {
+          "global": {
+            "status": "unsupported",
+            "paths": [],
+            "sources": [
+              "https://github.com/AntonOsika/gpt-engineer/blob/v0.3.1/gpt_engineer/applications/cli/main.py#L68-L88",
+              "https://github.com/AntonOsika/gpt-engineer/blob/v0.3.1/gpt_engineer/applications/cli/main.py#L240-L325"
+            ],
+            "confidence": "source",
+            "notes": "The CLI reads provider settings from process environment variables or a working-directory .env file; v0.3.1 has no user-level config root."
+          },
+          "local": {
+            "status": "supported",
+            "paths": [
+              {
+                "id": "env-file",
+                "kind": "file",
+                "template": "${CWD}/.env",
+                "description": "Dotenv file loaded for provider API keys."
+              }
+            ],
+            "sources": [
+              "https://github.com/AntonOsika/gpt-engineer/blob/v0.3.1/gpt_engineer/applications/cli/main.py#L68-L88",
+              "https://github.com/AntonOsika/gpt-engineer/blob/v0.3.1/docs/quickstart.rst#L16-L32"
+            ],
+            "confidence": "source",
+            "notes": "This generic dotenv file is configuration evidence only and is intentionally not detection evidence."
+          }
+        },
+        "skills": {
+          "global": {
+            "status": "unsupported",
+            "paths": [],
+            "sources": [
+              "https://github.com/AntonOsika/gpt-engineer/blob/v0.3.1/gpt_engineer/applications/cli/main.py#L170-L197",
+              "https://github.com/AntonOsika/gpt-engineer/blob/v0.3.1/gpt_engineer/core/default/paths.py#L43-L86"
+            ],
+            "confidence": "source",
+            "notes": "Default preprompts are bundled inside the Python package; v0.3.1 has no global user prompt-customization root."
+          },
+          "local": {
+            "status": "supported",
+            "paths": [
+              {
+                "id": "custom-preprompts",
+                "kind": "dir",
+                "template": "${CWD}/preprompts",
+                "description": "Project prompt overrides copied from the bundled preprompts when enabled."
+              }
+            ],
+            "sources": [
+              "https://github.com/AntonOsika/gpt-engineer/blob/v0.3.1/gpt_engineer/applications/cli/main.py#L170-L197",
+              "https://github.com/AntonOsika/gpt-engineer/blob/v0.3.1/gpt_engineer/applications/cli/main.py#L290-L295"
+            ],
+            "confidence": "source",
+            "notes": "Opt-in prompt customization through --use-custom-preprompts. This is not Agent Skills discovery and is never detection evidence."
+          }
+        },
+        "commands": {
+          "global": {
+            "status": "unsupported",
+            "paths": [],
+            "sources": [
+              "https://github.com/AntonOsika/gpt-engineer/tree/v0.3.1",
+              "https://github.com/AntonOsika/gpt-engineer/blob/v0.3.1/gpt_engineer/applications/cli/main.py#L240-L325"
+            ],
+            "confidence": "source",
+            "notes": "Absence-based: the Typer CLI exposes fixed options, and the archived v0.3.1 source tree has no user-defined command-file directory."
+          },
+          "local": {
+            "status": "unsupported",
+            "paths": [],
+            "sources": [
+              "https://github.com/AntonOsika/gpt-engineer/tree/v0.3.1",
+              "https://github.com/AntonOsika/gpt-engineer/blob/v0.3.1/gpt_engineer/applications/cli/main.py#L240-L325"
+            ],
+            "confidence": "source",
+            "notes": "Absence-based: the Typer CLI exposes fixed options, and the archived v0.3.1 source tree has no project command-file directory."
+          }
+        },
+        "agents": {
+          "global": {
+            "status": "unsupported",
+            "paths": [],
+            "sources": [
+              "https://github.com/AntonOsika/gpt-engineer/tree/v0.3.1",
+              "https://github.com/AntonOsika/gpt-engineer/blob/v0.3.1/gpt_engineer/applications/cli/main.py#L408-L442"
+            ],
+            "confidence": "source",
+            "notes": "Absence-based: the CLI constructs a single CliAgent, and the archived v0.3.1 source tree has no file-based custom-agent directory."
+          },
+          "local": {
+            "status": "unsupported",
+            "paths": [],
+            "sources": [
+              "https://github.com/AntonOsika/gpt-engineer/tree/v0.3.1",
+              "https://github.com/AntonOsika/gpt-engineer/blob/v0.3.1/gpt_engineer/applications/cli/main.py#L408-L442"
+            ],
+            "confidence": "source",
+            "notes": "Absence-based: the CLI constructs a single CliAgent, and the archived v0.3.1 source tree has no project agent-definition directory."
+          }
+        },
+        "agentsSkills": {
+          "global": {
+            "status": "unsupported",
+            "paths": [],
+            "sources": [
+              "https://github.com/AntonOsika/gpt-engineer/tree/v0.3.1",
+              "https://github.com/AntonOsika/gpt-engineer/blob/v0.3.1/gpt_engineer/applications/cli/main.py#L240-L325"
+            ],
+            "confidence": "source",
+            "notes": "Absence-based: the archived v0.3.1 source and documentation contain no discovery of SKILL.md directories under ~/.agents/skills."
+          },
+          "local": {
+            "status": "unsupported",
+            "paths": [],
+            "sources": [
+              "https://github.com/AntonOsika/gpt-engineer/tree/v0.3.1",
+              "https://github.com/AntonOsika/gpt-engineer/blob/v0.3.1/gpt_engineer/applications/cli/main.py#L240-L325"
+            ],
+            "confidence": "source",
+            "notes": "Absence-based: the archived v0.3.1 source and documentation contain no discovery of SKILL.md directories under .agents/skills."
+          }
+        }
+      },
+      "acp": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown",
+        "notes": "Checked 2026-11-29. No upstream ACP launch or adapter record was found; absence of evidence is not treated as unsupported."
+      },
+      "mcp": {
+        "status": "unsupported",
+        "mcpJson": "unsupported",
+        "global": {
+          "status": "unsupported",
+          "paths": [],
+          "sources": [
+            "https://github.com/AntonOsika/gpt-engineer/tree/v0.3.1",
+            "https://github.com/AntonOsika/gpt-engineer/blob/v0.3.1/gpt_engineer/applications/cli/main.py#L240-L325"
+          ],
+          "confidence": "source",
+          "notes": "Absence-based: the archived v0.3.1 source and documentation contain no MCP client configuration."
+        },
+        "local": {
+          "status": "unsupported",
+          "paths": [],
+          "sources": [
+            "https://github.com/AntonOsika/gpt-engineer/tree/v0.3.1",
+            "https://github.com/AntonOsika/gpt-engineer/blob/v0.3.1/gpt_engineer/applications/cli/main.py#L240-L325"
+          ],
+          "confidence": "source",
+          "notes": "Absence-based: the archived v0.3.1 source and documentation contain no project MCP configuration or .mcp.json support."
+        },
+        "sources": [
+          "https://github.com/AntonOsika/gpt-engineer/tree/v0.3.1",
+          "https://github.com/AntonOsika/gpt-engineer/blob/v0.3.1/gpt_engineer/applications/cli/main.py#L240-L325"
+        ],
+        "confidence": "source",
+        "notes": "Absence-based: no MCP client, MCP configuration file, or project-root .mcp.json support was found in the archived v0.3.1 source or documentation."
+      }
+    },
+    {
+      "key": "no-human",
+      "name": "No Human",
+      "version": "0.2.4",
+      "aliases": [
+        "no_human",
+        "no-human-ai/no_human"
+      ],
+      "executables": [
+        "no-human"
+      ],
+      "paths": [
+        {
+          "id": "user-config-unix",
+          "category": "config",
+          "kind": "file",
+          "template": "${HOME}/.no_human/config.yaml",
+          "platforms": [
+            "darwin",
+            "linux"
+          ]
+        },
+        {
+          "id": "user-config-win32",
+          "category": "config",
+          "kind": "file",
+          "template": "${USERPROFILE}/.no_human/config.yaml",
+          "platforms": [
+            "win32"
+          ]
+        },
+        {
+          "id": "database-unix",
+          "category": "state",
+          "kind": "file",
+          "template": "${HOME}/.no_human/no_human.db",
+          "platforms": [
+            "darwin",
+            "linux"
+          ]
+        },
+        {
+          "id": "database-win32",
+          "category": "state",
+          "kind": "file",
+          "template": "${USERPROFILE}/.no_human/no_human.db",
+          "platforms": [
+            "win32"
+          ]
+        },
+        {
+          "id": "global-verifiers-unix",
+          "category": "config",
+          "kind": "file",
+          "template": "${HOME}/.no_human/verifiers.yaml",
+          "platforms": [
+            "darwin",
+            "linux"
+          ]
+        },
+        {
+          "id": "global-verifiers-win32",
+          "category": "config",
+          "kind": "file",
+          "template": "${USERPROFILE}/.no_human/verifiers.yaml",
+          "platforms": [
+            "win32"
+          ]
+        },
+        {
+          "id": "project-verifiers",
+          "category": "project",
+          "kind": "file",
+          "template": "${CWD}/.no_human/verifiers.yaml"
+        }
+      ],
+      "env": [
+        {
+          "name": "CLAUDE_CONFIG_DIR",
+          "description": "Relocates the Claude user-skills root that no_human discovers; upstream honors it only when it names an existing directory."
+        },
+        {
+          "name": "NH_NO_UPDATE_CHECK",
+          "description": "Set to a non-empty value other than 0 to disable no-human's PyPI update check."
+        }
+      ],
+      "sources": [
+        "https://github.com/no-human-ai/no_human/blob/v0.2.4/pyproject.toml#L1-L56",
+        "https://github.com/no-human-ai/no_human/blob/v0.2.4/src/no_human/config.py#L34-L37",
+        "https://github.com/no-human-ai/no_human/blob/v0.2.4/docs/configuration.md#L59-L67",
+        "https://github.com/no-human-ai/no_human/blob/v0.2.4/docs/quickstart.md#L382-L389",
+        "https://github.com/no-human-ai/no_human/blob/v0.2.4/src/no_human/cli/verifiers_cmd.py#L76-L83",
+        "https://github.com/no-human-ai/no_human/blob/v0.2.4/docs/verification.md#L74-L77",
+        "https://github.com/no-human-ai/no_human/blob/v0.2.4/README.md#L57-L82",
+        "https://github.com/no-human-ai/no_human/blob/v0.2.4/src/no_human/updates.py#L16-L57"
+      ],
+      "installations": [
+        {
+          "method": "uv",
+          "package": "no-human",
+          "command": "uv tool install no-human",
+          "url": "https://github.com/no-human-ai/no_human/blob/v0.2.4/README.md#L57-L64",
+          "platforms": [
+            "darwin",
+            "linux",
+            "win32"
+          ],
+          "notes": "Requires Python 3.12 or newer. The wheel installs both the nh and no-human entry points; only the less ambiguous no-human executable is used for detection."
+        },
+        {
+          "method": "pipx",
+          "package": "no-human",
+          "command": "pipx install no-human",
+          "url": "https://github.com/no-human-ai/no_human/blob/v0.2.4/README.md#L57-L64",
+          "platforms": [
+            "darwin",
+            "linux",
+            "win32"
+          ],
+          "notes": "Requires Python 3.12 or newer. The wheel installs both the nh and no-human entry points; only the less ambiguous no-human executable is used for detection."
+        },
+        {
+          "method": "binary",
+          "url": "https://github.com/no-human-ai/no_human/releases/tag/v0.2.4",
+          "platforms": [
+            "darwin",
+            "linux",
+            "win32"
+          ],
+          "notes": "Desktop release assets cover macOS, Linux, and Windows. Fixed desktop install locations are not detection paths; first use still creates the config or database markers."
+        }
+      ],
+      "roots": [
+        {
+          "name": "CLAUDE_ROOT",
+          "env": "CLAUDE_CONFIG_DIR",
+          "fallback": "${HOME}/.claude"
+        }
+      ],
+      "support": {
+        "config": {
+          "global": {
+            "status": "supported",
+            "paths": [
+              {
+                "id": "user-config-unix",
+                "kind": "file",
+                "template": "${HOME}/.no_human/config.yaml",
+                "platforms": [
+                  "darwin",
+                  "linux"
+                ]
+              },
+              {
+                "id": "user-config-win32",
+                "kind": "file",
+                "template": "${USERPROFILE}/.no_human/config.yaml",
+                "platforms": [
+                  "win32"
+                ]
+              },
+              {
+                "id": "global-verifiers-unix",
+                "kind": "file",
+                "template": "${HOME}/.no_human/verifiers.yaml",
+                "platforms": [
+                  "darwin",
+                  "linux"
+                ],
+                "description": "User-wide review verifier rules."
+              },
+              {
+                "id": "global-verifiers-win32",
+                "kind": "file",
+                "template": "${USERPROFILE}/.no_human/verifiers.yaml",
+                "platforms": [
+                  "win32"
+                ],
+                "description": "User-wide review verifier rules."
+              }
+            ],
+            "sources": [
+              "https://github.com/no-human-ai/no_human/blob/v0.2.4/docs/configuration.md#L59-L67",
+              "https://github.com/no-human-ai/no_human/blob/v0.2.4/src/no_human/cli/verifiers_cmd.py#L80-L83",
+              "https://github.com/no-human-ai/no_human/blob/v0.2.4/docs/verification.md#L74-L77"
+            ],
+            "confidence": "source",
+            "notes": "config.yaml is auto-generated with defaults on first run and deep-merged over defaults. The adjacent .env file is secret material and is intentionally neither a detection nor support path."
+          },
+          "local": {
+            "status": "supported",
+            "paths": [
+              {
+                "id": "project-profile",
+                "kind": "file",
+                "template": "${CWD}/.no_human/project.yml",
+                "description": "Per-repository profile for test, lint, CI, and UI-evidence settings."
+              },
+              {
+                "id": "repo-config",
+                "kind": "file",
+                "template": "${CWD}/.no_human.yml",
+                "description": "Repository-carried untrusted hints and tightened safety rules."
+              },
+              {
+                "id": "project-verifiers",
+                "kind": "file",
+                "template": "${CWD}/.no_human/verifiers.yaml",
+                "description": "Repository-scoped review verifier rules."
+              }
+            ],
+            "sources": [
+              "https://github.com/no-human-ai/no_human/blob/v0.2.4/docs/quickstart.md#L382-L389",
+              "https://github.com/no-human-ai/no_human/blob/v0.2.4/docs/configuration.md#L923-L933",
+              "https://github.com/no-human-ai/no_human/blob/v0.2.4/docs/configuration.md#L1156-L1189",
+              "https://github.com/no-human-ai/no_human/blob/v0.2.4/docs/verification.md#L74-L77"
+            ],
+            "confidence": "official",
+            "notes": "The repository-carried .no_human.yml is untrusted input limited to routing hints, playbook hints, and additional forbidden paths; operator profiles win conflicts."
+          }
+        },
+        "skills": {
+          "global": {
+            "status": "supported",
+            "paths": [
+              {
+                "id": "claude-user-skills",
+                "kind": "dir",
+                "template": "${CLAUDE_ROOT}/skills"
+              }
+            ],
+            "sources": [
+              "https://github.com/no-human-ai/no_human/blob/v0.2.4/src/no_human/history/skills.py#L24-L45",
+              "https://github.com/no-human-ai/no_human/blob/v0.2.4/src/no_human/core/orchestrator.py#L18099-L18120"
+            ],
+            "confidence": "source",
+            "notes": "User Claude skills are relevance-filtered and copied into project .claude/skills for coder sessions. Upstream honors CLAUDE_CONFIG_DIR only when it names an existing directory; this registry root cannot express that conditional fallback exactly."
+          },
+          "local": {
+            "status": "supported",
+            "paths": [
+              {
+                "id": "project-claude-skills",
+                "kind": "dir",
+                "template": "${CWD}/.claude/skills"
+              }
+            ],
+            "sources": [
+              "https://github.com/no-human-ai/no_human/blob/v0.2.4/src/no_human/history/skills.py#L1-L5",
+              "https://github.com/no-human-ai/no_human/blob/v0.2.4/src/no_human/history/skills.py#L70-L79",
+              "https://github.com/no-human-ai/no_human/blob/v0.2.4/src/no_human/core/orchestrator.py#L4765-L4784"
+            ],
+            "confidence": "source",
+            "notes": "Project Claude skills are discovered from the task repository and delivered to the Claude backend."
+          }
+        },
+        "commands": {
+          "global": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          },
+          "local": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          }
+        },
+        "agents": {
+          "global": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          },
+          "local": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          }
+        },
+        "agentsSkills": {
+          "global": {
+            "status": "unsupported",
+            "paths": [],
+            "sources": [
+              "https://github.com/no-human-ai/no_human/blob/v0.2.4/src/no_human/history/skills.py#L1-L5",
+              "https://github.com/no-human-ai/no_human/blob/v0.2.4/src/no_human/history/skills.py#L70-L79"
+            ],
+            "confidence": "source",
+            "notes": "Skill discovery is hardwired to Claude .claude/skills locations, not the shared .agents/skills directory."
+          },
+          "local": {
+            "status": "unsupported",
+            "paths": [],
+            "sources": [
+              "https://github.com/no-human-ai/no_human/blob/v0.2.4/src/no_human/history/skills.py#L1-L5",
+              "https://github.com/no-human-ai/no_human/blob/v0.2.4/src/no_human/history/skills.py#L70-L79"
+            ],
+            "confidence": "source",
+            "notes": "Skill discovery is hardwired to Claude .claude/skills locations, not the shared .agents/skills directory."
+          }
+        }
+      },
+      "acp": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
+      },
+      "mcp": {
+        "status": "unknown",
+        "mcpJson": "unknown",
+        "global": {
+          "status": "unknown",
+          "paths": [],
+          "sources": [],
+          "confidence": "unknown"
+        },
+        "local": {
+          "status": "unknown",
+          "paths": [],
+          "sources": [],
+          "confidence": "unknown"
+        },
+        "sources": [
+          "https://github.com/no-human-ai/no_human/blob/v0.2.4/README.md#L348-L380"
+        ],
+        "confidence": "unknown",
+        "notes": "Upstream documents nh mcp-serve as an MCP server consumed by other agents. No evidence was verified for no_human acting as a configurable MCP client or reading project .mcp.json files."
+      }
+    },
+    {
+      "key": "proliferate",
+      "name": "Proliferate",
+      "version": "0.4.30",
+      "aliases": [
+        "proliferate-ai/proliferate"
+      ],
+      "executables": [],
+      "paths": [
+        {
+          "id": "production-app-root",
+          "kind": "dir",
+          "template": "${PROLIFERATE_ROOT}",
+          "category": "state"
+        },
+        {
+          "id": "production-config",
+          "kind": "file",
+          "template": "${PROLIFERATE_ROOT}/config.json",
+          "category": "config"
+        },
+        {
+          "id": "production-runtime-info",
+          "kind": "file",
+          "template": "${PROLIFERATE_ROOT}/runtime-info.json",
+          "category": "state"
+        },
+        {
+          "id": "production-logs",
+          "kind": "dir",
+          "template": "${PROLIFERATE_ROOT}/logs",
+          "category": "state"
+        },
+        {
+          "id": "production-anyharness-runtime",
+          "kind": "dir",
+          "template": "${PROLIFERATE_ANYHARNESS_ROOT}",
+          "category": "state"
+        },
+        {
+          "id": "development-app-root",
+          "kind": "dir",
+          "template": "${PROLIFERATE_DEV_ROOT}",
+          "category": "state"
+        },
+        {
+          "id": "development-config",
+          "kind": "file",
+          "template": "${PROLIFERATE_DEV_ROOT}/config.json",
+          "category": "config"
+        },
+        {
+          "id": "development-runtime-info",
+          "kind": "file",
+          "template": "${PROLIFERATE_DEV_ROOT}/runtime-info.json",
+          "category": "state"
+        },
+        {
+          "id": "development-logs",
+          "kind": "dir",
+          "template": "${PROLIFERATE_DEV_ROOT}/logs",
+          "category": "state"
+        },
+        {
+          "id": "development-anyharness-runtime",
+          "kind": "dir",
+          "template": "${PROLIFERATE_DEV_ANYHARNESS_ROOT}",
+          "category": "state"
+        }
+      ],
+      "env": [
+        {
+          "name": "PROLIFERATE_DEV",
+          "description": "Presence enables the native desktop and runtime development profile; even an empty value counts as present."
+        },
+        {
+          "name": "PROLIFERATE_DEV_HOME",
+          "description": "Overrides the development desktop application root only when PROLIFERATE_DEV is present."
+        },
+        {
+          "name": "ANYHARNESS_DEV_RUNTIME_HOME",
+          "description": "Overrides the development AnyHarness runtime root only when PROLIFERATE_DEV is present."
+        }
+      ],
+      "roots": [
+        {
+          "name": "PROLIFERATE_ROOT",
+          "fallback": "${HOME}/.proliferate"
+        },
+        {
+          "name": "PROLIFERATE_DEV_ROOT",
+          "env": "PROLIFERATE_DEV_HOME",
+          "overrideWhen": "PROLIFERATE_DEV",
+          "fallback": "${HOME}/.proliferate-local"
+        },
+        {
+          "name": "PROLIFERATE_ANYHARNESS_ROOT",
+          "fallback": "${PROLIFERATE_ROOT}/anyharness"
+        },
+        {
+          "name": "PROLIFERATE_DEV_ANYHARNESS_ROOT",
+          "env": "ANYHARNESS_DEV_RUNTIME_HOME",
+          "overrideWhen": "PROLIFERATE_DEV",
+          "fallback": "${PROLIFERATE_DEV_ROOT}/anyharness"
+        }
+      ],
+      "sources": [
+        "https://github.com/starredjaco/proliferate/blob/74e1178cf3ecfbfc3ffeb8321f82c4a9bfce620f/README.md",
+        "https://github.com/starredjaco/proliferate/blob/74e1178cf3ecfbfc3ffeb8321f82c4a9bfce620f/VERSION",
+        "https://github.com/starredjaco/proliferate/blob/74e1178cf3ecfbfc3ffeb8321f82c4a9bfce620f/apps/desktop/src-tauri/src/app_config.rs#L30-L136",
+        "https://github.com/starredjaco/proliferate/blob/74e1178cf3ecfbfc3ffeb8321f82c4a9bfce620f/anyharness/crates/anyharness-lib/src/app/config.rs#L58-L81",
+        "https://releasealert.dev/github/proliferate-ai/proliferate"
+      ],
+      "installations": [
+        {
+          "method": "binary",
+          "platforms": [
+            "darwin",
+            "win32"
+          ],
+          "url": "https://github.com/starredjaco/proliferate/blob/74e1178cf3ecfbfc3ffeb8321f82c4a9bfce620f/guides/deploying/releases.md#L97-L130",
+          "notes": "Desktop releases use desktop-v<version> tags and GitHub release artifacts. The evidenced matrix covers macOS plus an opt-in, unsigned Windows x64 beta lane that automatic release paths leave off; no Linux desktop installer is established."
+        }
+      ],
+      "acp": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
+      },
+      "mcp": {
+        "status": "unknown",
+        "mcpJson": "unknown",
+        "global": {
+          "status": "unknown",
+          "paths": [],
+          "sources": [],
+          "confidence": "unknown"
+        },
+        "local": {
+          "status": "unknown",
+          "paths": [],
+          "sources": [],
+          "confidence": "unknown"
+        },
+        "sources": [],
+        "confidence": "unknown"
+      },
+      "support": {
+        "config": {
+          "global": {
+            "status": "supported",
+            "paths": [
+              {
+                "id": "production-config",
+                "kind": "file",
+                "template": "${PROLIFERATE_ROOT}/config.json"
+              },
+              {
+                "id": "development-config",
+                "kind": "file",
+                "template": "${PROLIFERATE_DEV_ROOT}/config.json"
+              }
+            ],
+            "sources": [
+              "https://github.com/starredjaco/proliferate/blob/74e1178cf3ecfbfc3ffeb8321f82c4a9bfce620f/apps/desktop/src-tauri/src/app_config.rs#L30-L96"
+            ],
+            "confidence": "source",
+            "notes": "The production config lives under .proliferate. The development config lives under .proliferate-local by default; PROLIFERATE_DEV_HOME relocates it only while PROLIFERATE_DEV is present."
+          },
+          "local": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          }
+        },
+        "skills": {
+          "global": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          },
+          "local": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          }
+        },
+        "commands": {
+          "global": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          },
+          "local": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          }
+        },
+        "agents": {
+          "global": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          },
+          "local": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          }
+        },
+        "agentsSkills": {
+          "global": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          },
+          "local": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          }
+        }
+      }
+    },
+    {
+      "key": "yylo",
+      "name": "YYLO",
+      "version": "0.2.16",
+      "aliases": [
+        "yy",
+        "@yylo/cli",
+        "yylo-dev/yylo"
+      ],
+      "executables": [
+        "yylo",
+        "yy"
+      ],
+      "paths": [
+        {
+          "id": "project-config",
+          "category": "project",
+          "kind": "file",
+          "template": "${CWD}/.juno_task/config.json"
+        }
+      ],
+      "env": [],
+      "sources": [
+        "https://github.com/yylo-dev/yylo/blob/v0.2.16/package.json#L35-L40",
+        "https://github.com/yylo-dev/yylo/blob/v0.2.16/README.md#L24-L39",
+        "https://github.com/yylo-dev/yylo/blob/v0.2.16/README.md#L249-L259",
+        "https://github.com/yylo-dev/yylo/blob/v0.2.16/README.md#L277-L299",
+        "https://github.com/yylo-dev/yylo/blob/v0.2.16/src/core/config.ts#L524-L527",
+        "https://github.com/yylo-dev/yylo/blob/v0.2.16/src/core/config.ts#L877-L885"
+      ],
+      "installations": [
+        {
+          "method": "npm",
+          "package": "@yylo/cli",
+          "command": "npm install --global '@yylo/cli@latest'",
+          "url": "https://github.com/yylo-dev/yylo/blob/v0.2.16/README.md#L24-L39",
+          "notes": "Requires Node.js 20.10 or newer, npm, and Git."
+        }
+      ],
+      "support": {
+        "config": {
+          "global": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          },
+          "local": {
+            "status": "supported",
+            "paths": [
+              {
+                "id": "project-config",
+                "kind": "file",
+                "template": "${CWD}/.juno_task/config.json"
+              }
+            ],
+            "sources": [
+              "https://github.com/yylo-dev/yylo/blob/v0.2.16/src/core/config.ts#L524-L527",
+              "https://github.com/yylo-dev/yylo/blob/v0.2.16/src/core/config.ts#L877-L885",
+              "https://github.com/yylo-dev/yylo/blob/v0.2.16/README.md#L249-L259"
+            ],
+            "confidence": "source"
+          }
+        },
+        "skills": {
+          "global": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          },
+          "local": {
+            "status": "supported",
+            "paths": [
+              {
+                "id": "project-agents-skills",
+                "kind": "dir",
+                "template": "${CWD}/.agents/skills"
+              },
+              {
+                "id": "project-claude-skills",
+                "kind": "dir",
+                "template": "${CWD}/.claude/skills"
+              },
+              {
+                "id": "project-pi-skills",
+                "kind": "dir",
+                "template": "${CWD}/.pi/skills"
+              }
+            ],
+            "sources": [
+              "https://github.com/yylo-dev/yylo/blob/v0.2.16/README.md#L95-L110",
+              "https://github.com/yylo-dev/yylo/blob/v0.2.16/src/cli/commands/skills.ts#L19-L25",
+              "https://github.com/yylo-dev/yylo/blob/v0.2.16/src/utils/skill-installer.ts#L85-L89"
+            ],
+            "confidence": "official",
+            "notes": "YYLO installs canonical skills into shared host-agent skill directories; those shared directories are not detection markers."
+          }
+        },
+        "commands": {
+          "global": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          },
+          "local": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          }
+        },
+        "agents": {
+          "global": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          },
+          "local": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          }
+        },
+        "agentsSkills": {
+          "global": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          },
+          "local": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown",
+            "notes": "YYLO installs skills into .agents/skills for host agents, but that does not prove YYLO itself discovers shared Agent Skills by default."
+          }
+        }
+      },
+      "acp": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
+      },
+      "mcp": {
+        "status": "unsupported",
+        "mcpJson": "unsupported",
+        "global": {
+          "status": "unsupported",
+          "paths": [],
+          "sources": [
+            "https://github.com/yylo-dev/yylo/blob/v0.2.16/src/types/index.ts#L5-L10",
+            "https://github.com/yylo-dev/yylo/blob/v0.2.16/src/core/errors.ts#L1-L10"
+          ],
+          "confidence": "source"
+        },
+        "local": {
+          "status": "unsupported",
+          "paths": [],
+          "sources": [
+            "https://github.com/yylo-dev/yylo/blob/v0.2.16/src/types/index.ts#L5-L10",
+            "https://github.com/yylo-dev/yylo/blob/v0.2.16/src/core/errors.ts#L1-L10"
+          ],
+          "confidence": "source"
+        },
+        "sources": [
+          "https://github.com/yylo-dev/yylo/blob/v0.2.16/src/types/index.ts#L5-L10",
+          "https://github.com/yylo-dev/yylo/blob/v0.2.16/src/core/config.ts#L91-L95",
+          "https://github.com/yylo-dev/yylo/blob/v0.2.16/src/core/errors.ts#L1-L10",
+          "https://github.com/yylo-dev/yylo/blob/v0.2.16/src/core/errors.ts#L1203-L1208"
+        ],
+        "confidence": "source",
+        "notes": "The current backend type and schema accept only shell, and upstream error-compatibility comments say the MCP system has been removed. Legacy mcpTimeout/mcpRetries/mcpServerPath/mcpServerName keys are vestigial compatibility settings, not MCP server configuration."
+      }
+    },
+    {
+      "key": "ailice",
+      "name": "AIlice",
+      "version": "0.4.0",
+      "aliases": [
+        "myshell-ai/ailice"
+      ],
+      "executables": [
+        "ailice",
+        "ailice_main",
+        "ailice_web",
+        "ailice_turbo",
+        "ailice_mcp_wrapper"
+      ],
+      "paths": [
+        {
+          "id": "linux-config",
+          "category": "config",
+          "kind": "file",
+          "template": "${XDG_CONFIG_HOME}/ailice/config.json",
+          "platforms": [
+            "linux"
+          ]
+        },
+        {
+          "id": "linux-state",
+          "category": "state",
+          "kind": "dir",
+          "template": "${XDG_DATA_HOME}/ailice",
+          "platforms": [
+            "linux"
+          ]
+        },
+        {
+          "id": "macos-config",
+          "category": "config",
+          "kind": "file",
+          "template": "${HOME}/Library/Application Support/ailice/config.json",
+          "platforms": [
+            "darwin"
+          ]
+        },
+        {
+          "id": "macos-state",
+          "category": "state",
+          "kind": "dir",
+          "template": "${HOME}/Library/Application Support/ailice",
+          "platforms": [
+            "darwin"
+          ]
+        },
+        {
+          "id": "windows-config",
+          "category": "config",
+          "kind": "file",
+          "template": "${AILICE_WINDOWS_LOCAL_APPDATA}/Steven Lu/ailice/config.json",
+          "platforms": [
+            "win32"
+          ]
+        },
+        {
+          "id": "windows-state",
+          "category": "state",
+          "kind": "dir",
+          "template": "${AILICE_WINDOWS_LOCAL_APPDATA}/Steven Lu/ailice",
+          "platforms": [
+            "win32"
+          ]
+        }
+      ],
+      "env": [
+        {
+          "name": "XDG_CONFIG_HOME",
+          "description": "On Linux, redirects the appdirs config parent used for ailice/config.json."
+        },
+        {
+          "name": "XDG_DATA_HOME",
+          "description": "On Linux, redirects the appdirs data parent used for AIlice conversation state."
+        },
+        {
+          "name": "LOCALAPPDATA",
+          "description": "On Windows, provides the local application-data parent. If unset, detection falls back to USERPROFILE/AppData/Local."
+        }
+      ],
+      "roots": [
+        {
+          "name": "AILICE_WINDOWS_LOCAL_APPDATA",
+          "env": "LOCALAPPDATA",
+          "fallback": "${USERPROFILE}/AppData/Local"
+        }
+      ],
+      "sources": [
+        "https://github.com/myshell-ai/AIlice/blob/63a22105cdf8c0d297af332010f46e4153bbc1ec/pyproject.toml#L1-L3",
+        "https://github.com/myshell-ai/AIlice/blob/63a22105cdf8c0d297af332010f46e4153bbc1ec/pyproject.toml#L16",
+        "https://github.com/myshell-ai/AIlice/blob/63a22105cdf8c0d297af332010f46e4153bbc1ec/pyproject.toml#L58-L63",
+        "https://github.com/myshell-ai/AIlice/blob/63a22105cdf8c0d297af332010f46e4153bbc1ec/ailice/app/app.py#L26",
+        "https://github.com/myshell-ai/AIlice/blob/63a22105cdf8c0d297af332010f46e4153bbc1ec/ailice/app/app.py#L41-L51",
+        "https://github.com/myshell-ai/AIlice/blob/63a22105cdf8c0d297af332010f46e4153bbc1ec/ailice/AIliceMain.py#L128",
+        "https://github.com/myshell-ai/AIlice/blob/63a22105cdf8c0d297af332010f46e4153bbc1ec/ailice/ui/app.py#L158",
+        "https://github.com/myshell-ai/AIlice/blob/63a22105cdf8c0d297af332010f46e4153bbc1ec/ailice/common/AConfig.py#L15",
+        "https://github.com/myshell-ai/AIlice/blob/63a22105cdf8c0d297af332010f46e4153bbc1ec/ailice/common/AConfig.py#L197-L218",
+        "https://github.com/myshell-ai/AIlice/blob/63a22105cdf8c0d297af332010f46e4153bbc1ec/README.md#L229-L245",
+        "https://github.com/myshell-ai/AIlice/blob/63a22105cdf8c0d297af332010f46e4153bbc1ec/README.md#L341-L380",
+        "https://github.com/ActiveState/appdirs/blob/1.4.4/appdirs.py#L65-L96",
+        "https://github.com/ActiveState/appdirs/blob/1.4.4/appdirs.py#L165-L199"
+      ],
+      "installations": [
+        {
+          "method": "manual",
+          "command": "git clone https://github.com/myshell-ai/AIlice.git && cd AIlice && pip install -e .",
+          "url": "https://github.com/myshell-ai/AIlice/blob/63a22105cdf8c0d297af332010f46e4153bbc1ec/README.md#L237-L245",
+          "notes": "Documented editable source installation. The source version is 0.4.0, but PyPI has no ailice release and the only GitHub release is the stale v0.2.0-alpha."
+        },
+        {
+          "method": "manual",
+          "command": "git clone https://github.com/myshell-ai/AIlice.git && cd AIlice && docker build -t ailice . && docker run -it -p 127.0.0.1:5000:5000 --name ailice ailice --expose=1 --contextWindowRatio=0.2",
+          "url": "https://github.com/myshell-ai/AIlice/blob/63a22105cdf8c0d297af332010f46e4153bbc1ec/README.md#L105-L121",
+          "notes": "Documented Docker sandbox route. This installs and runs AIlice only inside the container, so it leaves no host executables or appdirs paths for harness-detect to find. Upstream recommends Docker or WSL for Windows users because native Windows command execution is less mature."
+        }
+      ],
+      "acp": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
+      },
+      "mcp": {
+        "status": "supported",
+        "mcpJson": "unsupported",
+        "global": {
+          "status": "supported",
+          "paths": [],
+          "sources": [
+            "https://github.com/myshell-ai/AIlice/blob/63a22105cdf8c0d297af332010f46e4153bbc1ec/README.md#L341-L380",
+            "https://github.com/myshell-ai/AIlice/blob/63a22105cdf8c0d297af332010f46e4153bbc1ec/pyproject.toml#L58-L63"
+          ],
+          "confidence": "official",
+          "notes": "MCP servers are manually configured as services in the user config.json: cmd invokes ailice_mcp_wrapper with a user-selected unique --addr and addr must match it. The generic translator cannot allocate those addresses or represent the wrapper command rewrite, so no file translation target is modeled."
+        },
+        "local": {
+          "status": "unknown",
+          "paths": [],
+          "sources": [],
+          "confidence": "unknown"
+        },
+        "sources": [
+          "https://github.com/myshell-ai/AIlice/blob/63a22105cdf8c0d297af332010f46e4153bbc1ec/README.md#L341-L380",
+          "https://github.com/myshell-ai/AIlice/blob/63a22105cdf8c0d297af332010f46e4153bbc1ec/pyproject.toml#L58-L63"
+        ],
+        "confidence": "official",
+        "notes": "AIlice supports stdio and SSE MCP servers through manual ailice_mcp_wrapper service entries under services in config.json. It does not read project-root .mcp.json, and automatic translation is not modeled because each wrapper needs a unique user-selected address/port."
+      },
+      "support": {
+        "config": {
+          "global": {
+            "status": "supported",
+            "paths": [
+              {
+                "id": "linux-config",
+                "kind": "file",
+                "template": "${XDG_CONFIG_HOME}/ailice/config.json",
+                "platforms": [
+                  "linux"
+                ]
+              },
+              {
+                "id": "macos-config",
+                "kind": "file",
+                "template": "${HOME}/Library/Application Support/ailice/config.json",
+                "platforms": [
+                  "darwin"
+                ]
+              },
+              {
+                "id": "windows-config",
+                "kind": "file",
+                "template": "${AILICE_WINDOWS_LOCAL_APPDATA}/Steven Lu/ailice/config.json",
+                "platforms": [
+                  "win32"
+                ]
+              }
+            ],
+            "sources": [
+              "https://github.com/myshell-ai/AIlice/blob/63a22105cdf8c0d297af332010f46e4153bbc1ec/ailice/app/app.py#L26",
+              "https://github.com/myshell-ai/AIlice/blob/63a22105cdf8c0d297af332010f46e4153bbc1ec/ailice/AIliceMain.py#L128",
+              "https://github.com/myshell-ai/AIlice/blob/63a22105cdf8c0d297af332010f46e4153bbc1ec/ailice/ui/app.py#L158",
+              "https://github.com/myshell-ai/AIlice/blob/63a22105cdf8c0d297af332010f46e4153bbc1ec/ailice/common/AConfig.py#L197-L218",
+              "https://github.com/ActiveState/appdirs/blob/1.4.4/appdirs.py#L65-L96",
+              "https://github.com/ActiveState/appdirs/blob/1.4.4/appdirs.py#L165-L199"
+            ],
+            "confidence": "source",
+            "notes": "Startup initializes and writes this user-level config.json. It can contain provider API keys or other secrets; detection checks only path existence and type, never file contents."
+          },
+          "local": {
+            "status": "unsupported",
+            "paths": [],
+            "sources": [
+              "https://github.com/myshell-ai/AIlice/blob/63a22105cdf8c0d297af332010f46e4153bbc1ec/ailice/app/app.py#L26",
+              "https://github.com/myshell-ai/AIlice/blob/63a22105cdf8c0d297af332010f46e4153bbc1ec/ailice/app/app.py#L41-L51",
+              "https://github.com/myshell-ai/AIlice/blob/63a22105cdf8c0d297af332010f46e4153bbc1ec/ailice/AIliceMain.py#L128",
+              "https://github.com/myshell-ai/AIlice/blob/63a22105cdf8c0d297af332010f46e4153bbc1ec/ailice/ui/app.py#L158"
+            ],
+            "confidence": "source",
+            "notes": "The entrypoints initialize the appdirs user config path at startup; no project-local config file is documented or read."
+          }
+        },
+        "skills": {
+          "global": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          },
+          "local": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          }
+        },
+        "commands": {
+          "global": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          },
+          "local": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          }
+        },
+        "agents": {
+          "global": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          },
+          "local": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          }
+        },
+        "agentsSkills": {
+          "global": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          },
+          "local": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          }
+        }
+      }
+    },
+    {
+      "key": "claw-code-agent",
+      "name": "Claw Code Agent",
+      "version": "0.1.0",
+      "aliases": [
+        "harnesslab/claw-code-agent"
+      ],
+      "executables": [
+        "claw-code-agent",
+        "claw-code-gui"
+      ],
+      "paths": [
+        {
+          "id": "project-claw-config",
+          "category": "project",
+          "kind": "file",
+          "template": "${CWD}/.claw-config.json"
+        },
+        {
+          "id": "project-policy-manifest",
+          "category": "project",
+          "kind": "file",
+          "template": "${CWD}/.claw-policy.json"
+        },
+        {
+          "id": "project-mcp-manifest",
+          "category": "project",
+          "kind": "file",
+          "template": "${CWD}/.claw-mcp.json"
+        },
+        {
+          "id": "project-workflows-manifest",
+          "category": "project",
+          "kind": "file",
+          "template": "${CWD}/.claw-workflows.json"
+        },
+        {
+          "id": "project-search-manifest",
+          "category": "project",
+          "kind": "file",
+          "template": "${CWD}/.claw-search.json"
+        },
+        {
+          "id": "project-remote-manifest",
+          "category": "project",
+          "kind": "file",
+          "template": "${CWD}/.claw-remote.json"
+        },
+        {
+          "id": "project-plugin-manifest",
+          "category": "project",
+          "kind": "file",
+          "template": "${CWD}/.claw-plugin/plugin.json"
+        }
+      ],
+      "env": [
+        {
+          "name": "OPENAI_BASE_URL",
+          "description": "OpenAI-compatible backend endpoint used at runtime. It does not affect detection."
+        },
+        {
+          "name": "OPENAI_API_KEY",
+          "description": "API key or local token sent to the configured OpenAI-compatible backend. It does not affect detection."
+        },
+        {
+          "name": "OPENAI_MODEL",
+          "description": "Model name requested from the configured OpenAI-compatible backend. It does not affect detection."
+        }
+      ],
+      "sources": [
+        "https://github.com/HarnessLab/claw-code-agent/blob/167571da895b2a1a9e36ecfae2876984cef65e0d/pyproject.toml#L7",
+        "https://github.com/HarnessLab/claw-code-agent/blob/167571da895b2a1a9e36ecfae2876984cef65e0d/pyproject.toml#L46-L47",
+        "https://github.com/HarnessLab/claw-code-agent/blob/167571da895b2a1a9e36ecfae2876984cef65e0d/TESTING_GUIDE.md#L46-L72",
+        "https://github.com/HarnessLab/claw-code-agent/blob/167571da895b2a1a9e36ecfae2876984cef65e0d/TESTING_GUIDE.md#L103-L109",
+        "https://github.com/HarnessLab/claw-code-agent/blob/167571da895b2a1a9e36ecfae2876984cef65e0d/src/config_runtime.py#L10-L16",
+        "https://github.com/HarnessLab/claw-code-agent/blob/167571da895b2a1a9e36ecfae2876984cef65e0d/src/hook_policy.py#L160-L187",
+        "https://github.com/HarnessLab/claw-code-agent/blob/167571da895b2a1a9e36ecfae2876984cef65e0d/src/mcp_runtime.py#L372-L386",
+        "https://github.com/HarnessLab/claw-code-agent/blob/167571da895b2a1a9e36ecfae2876984cef65e0d/src/workflow_runtime.py#L11-L12",
+        "https://github.com/HarnessLab/claw-code-agent/blob/167571da895b2a1a9e36ecfae2876984cef65e0d/src/search_runtime.py#L13-L16",
+        "https://github.com/HarnessLab/claw-code-agent/blob/167571da895b2a1a9e36ecfae2876984cef65e0d/src/remote_runtime.py#L411-L439",
+        "https://github.com/HarnessLab/claw-code-agent/blob/167571da895b2a1a9e36ecfae2876984cef65e0d/src/plugin_runtime.py#L393-L402"
+      ],
+      "installations": [
+        {
+          "method": "pip",
+          "package": "claw-code-agent",
+          "command": "pip install -e .",
+          "url": "https://github.com/HarnessLab/claw-code-agent/blob/167571da895b2a1a9e36ecfae2876984cef65e0d/TESTING_GUIDE.md#L103-L109",
+          "notes": "Editable install from a source checkout. Requires Python 3.10 or newer; no published PyPI package was verified."
+        }
+      ],
+      "acp": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
+      },
+      "mcp": {
+        "status": "supported",
+        "mcpJson": "supported",
+        "global": {
+          "status": "unsupported",
+          "paths": [],
+          "sources": [
+            "https://github.com/HarnessLab/claw-code-agent/blob/167571da895b2a1a9e36ecfae2876984cef65e0d/src/mcp_runtime.py#L57-L72",
+            "https://github.com/HarnessLab/claw-code-agent/blob/167571da895b2a1a9e36ecfae2876984cef65e0d/src/mcp_runtime.py#L372-L386"
+          ],
+          "confidence": "source",
+          "notes": "Discovery is based on the workspace, its ancestors, and explicitly supplied additional working directories; no user-global MCP config file is discovered."
+        },
+        "local": {
+          "status": "supported",
+          "paths": [
+            {
+              "id": "project-claw-mcp",
+              "kind": "file",
+              "template": "${CWD}/.claw-mcp.json"
+            },
+            {
+              "id": "project-dot-mcp",
+              "kind": "file",
+              "template": "${CWD}/.mcp.json"
+            },
+            {
+              "id": "project-codex-mcp",
+              "kind": "file",
+              "template": "${CWD}/.codex-mcp.json"
+            },
+            {
+              "id": "project-mcp-json",
+              "kind": "file",
+              "template": "${CWD}/mcp.json"
+            }
+          ],
+          "format": "json",
+          "keyPath": [
+            "mcpServers"
+          ],
+          "sources": [
+            "https://github.com/HarnessLab/claw-code-agent/blob/167571da895b2a1a9e36ecfae2876984cef65e0d/src/mcp_runtime.py#L372-L386",
+            "https://github.com/HarnessLab/claw-code-agent/blob/167571da895b2a1a9e36ecfae2876984cef65e0d/src/mcp_runtime.py#L409-L437",
+            "https://github.com/HarnessLab/claw-code-agent/blob/167571da895b2a1a9e36ecfae2876984cef65e0d/TESTING_GUIDE.md#L547-L574"
+          ],
+          "confidence": "source",
+          "notes": "The runtime also walks ancestor directories and additional working directories; these paths are the project-local forms anchored at the caller's workspace."
+        },
+        "serverFormat": {
+          "container": "map",
+          "stdio": {
+            "command": "command",
+            "args": "args",
+            "env": "env"
+          }
+        },
+        "sources": [
+          "https://github.com/HarnessLab/claw-code-agent/blob/167571da895b2a1a9e36ecfae2876984cef65e0d/src/mcp_runtime.py#L409-L437",
+          "https://github.com/HarnessLab/claw-code-agent/blob/167571da895b2a1a9e36ecfae2876984cef65e0d/src/mcp_runtime.py#L447-L487",
+          "https://github.com/HarnessLab/claw-code-agent/blob/167571da895b2a1a9e36ecfae2876984cef65e0d/TESTING_GUIDE.md#L547-L574"
+        ],
+        "confidence": "source",
+        "notes": "Upstream also accepts a top-level servers array, but translation emits the representable mcpServers map. Stdio is the default transport and non-stdio entries are dropped upstream, so no remote transports are modeled."
+      },
+      "support": {
+        "config": {
+          "global": {
+            "status": "unsupported",
+            "paths": [],
+            "sources": [
+              "https://github.com/HarnessLab/claw-code-agent/blob/167571da895b2a1a9e36ecfae2876984cef65e0d/src/config_runtime.py#L43-L58",
+              "https://github.com/HarnessLab/claw-code-agent/blob/167571da895b2a1a9e36ecfae2876984cef65e0d/src/config_runtime.py#L197-L203"
+            ],
+            "confidence": "source",
+            "notes": "ConfigRuntime discovers configuration only from the selected workspace; no home-directory or user-global config file is read."
+          },
+          "local": {
+            "status": "supported",
+            "paths": [
+              {
+                "id": "project-claude-settings",
+                "kind": "file",
+                "template": "${CWD}/.claude/settings.json"
+              },
+              {
+                "id": "project-claude-local-settings",
+                "kind": "file",
+                "template": "${CWD}/.claude/settings.local.json"
+              },
+              {
+                "id": "project-legacy-claw-config",
+                "kind": "file",
+                "template": "${CWD}/.claw-config.json"
+              },
+              {
+                "id": "project-legacy-codex-config",
+                "kind": "file",
+                "template": "${CWD}/.codex-config.json"
+              }
+            ],
+            "sources": [
+              "https://github.com/HarnessLab/claw-code-agent/blob/167571da895b2a1a9e36ecfae2876984cef65e0d/src/config_runtime.py#L10-L16",
+              "https://github.com/HarnessLab/claw-code-agent/blob/167571da895b2a1a9e36ecfae2876984cef65e0d/src/config_runtime.py#L197-L203"
+            ],
+            "confidence": "source",
+            "notes": "The .claude settings files and .codex-config.json are shared compatibility inputs, so they are intentionally support metadata rather than detection evidence."
+          }
+        },
+        "skills": {
+          "global": {
+            "status": "unsupported",
+            "paths": [],
+            "sources": [
+              "https://github.com/HarnessLab/claw-code-agent/blob/167571da895b2a1a9e36ecfae2876984cef65e0d/src/bundled_skills.py#L1-L10"
+            ],
+            "confidence": "source",
+            "notes": "Verified skills are bundled in code. No user-global, file-based skill directory is implemented in the inspected source."
+          },
+          "local": {
+            "status": "unsupported",
+            "paths": [],
+            "sources": [
+              "https://github.com/HarnessLab/claw-code-agent/blob/167571da895b2a1a9e36ecfae2876984cef65e0d/src/bundled_skills.py#L1-L10"
+            ],
+            "confidence": "source",
+            "notes": "Verified skills are bundled in code. No project-local, file-based skill directory is implemented in the inspected source."
+          }
+        },
+        "commands": {
+          "global": {
+            "status": "unsupported",
+            "paths": [],
+            "sources": [
+              "https://github.com/HarnessLab/claw-code-agent/blob/167571da895b2a1a9e36ecfae2876984cef65e0d/src/commands.py#L10-L41",
+              "https://github.com/HarnessLab/claw-code-agent/blob/167571da895b2a1a9e36ecfae2876984cef65e0d/src/commands.py#L60-L66",
+              "https://github.com/HarnessLab/claw-code-agent/blob/167571da895b2a1a9e36ecfae2876984cef65e0d/src/plugin_runtime.py#L416-L456"
+            ],
+            "confidence": "source",
+            "notes": "Slash commands come from the packaged command inventory. Plugin manifests can declare hooks, tool aliases, and virtual tools, but no user-global file-based command directory is verified."
+          },
+          "local": {
+            "status": "unsupported",
+            "paths": [],
+            "sources": [
+              "https://github.com/HarnessLab/claw-code-agent/blob/167571da895b2a1a9e36ecfae2876984cef65e0d/src/commands.py#L10-L41",
+              "https://github.com/HarnessLab/claw-code-agent/blob/167571da895b2a1a9e36ecfae2876984cef65e0d/src/commands.py#L60-L66",
+              "https://github.com/HarnessLab/claw-code-agent/blob/167571da895b2a1a9e36ecfae2876984cef65e0d/src/plugin_runtime.py#L416-L456"
+            ],
+            "confidence": "source",
+            "notes": "Slash commands come from the packaged command inventory. Plugin manifests can declare hooks, tool aliases, and virtual tools, but no project-local file-based command directory is verified."
+          }
+        },
+        "agents": {
+          "global": {
+            "status": "supported",
+            "paths": [
+              {
+                "id": "user-claude-agents",
+                "kind": "dir",
+                "template": "${HOME}/.claude/agents"
+              }
+            ],
+            "sources": [
+              "https://github.com/HarnessLab/claw-code-agent/blob/167571da895b2a1a9e36ecfae2876984cef65e0d/src/agent_registry.py#L13",
+              "https://github.com/HarnessLab/claw-code-agent/blob/167571da895b2a1a9e36ecfae2876984cef65e0d/src/agent_registry.py#L79-L83"
+            ],
+            "confidence": "source",
+            "notes": "Markdown agent definitions are loaded from the user .claude/agents directory."
+          },
+          "local": {
+            "status": "supported",
+            "paths": [
+              {
+                "id": "project-claude-agents",
+                "kind": "dir",
+                "template": "${CWD}/.claude/agents"
+              }
+            ],
+            "sources": [
+              "https://github.com/HarnessLab/claw-code-agent/blob/167571da895b2a1a9e36ecfae2876984cef65e0d/src/agent_registry.py#L13",
+              "https://github.com/HarnessLab/claw-code-agent/blob/167571da895b2a1a9e36ecfae2876984cef65e0d/src/agent_registry.py#L79-L83"
+            ],
+            "confidence": "source",
+            "notes": "Markdown agent definitions are loaded from the workspace .claude/agents directory; project agents override user agents."
+          }
+        },
+        "agentsSkills": {
+          "global": {
+            "status": "unsupported",
+            "paths": [],
+            "sources": [
+              "https://github.com/HarnessLab/claw-code-agent/blob/167571da895b2a1a9e36ecfae2876984cef65e0d/src/agent_registry.py#L13",
+              "https://github.com/HarnessLab/claw-code-agent/blob/167571da895b2a1a9e36ecfae2876984cef65e0d/src/agent_registry.py#L79-L83",
+              "https://github.com/HarnessLab/claw-code-agent/blob/167571da895b2a1a9e36ecfae2876984cef65e0d/src/bundled_skills.py#L1-L10"
+            ],
+            "confidence": "source",
+            "notes": "The verified file-based extensibility surface is .claude/agents, while skills are bundled in code; no discovery of the shared .agents/skills directory appears in the inspected source."
+          },
+          "local": {
+            "status": "unsupported",
+            "paths": [],
+            "sources": [
+              "https://github.com/HarnessLab/claw-code-agent/blob/167571da895b2a1a9e36ecfae2876984cef65e0d/src/agent_registry.py#L13",
+              "https://github.com/HarnessLab/claw-code-agent/blob/167571da895b2a1a9e36ecfae2876984cef65e0d/src/agent_registry.py#L79-L83",
+              "https://github.com/HarnessLab/claw-code-agent/blob/167571da895b2a1a9e36ecfae2876984cef65e0d/src/bundled_skills.py#L1-L10"
+            ],
+            "confidence": "source",
+            "notes": "The verified file-based extensibility surface is .claude/agents, while skills are bundled in code; no discovery of the shared .agents/skills directory appears in the inspected source."
+          }
+        }
+      }
+    },
+    {
+      "key": "babyagi",
+      "name": "BabyAGI",
+      "version": "0.1.4",
+      "aliases": [
+        "yoheinakajima/babyagi"
+      ],
+      "executables": [],
+      "paths": [
+        {
+          "id": "functionz-local-db-source",
+          "category": "install",
+          "kind": "file",
+          "template": "${CWD}/babyagi/functionz/db/local_db.py"
+        },
+        {
+          "id": "functionz-database",
+          "category": "state",
+          "kind": "file",
+          "template": "${CWD}/funztionz.db"
+        }
+      ],
+      "env": [],
+      "sources": [
+        "https://github.com/yoheinakajima/babyagi/blob/fa8930ebe72a82e5ad57b356e7cbec96290e5bb2/README.md",
+        "https://github.com/yoheinakajima/babyagi/blob/fa8930ebe72a82e5ad57b356e7cbec96290e5bb2/babyagi/functionz/db/local_db.py",
+        "https://pypi.org/project/babyagi/0.1.4/",
+        "https://files.pythonhosted.org/packages/b7/4b/1c1ee1561130e6b3fb5e97f08704543959d7d0c55ca1c3bd2ad51bc10dc4/babyagi-0.1.4-py3-none-any.whl"
+      ],
+      "installations": [
+        {
+          "method": "pip",
+          "package": "babyagi",
+          "command": "pip install babyagi",
+          "url": "https://github.com/yoheinakajima/babyagi/blob/fa8930ebe72a82e5ad57b356e7cbec96290e5bb2/README.md",
+          "notes": "Verified against PyPI babyagi 0.1.4. The 0.1.4 wheel declares the console script babyagi = babyagi.main:main but omits babyagi/main.py, so the generated shim is broken and executables intentionally remains empty."
+        }
+      ],
+      "support": {
+        "config": {
+          "global": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          },
+          "local": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          }
+        },
+        "skills": {
+          "global": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          },
+          "local": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          }
+        },
+        "commands": {
+          "global": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          },
+          "local": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          }
+        },
+        "agents": {
+          "global": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          },
+          "local": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          }
+        },
+        "agentsSkills": {
+          "global": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          },
+          "local": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          }
+        }
+      },
+      "acp": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
+      },
+      "mcp": {
+        "status": "unknown",
+        "mcpJson": "unknown",
+        "global": {
+          "status": "unknown",
+          "paths": [],
+          "sources": [],
+          "confidence": "unknown"
+        },
+        "local": {
+          "status": "unknown",
+          "paths": [],
+          "sources": [],
+          "confidence": "unknown"
+        },
+        "sources": [],
+        "confidence": "unknown"
+      }
+    },
+    {
+      "key": "babyagi-archive",
+      "name": "BabyAGI Archive",
+      "version": "unknown",
+      "aliases": [
+        "yoheinakajima/babyagi_archive"
+      ],
+      "executables": [],
+      "paths": [
+        {
+          "id": "task-loop-script",
+          "category": "install",
+          "kind": "file",
+          "template": "${CWD}/babyagi.py"
+        }
+      ],
+      "env": [
+        {
+          "name": "OBJECTIVE",
+          "description": "Sets the objective the archived task-loop agent plans tasks around."
+        },
+        {
+          "name": "INITIAL_TASK",
+          "description": "Sets the initial task; FIRST_TASK is a legacy fallback."
+        },
+        {
+          "name": "RESULTS_STORE_NAME",
+          "description": "Names the results store collection; TABLE_NAME is a legacy fallback."
+        },
+        {
+          "name": "INSTANCE_NAME",
+          "description": "Names the archived BabyAGI instance; BABY_NAME is a legacy fallback."
+        }
+      ],
+      "sources": [
+        "https://github.com/yoheinakajima/babyagi_archive/blob/e8726e3f83b81e51bdbfebf6df6ab034d52e58ec/README.md",
+        "https://github.com/yoheinakajima/babyagi_archive/blob/e8726e3f83b81e51bdbfebf6df6ab034d52e58ec/babyagi.py",
+        "https://github.com/yoheinakajima/babyagi_archive/blob/e8726e3f83b81e51bdbfebf6df6ab034d52e58ec/.env.example"
+      ],
+      "installations": [
+        {
+          "method": "manual",
+          "command": "git clone https://github.com/yoheinakajima/babyagi_archive.git && cd babyagi_archive && pip install -r requirements.txt && cp .env.example .env",
+          "url": "https://github.com/yoheinakajima/babyagi_archive/blob/e8726e3f83b81e51bdbfebf6df6ab034d52e58ec/README.md",
+          "notes": "Edit .env with the objective, initial task, results-store name, instance name, and model credentials, then run python babyagi.py. The archived upstream publishes no release."
+        }
+      ],
+      "support": {
+        "config": {
+          "global": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          },
+          "local": {
+            "status": "supported",
+            "paths": [
+              {
+                "id": "env-file",
+                "kind": "file",
+                "template": "${CWD}/.env",
+                "description": "Checkout-local environment file loaded by the archived task-loop script."
+              }
+            ],
+            "sources": [
+              "https://github.com/yoheinakajima/babyagi_archive/blob/e8726e3f83b81e51bdbfebf6df6ab034d52e58ec/babyagi.py",
+              "https://github.com/yoheinakajima/babyagi_archive/blob/e8726e3f83b81e51bdbfebf6df6ab034d52e58ec/.env.example"
+            ],
+            "confidence": "source",
+            "notes": "Descriptive configuration metadata only: .env is a generic filename shared by many tools and is deliberately not detection evidence."
+          }
+        },
+        "skills": {
+          "global": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          },
+          "local": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          }
+        },
+        "commands": {
+          "global": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          },
+          "local": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          }
+        },
+        "agents": {
+          "global": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          },
+          "local": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          }
+        },
+        "agentsSkills": {
+          "global": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          },
+          "local": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          }
+        }
+      },
+      "acp": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
+      },
+      "mcp": {
+        "status": "unknown",
+        "mcpJson": "unknown",
+        "global": {
+          "status": "unknown",
+          "paths": [],
+          "sources": [],
+          "confidence": "unknown"
+        },
+        "local": {
+          "status": "unknown",
+          "paths": [],
+          "sources": [],
+          "confidence": "unknown"
+        },
+        "sources": [],
+        "confidence": "unknown"
+      }
+    },
+    {
+      "key": "void",
+      "name": "Void",
+      "version": "1.99.30044",
+      "aliases": [
+        "voideditor/void",
+        "void-editor"
+      ],
+      "executables": [
+        "void"
+      ],
+      "roots": [
+        {
+          "name": "VOID_WIN_ROAMING",
+          "env": "APPDATA",
+          "fallback": "${USERPROFILE}/AppData/Roaming"
+        }
+      ],
+      "paths": [
+        {
+          "id": "app-macos",
+          "category": "install",
+          "kind": "dir",
+          "template": "/Applications/Void.app",
+          "platforms": [
+            "darwin"
+          ]
+        },
+        {
+          "id": "project-voidrules",
+          "category": "project",
+          "kind": "file",
+          "template": "${CWD}/.voidrules"
+        },
+        {
+          "id": "argv-config",
+          "category": "config",
+          "kind": "file",
+          "template": "${HOME}/.void-editor/argv.json"
+        },
+        {
+          "id": "mcp-config",
+          "category": "config",
+          "kind": "file",
+          "template": "${HOME}/.void-editor/mcp.json"
+        },
+        {
+          "id": "user-data-linux",
+          "category": "config",
+          "kind": "dir",
+          "template": "${XDG_CONFIG_HOME}/Void",
+          "platforms": [
+            "linux"
+          ]
+        },
+        {
+          "id": "user-data-macos",
+          "category": "config",
+          "kind": "dir",
+          "template": "${HOME}/Library/Application Support/Void",
+          "platforms": [
+            "darwin"
+          ]
+        },
+        {
+          "id": "user-data-windows",
+          "category": "config",
+          "kind": "dir",
+          "template": "${VOID_WIN_ROAMING}/Void",
+          "platforms": [
+            "win32"
+          ]
+        }
+      ],
+      "env": [
+        {
+          "name": "APPDATA",
+          "description": "Windows roaming application-data directory that contains the default Void user-data directory."
+        }
+      ],
+      "sources": [
+        "https://github.com/voideditor/void/blob/b3166e7ef2aefbdfeb139445fdf248a561b85d4d/product.json#L2-L7",
+        "https://github.com/voideditor/void/blob/b3166e7ef2aefbdfeb139445fdf248a561b85d4d/src/vs/workbench/contrib/void/browser/convertToLLMMessageService.ts#L268-L276",
+        "https://github.com/voideditor/void/blob/b3166e7ef2aefbdfeb139445fdf248a561b85d4d/src/vs/workbench/contrib/void/browser/convertToLLMMessageService.ts#L548-L574",
+        "https://github.com/voideditor/void/blob/b3166e7ef2aefbdfeb139445fdf248a561b85d4d/src/vs/workbench/contrib/void/browser/convertToLLMMessageWorkbenchContrib.ts#L21-L32",
+        "https://github.com/voideditor/void/blob/b3166e7ef2aefbdfeb139445fdf248a561b85d4d/src/vs/workbench/contrib/void/browser/react/src/void-settings-tsx/Settings.tsx#L1493-L1504",
+        "https://github.com/voideditor/void/blob/b3166e7ef2aefbdfeb139445fdf248a561b85d4d/src/main.ts#L363-L428",
+        "https://github.com/voideditor/void/blob/b3166e7ef2aefbdfeb139445fdf248a561b85d4d/src/vs/platform/environment/node/userDataPath.ts#L18-L88",
+        "https://github.com/voideditor/void/blob/b3166e7ef2aefbdfeb139445fdf248a561b85d4d/src/vs/workbench/contrib/void/common/mcpService.ts#L46-L49",
+        "https://github.com/voideditor/void/blob/b3166e7ef2aefbdfeb139445fdf248a561b85d4d/src/vs/workbench/contrib/void/common/mcpService.ts#L227-L230",
+        "https://github.com/voideditor/void/blob/b3166e7ef2aefbdfeb139445fdf248a561b85d4d/src/vs/workbench/contrib/void/common/mcpServiceTypes.ts#L119-L132",
+        "https://github.com/voideditor/void/blob/b3166e7ef2aefbdfeb139445fdf248a561b85d4d/src/vs/workbench/contrib/void/electron-main/mcpChannel.ts#L171-L206",
+        "https://github.com/voideditor/void/blob/b3166e7ef2aefbdfeb139445fdf248a561b85d4d/build/gulpfile.vscode.js#L400-L430",
+        "https://github.com/voideditor/void/blob/b3166e7ef2aefbdfeb139445fdf248a561b85d4d/build/gulpfile.vscode.linux.js#L37-L116",
+        "https://github.com/voideditor/void/blob/b3166e7ef2aefbdfeb139445fdf248a561b85d4d/resources/linux/debian/postinst.template#L6-L13",
+        "https://github.com/voideditor/binaries/releases/tag/1.99.30044"
+      ],
+      "installations": [
+        {
+          "method": "binary",
+          "url": "https://github.com/voideditor/binaries/releases/tag/1.99.30044",
+          "platforms": [
+            "darwin",
+            "linux",
+            "win32"
+          ],
+          "notes": "Release assets include macOS zips, Linux AppImages, tarballs, DEB/RPM packages, and Windows installers or archives. The source repository is archived; upstream product.json internally carries voidVersion 1.4.9 plus voidRelease 0044, while this registry version uses the binary release tag."
+        }
+      ],
+      "support": {
+        "config": {
+          "global": {
+            "status": "supported",
+            "paths": [
+              {
+                "id": "argv-config",
+                "kind": "file",
+                "template": "${HOME}/.void-editor/argv.json"
+              },
+              {
+                "id": "mcp-config",
+                "kind": "file",
+                "template": "${HOME}/.void-editor/mcp.json"
+              },
+              {
+                "id": "user-data-linux",
+                "kind": "dir",
+                "template": "${XDG_CONFIG_HOME}/Void",
+                "platforms": [
+                  "linux"
+                ]
+              },
+              {
+                "id": "user-data-macos",
+                "kind": "dir",
+                "template": "${HOME}/Library/Application Support/Void",
+                "platforms": [
+                  "darwin"
+                ]
+              },
+              {
+                "id": "user-data-windows",
+                "kind": "dir",
+                "template": "${VOID_WIN_ROAMING}/Void",
+                "platforms": [
+                  "win32"
+                ]
+              }
+            ],
+            "sources": [
+              "https://github.com/voideditor/void/blob/b3166e7ef2aefbdfeb139445fdf248a561b85d4d/src/main.ts#L363-L428",
+              "https://github.com/voideditor/void/blob/b3166e7ef2aefbdfeb139445fdf248a561b85d4d/src/vs/platform/environment/node/userDataPath.ts#L18-L88",
+              "https://github.com/voideditor/void/blob/b3166e7ef2aefbdfeb139445fdf248a561b85d4d/src/vs/workbench/contrib/void/common/mcpService.ts#L227-L230"
+            ],
+            "confidence": "source",
+            "notes": "Void creates argv.json and mcp.json below the user-home .void-editor data folder, while editor user data is platform-specific. Portable mode, VSCODE_APPDATA, and --user-data-dir can relocate user data but are not modeled as detection surfaces."
+          },
+          "local": {
+            "status": "supported",
+            "paths": [
+              {
+                "id": "project-voidrules",
+                "kind": "file",
+                "template": "${CWD}/.voidrules"
+              }
+            ],
+            "sources": [
+              "https://github.com/voideditor/void/blob/b3166e7ef2aefbdfeb139445fdf248a561b85d4d/src/vs/workbench/contrib/void/browser/convertToLLMMessageService.ts#L548-L574",
+              "https://github.com/voideditor/void/blob/b3166e7ef2aefbdfeb139445fdf248a561b85d4d/src/vs/workbench/contrib/void/browser/convertToLLMMessageWorkbenchContrib.ts#L21-L32",
+              "https://github.com/voideditor/void/blob/b3166e7ef2aefbdfeb139445fdf248a561b85d4d/src/vs/workbench/contrib/void/browser/react/src/void-settings-tsx/Settings.tsx#L1493-L1504"
+            ],
+            "confidence": "source",
+            "notes": "Void initializes and reads .voidrules for every workspace folder, concatenating their contents into agent instructions. The registry anchors this shipped single-file surface at the caller-selected project root; proposed .void/rules directories are not implemented upstream."
+          }
+        },
+        "skills": {
+          "global": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          },
+          "local": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          }
+        },
+        "commands": {
+          "global": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          },
+          "local": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          }
+        },
+        "agents": {
+          "global": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          },
+          "local": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          }
+        },
+        "agentsSkills": {
+          "global": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          },
+          "local": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          }
+        }
+      },
+      "acp": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown",
+        "notes": "Checked 2026-11-29. No verified ACP agent launch evidence was found in the archived upstream source or release materials. Unknown rather than unsupported because absence of launch evidence is not proof that ACP is impossible."
+      },
+      "mcp": {
+        "status": "supported",
+        "mcpJson": "unsupported",
+        "global": {
+          "status": "supported",
+          "paths": [
+            {
+              "id": "user-mcp",
+              "kind": "file",
+              "template": "${HOME}/.void-editor/mcp.json"
+            }
+          ],
+          "format": "json",
+          "keyPath": [
+            "mcpServers"
+          ],
+          "sources": [
+            "https://github.com/voideditor/void/blob/b3166e7ef2aefbdfeb139445fdf248a561b85d4d/src/vs/workbench/contrib/void/common/mcpService.ts#L46-L49",
+            "https://github.com/voideditor/void/blob/b3166e7ef2aefbdfeb139445fdf248a561b85d4d/src/vs/workbench/contrib/void/common/mcpService.ts#L227-L230",
+            "https://github.com/voideditor/void/blob/b3166e7ef2aefbdfeb139445fdf248a561b85d4d/src/vs/workbench/contrib/void/common/mcpServiceTypes.ts#L119-L132"
+          ],
+          "confidence": "source",
+          "notes": "The MCP service auto-creates and watches this single user-home mcp.json file."
+        },
+        "local": {
+          "status": "unsupported",
+          "paths": [],
+          "sources": [
+            "https://github.com/voideditor/void/blob/b3166e7ef2aefbdfeb139445fdf248a561b85d4d/src/vs/workbench/contrib/void/common/mcpService.ts#L227-L230"
+          ],
+          "confidence": "source",
+          "notes": "The sole config path builder is userHome/dataFolderName/mcp.json; no workspace-scoped MCP file is read."
+        },
+        "serverFormat": {
+          "container": "map",
+          "stdio": {
+            "command": "command",
+            "args": "args",
+            "env": "env"
+          },
+          "http": {
+            "url": "url"
+          },
+          "sse": {
+            "url": "url"
+          }
+        },
+        "sources": [
+          "https://github.com/voideditor/void/blob/b3166e7ef2aefbdfeb139445fdf248a561b85d4d/src/vs/workbench/contrib/void/common/mcpService.ts#L46-L49",
+          "https://github.com/voideditor/void/blob/b3166e7ef2aefbdfeb139445fdf248a561b85d4d/src/vs/workbench/contrib/void/common/mcpService.ts#L227-L230",
+          "https://github.com/voideditor/void/blob/b3166e7ef2aefbdfeb139445fdf248a561b85d4d/src/vs/workbench/contrib/void/common/mcpServiceTypes.ts#L119-L132",
+          "https://github.com/voideditor/void/blob/b3166e7ef2aefbdfeb139445fdf248a561b85d4d/src/vs/workbench/contrib/void/electron-main/mcpChannel.ts#L171-L206"
+        ],
+        "confidence": "source",
+        "notes": "A URL entry is tried as streamable HTTP first and falls back to SSE. The TypeScript config interface declares headers, but mcpChannel.ts does not pass them to either remote transport, so headers are intentionally absent from serverFormat and header-bearing servers are skipped rather than silently dropping credentials. Void does not read the project-root .mcp.json or a project-local MCP config."
+      }
+    },
+    {
+      "key": "oi",
+      "name": "oi",
+      "version": "0.1.9",
+      "aliases": [
+        "egoist/oi"
+      ],
+      "executables": [
+        "oi"
+      ],
+      "roots": [
+        {
+          "name": "OI_CONFIG_ROOT",
+          "env": "XDG_CONFIG_HOME",
+          "use": "${XDG_CONFIG_HOME}/oi",
+          "fallback": "${HOME}/.config/oi"
+        },
+        {
+          "name": "OI_DATA_ROOT",
+          "env": "XDG_DATA_HOME",
+          "use": "${XDG_DATA_HOME}/oi",
+          "fallback": "${HOME}/.local/share/oi"
+        },
+        {
+          "name": "OI_CACHE_ROOT",
+          "env": "XDG_CACHE_HOME",
+          "use": "${XDG_CACHE_HOME}/oi",
+          "fallback": "${HOME}/.cache/oi"
+        },
+        {
+          "name": "OI_DB_FILE",
+          "env": "OI_DB",
+          "fallback": "${OI_DATA_ROOT}/oi.db"
+        },
+        {
+          "name": "OI_INSTALL_ROOT",
+          "env": "OI_INSTALL_DIR",
+          "fallback": "${HOME}/.local/bin"
+        },
+        {
+          "name": "OI_WINDOWS_LOCALAPPDATA",
+          "env": "LOCALAPPDATA",
+          "fallback": "${USERPROFILE}/AppData/Local"
+        },
+        {
+          "name": "OI_WINDOWS_INSTALL_ROOT",
+          "env": "OI_INSTALL_DIR",
+          "fallback": "${OI_WINDOWS_LOCALAPPDATA}/Programs/oi"
+        }
+      ],
+      "paths": [
+        {
+          "id": "install-script-unix",
+          "category": "install",
+          "kind": "file",
+          "template": "${OI_INSTALL_ROOT}/oi",
+          "platforms": [
+            "darwin",
+            "linux"
+          ]
+        },
+        {
+          "id": "install-script-windows",
+          "category": "install",
+          "kind": "file",
+          "template": "${OI_WINDOWS_INSTALL_ROOT}/oi.exe",
+          "platforms": [
+            "win32"
+          ]
+        },
+        {
+          "id": "user-config",
+          "category": "config",
+          "kind": "file",
+          "template": "${OI_CONFIG_ROOT}/config.json"
+        },
+        {
+          "id": "user-projects",
+          "category": "config",
+          "kind": "file",
+          "template": "${OI_CONFIG_ROOT}/projects.json"
+        },
+        {
+          "id": "user-mcp",
+          "category": "config",
+          "kind": "file",
+          "template": "${OI_CONFIG_ROOT}/mcp.json"
+        },
+        {
+          "id": "project-config",
+          "category": "project",
+          "kind": "file",
+          "template": "${CWD}/.oi/config.json"
+        },
+        {
+          "id": "project-mcp",
+          "category": "project",
+          "kind": "file",
+          "template": "${CWD}/.oi/mcp.json"
+        },
+        {
+          "id": "data-root",
+          "category": "state",
+          "kind": "dir",
+          "template": "${OI_DATA_ROOT}"
+        },
+        {
+          "id": "db-file",
+          "category": "state",
+          "kind": "file",
+          "template": "${OI_DB_FILE}"
+        },
+        {
+          "id": "models-cache",
+          "category": "cache",
+          "kind": "file",
+          "template": "${OI_CACHE_ROOT}/models.json"
+        },
+        {
+          "id": "user-skills",
+          "category": "config",
+          "kind": "dir",
+          "template": "${OI_CONFIG_ROOT}/skills"
+        },
+        {
+          "id": "project-skills",
+          "category": "project",
+          "kind": "dir",
+          "template": "${CWD}/.oi/skills"
+        },
+        {
+          "id": "user-commands",
+          "category": "config",
+          "kind": "dir",
+          "template": "${OI_CONFIG_ROOT}/commands"
+        },
+        {
+          "id": "project-commands",
+          "category": "project",
+          "kind": "dir",
+          "template": "${CWD}/.oi/commands"
+        },
+        {
+          "id": "user-agents",
+          "category": "config",
+          "kind": "dir",
+          "template": "${OI_CONFIG_ROOT}/agents"
+        },
+        {
+          "id": "project-agents",
+          "category": "project",
+          "kind": "dir",
+          "template": "${CWD}/.oi/agents"
+        },
+        {
+          "id": "user-agents-instructions",
+          "category": "config",
+          "kind": "file",
+          "template": "${OI_CONFIG_ROOT}/AGENTS.md"
+        },
+        {
+          "id": "global-agents-skills",
+          "category": "config",
+          "kind": "dir",
+          "template": "${HOME}/.agents/skills",
+          "shared": true
+        },
+        {
+          "id": "project-agents-skills",
+          "category": "project",
+          "kind": "dir",
+          "template": "${CWD}/.agents/skills",
+          "shared": true
+        },
+        {
+          "id": "project-agents-instructions",
+          "category": "project",
+          "kind": "file",
+          "template": "${CWD}/AGENTS.md",
+          "shared": true
+        }
+      ],
+      "env": [
+        {
+          "name": "XDG_CONFIG_HOME",
+          "description": "Redirects the base directory for the oi config root; defaults to the user home .config directory."
+        },
+        {
+          "name": "XDG_DATA_HOME",
+          "description": "Redirects the base directory for oi data, including the default SQLite database location."
+        },
+        {
+          "name": "XDG_CACHE_HOME",
+          "description": "Redirects the base directory for the oi cache, including the models.dev cache."
+        },
+        {
+          "name": "OI_DB",
+          "description": "Moves only the oi SQLite database file; other data remains under the data root."
+        },
+        {
+          "name": "OI_INSTALL_DIR",
+          "description": "Installer-time destination directory for the oi binary instead of the platform default."
+        },
+        {
+          "name": "LOCALAPPDATA",
+          "description": "Windows local application-data directory used for the default oi installer destination."
+        }
+      ],
+      "sources": [
+        "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/docs/getting-started.md#L5-L16",
+        "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/docs/getting-started.md#L29-L45",
+        "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/docs/configuration.md#L3-L9",
+        "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/docs/prompts.md#L14-L33",
+        "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/docs/subagents.md#L27-L54",
+        "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/docs/mcp.md#L1-L18",
+        "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/docs/integrations.md#L5-L14",
+        "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/docs/platforms.md#L1-L12",
+        "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/website/public/install.sh#L5-L12",
+        "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/website/public/install.sh#L16-L30",
+        "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/website/public/install.sh#L63-L66",
+        "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/website/public/install.ps1#L5-L12",
+        "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/website/public/install.ps1#L39-L44",
+        "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/src/util.zig#L98-L120",
+        "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/src/config.zig#L226-L235",
+        "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/src/config.zig#L255-L295",
+        "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/src/catalog.zig#L1-L4",
+        "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/src/catalog.zig#L429-L433",
+        "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/src/skills.zig#L1-L12",
+        "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/src/skills.zig#L43-L50",
+        "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/src/commands.zig#L1-L6",
+        "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/src/commands.zig#L62-L66",
+        "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/src/subagent.zig#L219-L233",
+        "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/src/agent.zig#L534-L542",
+        "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/src/plane/mcp.zig#L1-L7",
+        "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/src/plane/mcp.zig#L136-L170",
+        "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/src/rpc.zig#L1-L24",
+        "https://github.com/egoist/oi/releases/tag/v0.1.9"
+      ],
+      "installations": [
+        {
+          "method": "script",
+          "command": "curl -fsSL https://oi.egoist.dev/install.sh | sh",
+          "url": "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/website/public/install.sh#L1-L12",
+          "platforms": [
+            "darwin",
+            "linux"
+          ],
+          "notes": "Installs the checksum-verified release binary as oi in OI_INSTALL_DIR, or ~/.local/bin by default. Linux release assets cover x64 and arm64; macOS is arm64-only and the script refuses Intel macOS."
+        },
+        {
+          "method": "script",
+          "command": "irm https://oi.egoist.dev/install.ps1 | iex",
+          "url": "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/website/public/install.ps1#L1-L12",
+          "platforms": [
+            "win32"
+          ],
+          "notes": "Installs the checksum-verified release binary as oi.exe in OI_INSTALL_DIR, or %LOCALAPPDATA%\\Programs\\oi by default. Windows release assets cover x64 and arm64."
+        },
+        {
+          "method": "binary",
+          "url": "https://github.com/egoist/oi/releases/tag/v0.1.9",
+          "platforms": [
+            "darwin",
+            "linux",
+            "win32"
+          ],
+          "notes": "GitHub release v0.1.9 publishes checksums plus oi-linux-x64, oi-linux-arm64, oi-darwin-arm64, oi-windows-x64.exe, and oi-windows-arm64.exe. There is no macOS x64 asset."
+        }
+      ],
+      "support": {
+        "config": {
+          "global": {
+            "status": "supported",
+            "paths": [
+              {
+                "id": "user-config",
+                "kind": "file",
+                "template": "${OI_CONFIG_ROOT}/config.json"
+              },
+              {
+                "id": "user-projects",
+                "kind": "file",
+                "template": "${OI_CONFIG_ROOT}/projects.json"
+              }
+            ],
+            "sources": [
+              "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/docs/configuration.md#L3-L9",
+              "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/src/config.zig#L255-L295"
+            ],
+            "confidence": "official",
+            "notes": "config.json holds user defaults, while projects.json holds trusted per-project settings keyed by absolute project path."
+          },
+          "local": {
+            "status": "supported",
+            "paths": [
+              {
+                "id": "project-config",
+                "kind": "file",
+                "template": "${CWD}/.oi/config.json"
+              }
+            ],
+            "sources": [
+              "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/docs/configuration.md#L3-L9",
+              "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/src/config.zig#L255-L270"
+            ],
+            "confidence": "official",
+            "notes": "Project .oi/config.json is shared with the repository and is less trusted than user configuration; hooks from it need approval."
+          }
+        },
+        "skills": {
+          "global": {
+            "status": "supported",
+            "paths": [
+              {
+                "id": "global-agents-skills",
+                "kind": "dir",
+                "template": "${HOME}/.agents/skills"
+              },
+              {
+                "id": "user-skills",
+                "kind": "dir",
+                "template": "${OI_CONFIG_ROOT}/skills"
+              }
+            ],
+            "sources": [
+              "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/docs/prompts.md#L29-L33",
+              "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/src/skills.zig#L8-L12",
+              "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/src/skills.zig#L43-L50"
+            ],
+            "confidence": "official",
+            "notes": "Both the shared user .agents/skills directory and the product-owned config skills directory are scanned by default."
+          },
+          "local": {
+            "status": "supported",
+            "paths": [
+              {
+                "id": "project-agents-skills",
+                "kind": "dir",
+                "template": "${CWD}/.agents/skills"
+              },
+              {
+                "id": "project-skills",
+                "kind": "dir",
+                "template": "${CWD}/.oi/skills"
+              }
+            ],
+            "sources": [
+              "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/docs/prompts.md#L29-L33",
+              "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/src/skills.zig#L8-L12",
+              "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/src/skills.zig#L43-L50"
+            ],
+            "confidence": "official",
+            "notes": "Both the shared project .agents/skills directory and the product-owned .oi/skills directory are scanned by default."
+          }
+        },
+        "commands": {
+          "global": {
+            "status": "supported",
+            "paths": [
+              {
+                "id": "user-commands",
+                "kind": "dir",
+                "template": "${OI_CONFIG_ROOT}/commands"
+              }
+            ],
+            "sources": [
+              "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/docs/prompts.md#L14-L27",
+              "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/src/commands.zig#L1-L6",
+              "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/src/commands.zig#L62-L66"
+            ],
+            "confidence": "official",
+            "notes": "Markdown prompt templates below this directory become custom slash commands."
+          },
+          "local": {
+            "status": "supported",
+            "paths": [
+              {
+                "id": "project-commands",
+                "kind": "dir",
+                "template": "${CWD}/.oi/commands"
+              }
+            ],
+            "sources": [
+              "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/docs/prompts.md#L14-L27",
+              "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/src/commands.zig#L1-L6",
+              "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/src/commands.zig#L62-L66"
+            ],
+            "confidence": "official",
+            "notes": "Project Markdown prompt templates below .oi/commands become custom slash commands."
+          }
+        },
+        "agents": {
+          "global": {
+            "status": "supported",
+            "paths": [
+              {
+                "id": "user-agents",
+                "kind": "dir",
+                "template": "${OI_CONFIG_ROOT}/agents",
+                "description": "Sub-agent profile Markdown files."
+              },
+              {
+                "id": "user-agents-instructions",
+                "kind": "file",
+                "template": "${OI_CONFIG_ROOT}/AGENTS.md",
+                "description": "User-level agent instructions added to the system prompt."
+              }
+            ],
+            "sources": [
+              "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/docs/subagents.md#L27-L54",
+              "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/docs/getting-started.md#L45-L45",
+              "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/src/subagent.zig#L219-L233",
+              "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/src/agent.zig#L534-L542"
+            ],
+            "confidence": "official",
+            "notes": "The agents directory contains named sub-agent profiles; AGENTS.md is separate user-level instruction text, not a profile."
+          },
+          "local": {
+            "status": "supported",
+            "paths": [
+              {
+                "id": "project-agents",
+                "kind": "dir",
+                "template": "${CWD}/.oi/agents",
+                "description": "Project sub-agent profile Markdown files."
+              },
+              {
+                "id": "project-agents-instructions",
+                "kind": "file",
+                "template": "${CWD}/AGENTS.md",
+                "description": "Workspace agent instructions added to the system prompt."
+              }
+            ],
+            "sources": [
+              "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/docs/subagents.md#L27-L54",
+              "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/docs/getting-started.md#L45-L45",
+              "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/src/subagent.zig#L219-L233",
+              "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/src/agent.zig#L534-L542"
+            ],
+            "confidence": "official",
+            "notes": "The .oi/agents directory contains named sub-agent profiles; the workspace AGENTS.md is separate instruction text, not a profile."
+          }
+        },
+        "agentsSkills": {
+          "global": {
+            "status": "supported",
+            "paths": [
+              {
+                "id": "global-agents-skills",
+                "kind": "dir",
+                "template": "${HOME}/.agents/skills"
+              }
+            ],
+            "sources": [
+              "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/docs/prompts.md#L29-L33",
+              "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/src/skills.zig#L8-L12",
+              "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/src/skills.zig#L43-L50"
+            ],
+            "confidence": "official",
+            "notes": "The shared user .agents/skills directory is scanned by default."
+          },
+          "local": {
+            "status": "supported",
+            "paths": [
+              {
+                "id": "project-agents-skills",
+                "kind": "dir",
+                "template": "${CWD}/.agents/skills"
+              }
+            ],
+            "sources": [
+              "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/docs/prompts.md#L29-L33",
+              "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/src/skills.zig#L8-L12",
+              "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/src/skills.zig#L43-L50"
+            ],
+            "confidence": "official",
+            "notes": "The shared project .agents/skills directory is scanned by default."
+          }
+        }
+      },
+      "acp": {
+        "status": "supported",
+        "launches": [
+          {
+            "command": "oi",
+            "args": [
+              "rpc"
+            ],
+            "platforms": [
+              "darwin",
+              "linux",
+              "win32"
+            ]
+          }
+        ],
+        "installedLaunches": [
+          {
+            "command": "oi",
+            "args": [
+              "rpc"
+            ],
+            "platforms": [
+              "darwin",
+              "linux",
+              "win32"
+            ]
+          }
+        ],
+        "sources": [
+          "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/docs/integrations.md#L5-L14",
+          "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/docs/platforms.md#L1-L3",
+          "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/docs/platforms.md#L19-L21",
+          "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/src/rpc.zig#L1-L24",
+          "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/src/rpc.zig#L313-L320"
+        ],
+        "confidence": "official",
+        "notes": "Checked 2026-11-30. oi rpc is the native agent-side ACP stdio server; no adapter is needed. It implements preview ACP v2 schema v2.0.0-beta.4 and refuses v1 clients. Normal provider credentials or subscription login and oi configuration are still required for model use."
+      },
+      "mcp": {
+        "status": "supported",
+        "mcpJson": "unsupported",
+        "global": {
+          "status": "supported",
+          "paths": [
+            {
+              "id": "user-mcp",
+              "kind": "file",
+              "template": "${OI_CONFIG_ROOT}/mcp.json"
+            }
+          ],
+          "format": "json",
+          "keyPath": [
+            "servers"
+          ],
+          "sources": [
+            "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/docs/mcp.md#L1-L18",
+            "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/src/plane/mcp.zig#L136-L149"
+          ],
+          "confidence": "official",
+          "notes": "User MCP servers are stored under the top-level servers object in the config-root mcp.json file."
+        },
+        "local": {
+          "status": "supported",
+          "paths": [
+            {
+              "id": "project-mcp",
+              "kind": "file",
+              "template": "${CWD}/.oi/mcp.json"
+            }
+          ],
+          "format": "json",
+          "keyPath": [
+            "servers"
+          ],
+          "sources": [
+            "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/docs/mcp.md#L1-L18",
+            "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/src/plane/mcp.zig#L136-L149"
+          ],
+          "confidence": "official",
+          "notes": "Project MCP servers are stored under the top-level servers object in .oi/mcp.json."
+        },
+        "serverFormat": {
+          "container": "map",
+          "stdio": {
+            "command": "command",
+            "args": "args",
+            "env": "env"
+          },
+          "http": {
+            "url": "url",
+            "headers": "headers"
+          }
+        },
+        "sources": [
+          "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/docs/mcp.md#L1-L18",
+          "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/src/plane/mcp.zig#L1-L7",
+          "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/src/plane/mcp.zig#L136-L170",
+          "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/src/plane/mcp.zig#L430-L457"
+        ],
+        "confidence": "official",
+        "notes": "oi does not read the project-root .mcp.json; configure .oi/mcp.json or the user mcp.json instead. Remote servers use streamable HTTP(S), and legacy HTTP+SSE is explicitly rejected. Secret-looking plaintext env or header values are rejected, although non-secret literals such as hostnames and tenants are valid; credentials must be env or keychain object references, which generic .mcp.json translation cannot emit."
+      }
+    },
+    {
+      "key": "sweep",
+      "name": "Sweep (legacy repository bot)",
+      "version": "2.1.1",
+      "aliases": [
+        "sweepai",
+        "sweepai/sweep"
+      ],
+      "executables": [],
+      "paths": [
+        {
+          "id": "project-config",
+          "category": "project",
+          "kind": "file",
+          "template": "${CWD}/sweep.yaml"
+        }
+      ],
+      "env": [],
+      "sources": [
+        "https://github.com/sweepai/sweep/blob/a8b8b67bda4f89faac9314d34e7c7d5a64f76046/sweepai/config/client.py#L192-L227",
+        "https://github.com/sweepai/sweep/blob/a8b8b67bda4f89faac9314d34e7c7d5a64f76046/sweepai/config/client.py#L414-L473",
+        "https://github.com/sweepai/sweep/blob/a8b8b67bda4f89faac9314d34e7c7d5a64f76046/sweepai/handlers/on_ticket.py#L553-L665",
+        "https://github.com/sweepai/sweep/blob/a8b8b67bda4f89faac9314d34e7c7d5a64f76046/docs/pages/usage/config.mdx#L3-L42",
+        "https://github.com/sweepai/sweep/blob/a8b8b67bda4f89faac9314d34e7c7d5a64f76046/docs/pages/deployment.mdx",
+        "https://github.com/sweepai/sweep/blob/a8b8b67bda4f89faac9314d34e7c7d5a64f76046/README.md#L1-L5",
+        "https://pypi.org/project/sweepai/2.1.1/",
+        "https://pypi.org/project/sweepai/3.2.5/"
+      ],
+      "installations": [
+        {
+          "method": "pip",
+          "package": "sweepai",
+          "command": "pip install sweepai==2.1.1",
+          "url": "https://pypi.org/project/sweepai/2.1.1/",
+          "notes": "Pin the legacy repository-bot line. The sweep and sweepai console scripts are deliberately not detection signals because sweepai 3.x reused those names for the later Sweep Chat CLI; the 3.2.5 wheel contains no sweep.yaml repository-bot implementation."
+        },
+        {
+          "method": "manual",
+          "url": "https://github.com/sweepai/sweep/blob/a8b8b67bda4f89faac9314d34e7c7d5a64f76046/docs/pages/deployment.mdx",
+          "notes": "Self-hosted GitHub App deployment uses Docker Compose and requires GitHub App, license, and API-key setup. Container-only deployment is not a host detection signal."
+        }
+      ],
+      "support": {
+        "config": {
+          "global": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          },
+          "local": {
+            "status": "supported",
+            "paths": [
+              {
+                "id": "project-config",
+                "kind": "file",
+                "template": "${CWD}/sweep.yaml"
+              }
+            ],
+            "sources": [
+              "https://github.com/sweepai/sweep/blob/a8b8b67bda4f89faac9314d34e7c7d5a64f76046/docs/pages/usage/config.mdx#L3-L5",
+              "https://github.com/sweepai/sweep/blob/a8b8b67bda4f89faac9314d34e7c7d5a64f76046/sweepai/config/client.py#L217-L227"
+            ],
+            "confidence": "official",
+            "notes": "Legacy repository bot configuration. The current upstream README redirects users to the newer JetBrains product; this path is not verified for that plugin. A checked-in sweep.yaml indicates configured repository use, not a running local agent."
+          }
+        },
+        "skills": {
+          "global": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          },
+          "local": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          }
+        },
+        "commands": {
+          "global": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          },
+          "local": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          }
+        },
+        "agents": {
+          "global": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          },
+          "local": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          }
+        },
+        "agentsSkills": {
+          "global": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          },
+          "local": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          }
+        }
+      },
+      "acp": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
+      },
+      "mcp": {
+        "status": "unknown",
+        "mcpJson": "unknown",
+        "global": {
+          "status": "unknown",
+          "paths": [],
+          "sources": [],
+          "confidence": "unknown"
+        },
+        "local": {
+          "status": "unknown",
+          "paths": [],
+          "sources": [],
+          "confidence": "unknown"
+        },
+        "sources": [],
+        "confidence": "unknown"
+      }
+    },
+    {
+      "key": "pearai",
+      "name": "PearAI",
+      "version": "1.8.9",
+      "aliases": [
+        "trypear/pearai-app"
+      ],
+      "executables": [
+        "pearai"
+      ],
+      "paths": [
+        {
+          "id": "config-json",
+          "category": "config",
+          "kind": "file",
+          "template": "${PEARAI_ROOT}/config.json"
+        },
+        {
+          "id": "config-ts",
+          "category": "config",
+          "kind": "file",
+          "template": "${PEARAI_ROOT}/config.ts"
+        }
+      ],
+      "env": [
+        {
+          "name": "CONTINUE_GLOBAL_DIR",
+          "description": "Overrides the PearAI/Continue-derived global root (default ~/.pearai)."
+        }
+      ],
+      "roots": [
+        {
+          "name": "PEARAI_ROOT",
+          "env": "CONTINUE_GLOBAL_DIR",
+          "fallback": "${HOME}/.pearai"
+        }
+      ],
+      "sources": [
+        "https://github.com/trypear/pearai-submodule/blob/51eceef62a90c29f712b3a9607ea70a9dca657e9/core/util/paths.ts#L11-L20",
+        "https://github.com/trypear/pearai-submodule/blob/51eceef62a90c29f712b3a9607ea70a9dca657e9/core/util/paths.ts#L55-L76",
+        "https://github.com/trypear/pearai-submodule/blob/51eceef62a90c29f712b3a9607ea70a9dca657e9/docs/docs/quickstart.md#L24-L28",
+        "https://github.com/trypear/pear-landing-page/blob/7e52467a58c4b2e7678a8d9aebd1604cfa3494ed/lib/blog/postData.tsx#L1346-L1409",
+        "https://github.com/trypear/pear-landing-page/blob/7e52467a58c4b2e7678a8d9aebd1604cfa3494ed/components/about.tsx#L71-L80",
+        "https://github.com/trypear/pearai-master/releases/tag/v1.8.9",
+        "https://github.com/trypear/pearai-app/releases/tag/v1.8.9-Linux"
+      ],
+      "installations": [
+        {
+          "method": "binary",
+          "platforms": [
+            "darwin"
+          ],
+          "url": "https://github.com/trypear/pear-landing-page/blob/7e52467a58c4b2e7678a8d9aebd1604cfa3494ed/utils/constants.ts#L15-L18",
+          "notes": "Website download constants point to PearAI-Installer.dmg for Apple Silicon and Intel. Do not infer an install directory."
+        },
+        {
+          "method": "binary",
+          "platforms": [
+            "win32"
+          ],
+          "url": "https://github.com/trypear/pear-landing-page/blob/7e52467a58c4b2e7678a8d9aebd1604cfa3494ed/utils/constants.ts#L19-L29",
+          "notes": "Website download constant points to PearAISetup.exe. Do not infer an install directory."
+        },
+        {
+          "method": "binary",
+          "platforms": [
+            "linux"
+          ],
+          "url": "https://github.com/trypear/pearai-app/releases/tag/v1.8.9-Linux",
+          "notes": "Linux releases provide PearAI-linux.tar.gz. The extraction and install locations are user-chosen, so no install directory is inferred."
+        }
+      ],
+      "acp": {
+        "status": "unknown",
+        "sources": [
+          "https://github.com/trypear/PearAI-Roo-Code/blob/0b6df736c9b2799c38b9ee629668407521a7bdda/package.json#L1-L7"
+        ],
+        "confidence": "unknown",
+        "notes": "Checked 2026-11-29. PearAI Agent is a bundled PearAI Roo Code/Cline fork, but no first-party agent-side ACP launch or adapter was found. Unknown rather than unsupported because the inspected product materials do not prove ACP cannot be exposed."
+      },
+      "mcp": {
+        "status": "supported",
+        "mcpJson": "unsupported",
+        "global": {
+          "status": "supported",
+          "paths": [],
+          "sources": [
+            "https://github.com/trypear/PearAI-Roo-Code/blob/0b6df736c9b2799c38b9ee629668407521a7bdda/src/services/mcp/McpHub.ts#L326-L347",
+            "https://github.com/trypear/PearAI-Roo-Code/blob/0b6df736c9b2799c38b9ee629668407521a7bdda/src/shared/globalFileNames.ts#L1-L7",
+            "https://github.com/trypear/PearAI-Roo-Code/blob/0b6df736c9b2799c38b9ee629668407521a7bdda/src/core/webview/ClineProvider.ts#L976-L980",
+            "https://github.com/trypear/PearAI-Roo-Code/blob/0b6df736c9b2799c38b9ee629668407521a7bdda/src/shared/storagePathManager.ts#L60-L67"
+          ],
+          "confidence": "source",
+          "notes": "PearAI Agent writes pearai_agent_mcp_settings.json in the settings directory under the extension host's globalStorage (or configured custom storage) and manages it through extension/UI flows; no stable templatable path is listed."
+        },
+        "local": {
+          "status": "supported",
+          "paths": [
+            {
+              "id": "project-mcp",
+              "kind": "file",
+              "template": "${CWD}/.pearai-agent/mcp.json"
+            }
+          ],
+          "format": "json",
+          "keyPath": [
+            "mcpServers"
+          ],
+          "sources": [
+            "https://github.com/trypear/PearAI-Roo-Code/blob/0b6df736c9b2799c38b9ee629668407521a7bdda/src/services/mcp/McpHub.ts#L495-L515",
+            "https://github.com/trypear/PearAI-Roo-Code/blob/0b6df736c9b2799c38b9ee629668407521a7bdda/src/shared/constants.ts#L1-L5"
+          ],
+          "confidence": "source",
+          "notes": "Project servers are read from mcpServers in the first workspace folder's .pearai-agent/mcp.json."
+        },
+        "serverFormat": {
+          "container": "map",
+          "typeField": "type",
+          "stdio": {
+            "command": "command",
+            "args": "args",
+            "env": "env"
+          },
+          "sse": {
+            "type": "sse",
+            "url": "url",
+            "headers": "headers"
+          }
+        },
+        "sources": [
+          "https://github.com/trypear/PearAI-Roo-Code/blob/0b6df736c9b2799c38b9ee629668407521a7bdda/package.json#L1-L7",
+          "https://github.com/trypear/PearAI-Roo-Code/blob/0b6df736c9b2799c38b9ee629668407521a7bdda/src/services/mcp/McpHub.ts#L43-L104",
+          "https://github.com/trypear/PearAI-Roo-Code/blob/0b6df736c9b2799c38b9ee629668407521a7bdda/src/services/mcp/McpHub.ts#L537-L615"
+        ],
+        "confidence": "source",
+        "notes": "MCP support belongs to the bundled PearAI Agent fork (pearai-roo-cline), distinct from standalone Roo Code/Cline. The loader checks .pearai-agent/mcp.json, not project-root .mcp.json; the schema and transports allow stdio and SSE only, with no streamable HTTP transport."
+      },
+      "support": {
+        "config": {
+          "global": {
+            "status": "supported",
+            "paths": [
+              {
+                "id": "config-json",
+                "kind": "file",
+                "template": "${PEARAI_ROOT}/config.json"
+              },
+              {
+                "id": "config-ts",
+                "kind": "file",
+                "template": "${PEARAI_ROOT}/config.ts"
+              }
+            ],
+            "sources": [
+              "https://github.com/trypear/pearai-submodule/blob/51eceef62a90c29f712b3a9607ea70a9dca657e9/core/util/paths.ts#L11-L20",
+              "https://github.com/trypear/pearai-submodule/blob/51eceef62a90c29f712b3a9607ea70a9dca657e9/core/util/paths.ts#L55-L76",
+              "https://github.com/trypear/pearai-submodule/blob/51eceef62a90c29f712b3a9607ea70a9dca657e9/core/config/load.ts#L556-L597",
+              "https://github.com/trypear/pearai-submodule/blob/51eceef62a90c29f712b3a9607ea70a9dca657e9/core/config/load.ts#L746-L760"
+            ],
+            "confidence": "source",
+            "notes": "PearAI's Continue-derived loader uses CONTINUE_GLOBAL_DIR or ~/.pearai and reads config.json plus the TypeScript modifyConfig hook. Because the variable and filenames are inherited from Continue, they can collide with a Continue installation using the same override."
+          },
+          "local": {
+            "status": "supported",
+            "paths": [
+              {
+                "id": "workspace-config",
+                "kind": "file",
+                "template": "${CWD}/.pearairc.json"
+              }
+            ],
+            "sources": [
+              "https://github.com/trypear/pearai-submodule/blob/51eceef62a90c29f712b3a9607ea70a9dca657e9/extensions/vscode/src/ideProtocol.ts#L310-L326",
+              "https://github.com/trypear/pearai-submodule/blob/51eceef62a90c29f712b3a9607ea70a9dca657e9/core/config/load.ts#L141-L148"
+            ],
+            "confidence": "source",
+            "notes": "Workspace .pearairc.json files are merged into the global configuration; this registry anchors local support to ${CWD}."
+          }
+        },
+        "skills": {
+          "global": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          },
+          "local": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          }
+        },
+        "commands": {
+          "global": {
+            "status": "supported",
+            "paths": [
+              {
+                "id": "global-prompts",
+                "kind": "dir",
+                "template": "${PEARAI_ROOT}/.prompts"
+              }
+            ],
+            "sources": [
+              "https://github.com/trypear/pearai-submodule/blob/51eceef62a90c29f712b3a9607ea70a9dca657e9/core/util/paths.ts#L313-L339",
+              "https://github.com/trypear/pearai-submodule/blob/51eceef62a90c29f712b3a9607ea70a9dca657e9/core/config/load.ts#L184-L204",
+              "https://github.com/trypear/pearai-submodule/blob/51eceef62a90c29f712b3a9607ea70a9dca657e9/core/config/promptFile.ts#L10-L37"
+            ],
+            "confidence": "source",
+            "notes": "Prompt files become slash commands. Commands can also be embedded in or generated through config.json/config.ts."
+          },
+          "local": {
+            "status": "supported",
+            "paths": [
+              {
+                "id": "project-prompts",
+                "kind": "dir",
+                "template": "${CWD}/.prompts"
+              }
+            ],
+            "sources": [
+              "https://github.com/trypear/pearai-submodule/blob/51eceef62a90c29f712b3a9607ea70a9dca657e9/core/config/load.ts#L184-L204",
+              "https://github.com/trypear/pearai-submodule/blob/51eceef62a90c29f712b3a9607ea70a9dca657e9/core/config/promptFile.ts#L10-L37"
+            ],
+            "confidence": "source",
+            "notes": "Workspace .prompts directories become slash commands. Commands can also be embedded in or generated through config.json/config.ts."
+          }
+        },
+        "agents": {
+          "global": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          },
+          "local": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          }
+        },
+        "agentsSkills": {
+          "global": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          },
+          "local": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          }
+        }
+      }
+    },
+    {
+      "key": "openagentrelay",
+      "name": "OpenAgentRelay",
+      "version": "0.1.0",
+      "aliases": [
+        "open-agent-relay",
+        "ShakespeareLabs/open-agent-relay"
+      ],
+      "executables": [],
+      "paths": [
+        {
+          "id": "caller-id",
+          "category": "state",
+          "kind": "file",
+          "template": "${XDG_CONFIG_HOME}/openagentrelay/caller-id"
+        },
+        {
+          "id": "pipx-linux-metadata",
+          "category": "install",
+          "kind": "file",
+          "template": "${OPENAGENTRELAY_PIPX_LINUX_HOME}/venvs/open-agent-relay/pipx_metadata.json",
+          "platforms": [
+            "linux"
+          ]
+        },
+        {
+          "id": "pipx-macos-metadata",
+          "category": "install",
+          "kind": "file",
+          "template": "${OPENAGENTRELAY_PIPX_MACOS_HOME}/venvs/open-agent-relay/pipx_metadata.json",
+          "platforms": [
+            "darwin"
+          ]
+        },
+        {
+          "id": "pipx-macos-xdg-metadata",
+          "category": "install",
+          "kind": "file",
+          "template": "${OPENAGENTRELAY_PIPX_MACOS_XDG_DATA_HOME}/pipx/venvs/open-agent-relay/pipx_metadata.json",
+          "platforms": [
+            "darwin"
+          ]
+        },
+        {
+          "id": "pipx-windows-metadata",
+          "category": "install",
+          "kind": "file",
+          "template": "${OPENAGENTRELAY_PIPX_WINDOWS_HOME}/venvs/open-agent-relay/pipx_metadata.json",
+          "platforms": [
+            "win32"
+          ]
+        },
+        {
+          "id": "pipx-legacy-metadata",
+          "category": "install",
+          "kind": "file",
+          "template": "${HOME}/.local/pipx/venvs/open-agent-relay/pipx_metadata.json"
+        },
+        {
+          "id": "pipx-windows-legacy-metadata",
+          "category": "install",
+          "kind": "file",
+          "template": "${USERPROFILE}/pipx/venvs/open-agent-relay/pipx_metadata.json",
+          "platforms": [
+            "win32"
+          ]
+        }
+      ],
+      "roots": [
+        {
+          "name": "OPENAGENTRELAY_PIPX_LINUX_HOME",
+          "env": "PIPX_HOME",
+          "fallback": "${XDG_DATA_HOME}/pipx"
+        },
+        {
+          "name": "OPENAGENTRELAY_PIPX_MACOS_HOME",
+          "env": "PIPX_HOME",
+          "fallback": "${HOME}/Library/Application Support/pipx"
+        },
+        {
+          "name": "OPENAGENTRELAY_PIPX_WINDOWS_LOCALAPPDATA",
+          "env": "LOCALAPPDATA",
+          "fallback": "${USERPROFILE}/AppData/Local"
+        },
+        {
+          "name": "OPENAGENTRELAY_PIPX_WINDOWS_HOME",
+          "env": "PIPX_HOME",
+          "fallback": "${OPENAGENTRELAY_PIPX_WINDOWS_LOCALAPPDATA}/pipx/pipx"
+        },
+        {
+          "name": "OPENAGENTRELAY_PIPX_MACOS_XDG_DATA_HOME",
+          "env": "XDG_DATA_HOME",
+          "fallback": ""
+        }
+      ],
+      "env": [
+        {
+          "name": "XDG_CONFIG_HOME",
+          "description": "Redirects the config root used for the stored caller identity; defaults to ~/.config."
+        },
+        {
+          "name": "RELAY_ACCESS_KEY",
+          "description": "Supplies the shared bearer key for relay serve or relay ask when the corresponding CLI option is omitted."
+        },
+        {
+          "name": "RELAY_CALLER_ID",
+          "description": "Supplies the caller identity for Relay-managed conversations without reading or creating the caller-id state file."
+        },
+        {
+          "name": "PIPX_HOME",
+          "description": "Overrides the pipx virtual-environment root used as package-installation evidence."
+        },
+        {
+          "name": "XDG_DATA_HOME",
+          "description": "Redirects the platformdirs data root used by pipx on Linux, and on macOS when explicitly set."
+        }
+      ],
+      "sources": [
+        "https://github.com/ShakespeareLabs/open-agent-relay/blob/87f619b756a91c4ed9b18f05ae8835017e283481/README.md#L50-L67",
+        "https://github.com/ShakespeareLabs/open-agent-relay/blob/87f619b756a91c4ed9b18f05ae8835017e283481/pyproject.toml#L5-L10",
+        "https://github.com/ShakespeareLabs/open-agent-relay/blob/87f619b756a91c4ed9b18f05ae8835017e283481/pyproject.toml#L34-L35",
+        "https://github.com/ShakespeareLabs/open-agent-relay/blob/87f619b756a91c4ed9b18f05ae8835017e283481/src/openagentrelay/cli.py#L159-L173",
+        "https://pypi.org/project/open-agent-relay/0.1.0/",
+        "https://pipx.pypa.io/stable/reference/environment-variables.html#settable-variables",
+        "https://pipx.pypa.io/stable/reference/environment-variables.html#legacy-fallback-home",
+        "https://pipx.pypa.io/stable/reference/metadata.html#on-disk-metadata",
+        "https://platformdirs.readthedocs.io/en/stable/parameters.html#xdg-environment-variables"
+      ],
+      "installations": [
+        {
+          "method": "pipx",
+          "package": "open-agent-relay",
+          "command": "pipx install open-agent-relay",
+          "url": "https://github.com/ShakespeareLabs/open-agent-relay/blob/87f619b756a91c4ed9b18f05ae8835017e283481/README.md#L50-L59",
+          "notes": "Requires Python 3.11 or newer. The real console script is relay, but that basename is deliberately not detection evidence because it is too generic. pipx --global installs, uv tool installs, and stateless or direct callers without caller-id state remain false negatives."
+        },
+        {
+          "method": "pip",
+          "package": "open-agent-relay",
+          "command": "python -m pip install open-agent-relay",
+          "url": "https://github.com/ShakespeareLabs/open-agent-relay/blob/87f619b756a91c4ed9b18f05ae8835017e283481/README.md#L61-L67",
+          "notes": "Requires Python 3.11 or newer. pip installations in arbitrary virtual environments have no portable, package-specific filesystem evidence and are not detected unless caller-id state exists."
+        }
+      ],
+      "support": {
+        "config": {
+          "global": {
+            "status": "unsupported",
+            "paths": [],
+            "sources": [
+              "https://github.com/ShakespeareLabs/open-agent-relay/blob/87f619b756a91c4ed9b18f05ae8835017e283481/src/openagentrelay/cli.py#L17-L47",
+              "https://github.com/ShakespeareLabs/open-agent-relay/blob/87f619b756a91c4ed9b18f05ae8835017e283481/src/openagentrelay/cli.py#L95-L136",
+              "https://github.com/ShakespeareLabs/open-agent-relay/blob/87f619b756a91c4ed9b18f05ae8835017e283481/src/openagentrelay/runner.py#L24-L47",
+              "https://github.com/ShakespeareLabs/open-agent-relay/blob/87f619b756a91c4ed9b18f05ae8835017e283481/docs/architecture.md#L17-L32"
+            ],
+            "confidence": "source",
+            "notes": "Server command and access settings are CLI arguments or environment variables. The only Relay-owned persisted file found is the caller-id state file, not a configuration surface."
+          },
+          "local": {
+            "status": "unsupported",
+            "paths": [],
+            "sources": [
+              "https://github.com/ShakespeareLabs/open-agent-relay/blob/87f619b756a91c4ed9b18f05ae8835017e283481/src/openagentrelay/cli.py#L17-L47",
+              "https://github.com/ShakespeareLabs/open-agent-relay/blob/87f619b756a91c4ed9b18f05ae8835017e283481/src/openagentrelay/cli.py#L95-L136",
+              "https://github.com/ShakespeareLabs/open-agent-relay/blob/87f619b756a91c4ed9b18f05ae8835017e283481/src/openagentrelay/runner.py#L24-L47",
+              "https://github.com/ShakespeareLabs/open-agent-relay/blob/87f619b756a91c4ed9b18f05ae8835017e283481/docs/architecture.md#L17-L32"
+            ],
+            "confidence": "source",
+            "notes": "Relay does not read a project configuration file; invocation settings come from argv/environment and the child command receives stdin/stdout forwarding."
+          }
+        },
+        "skills": {
+          "global": {
+            "status": "unsupported",
+            "paths": [],
+            "sources": [
+              "https://github.com/ShakespeareLabs/open-agent-relay/blob/87f619b756a91c4ed9b18f05ae8835017e283481/src/openagentrelay/cli.py#L17-L47",
+              "https://github.com/ShakespeareLabs/open-agent-relay/blob/87f619b756a91c4ed9b18f05ae8835017e283481/src/openagentrelay/cli.py#L95-L136",
+              "https://github.com/ShakespeareLabs/open-agent-relay/blob/87f619b756a91c4ed9b18f05ae8835017e283481/src/openagentrelay/runner.py#L24-L47",
+              "https://github.com/ShakespeareLabs/open-agent-relay/blob/87f619b756a91c4ed9b18f05ae8835017e283481/docs/architecture.md#L17-L32"
+            ],
+            "confidence": "inferred",
+            "notes": "Relay exposes no skill directory or discovery mechanism of its own; any skills belong to the underlying command or harness it forwards to."
+          },
+          "local": {
+            "status": "unsupported",
+            "paths": [],
+            "sources": [
+              "https://github.com/ShakespeareLabs/open-agent-relay/blob/87f619b756a91c4ed9b18f05ae8835017e283481/src/openagentrelay/cli.py#L17-L47",
+              "https://github.com/ShakespeareLabs/open-agent-relay/blob/87f619b756a91c4ed9b18f05ae8835017e283481/src/openagentrelay/cli.py#L95-L136",
+              "https://github.com/ShakespeareLabs/open-agent-relay/blob/87f619b756a91c4ed9b18f05ae8835017e283481/src/openagentrelay/runner.py#L24-L47",
+              "https://github.com/ShakespeareLabs/open-agent-relay/blob/87f619b756a91c4ed9b18f05ae8835017e283481/docs/architecture.md#L17-L32"
+            ],
+            "confidence": "inferred",
+            "notes": "Relay exposes no project skill directory or discovery mechanism of its own; any skills belong to the underlying command or harness it forwards to."
+          }
+        },
+        "commands": {
+          "global": {
+            "status": "unsupported",
+            "paths": [],
+            "sources": [
+              "https://github.com/ShakespeareLabs/open-agent-relay/blob/87f619b756a91c4ed9b18f05ae8835017e283481/src/openagentrelay/cli.py#L17-L47",
+              "https://github.com/ShakespeareLabs/open-agent-relay/blob/87f619b756a91c4ed9b18f05ae8835017e283481/src/openagentrelay/cli.py#L95-L136",
+              "https://github.com/ShakespeareLabs/open-agent-relay/blob/87f619b756a91c4ed9b18f05ae8835017e283481/src/openagentrelay/runner.py#L24-L47",
+              "https://github.com/ShakespeareLabs/open-agent-relay/blob/87f619b756a91c4ed9b18f05ae8835017e283481/docs/architecture.md#L17-L32"
+            ],
+            "confidence": "inferred",
+            "notes": "Relay has no global custom-command artifact surface; the served child command is supplied directly as argv."
+          },
+          "local": {
+            "status": "unsupported",
+            "paths": [],
+            "sources": [
+              "https://github.com/ShakespeareLabs/open-agent-relay/blob/87f619b756a91c4ed9b18f05ae8835017e283481/src/openagentrelay/cli.py#L17-L47",
+              "https://github.com/ShakespeareLabs/open-agent-relay/blob/87f619b756a91c4ed9b18f05ae8835017e283481/src/openagentrelay/cli.py#L95-L136",
+              "https://github.com/ShakespeareLabs/open-agent-relay/blob/87f619b756a91c4ed9b18f05ae8835017e283481/src/openagentrelay/runner.py#L24-L47",
+              "https://github.com/ShakespeareLabs/open-agent-relay/blob/87f619b756a91c4ed9b18f05ae8835017e283481/docs/architecture.md#L17-L32"
+            ],
+            "confidence": "inferred",
+            "notes": "Relay has no project custom-command artifact surface; the served child command is supplied directly as argv."
+          }
+        },
+        "agents": {
+          "global": {
+            "status": "unsupported",
+            "paths": [],
+            "sources": [
+              "https://github.com/ShakespeareLabs/open-agent-relay/blob/87f619b756a91c4ed9b18f05ae8835017e283481/src/openagentrelay/cli.py#L17-L47",
+              "https://github.com/ShakespeareLabs/open-agent-relay/blob/87f619b756a91c4ed9b18f05ae8835017e283481/src/openagentrelay/cli.py#L95-L136",
+              "https://github.com/ShakespeareLabs/open-agent-relay/blob/87f619b756a91c4ed9b18f05ae8835017e283481/src/openagentrelay/runner.py#L24-L47",
+              "https://github.com/ShakespeareLabs/open-agent-relay/blob/87f619b756a91c4ed9b18f05ae8835017e283481/docs/architecture.md#L17-L32"
+            ],
+            "confidence": "inferred",
+            "notes": "Relay publishes one existing command as a capability and does not define or discover global agent artifacts itself."
+          },
+          "local": {
+            "status": "unsupported",
+            "paths": [],
+            "sources": [
+              "https://github.com/ShakespeareLabs/open-agent-relay/blob/87f619b756a91c4ed9b18f05ae8835017e283481/src/openagentrelay/cli.py#L17-L47",
+              "https://github.com/ShakespeareLabs/open-agent-relay/blob/87f619b756a91c4ed9b18f05ae8835017e283481/src/openagentrelay/cli.py#L95-L136",
+              "https://github.com/ShakespeareLabs/open-agent-relay/blob/87f619b756a91c4ed9b18f05ae8835017e283481/src/openagentrelay/runner.py#L24-L47",
+              "https://github.com/ShakespeareLabs/open-agent-relay/blob/87f619b756a91c4ed9b18f05ae8835017e283481/docs/architecture.md#L17-L32"
+            ],
+            "confidence": "inferred",
+            "notes": "Relay publishes one existing command as a capability and does not define or discover project agent artifacts itself."
+          }
+        },
+        "agentsSkills": {
+          "global": {
+            "status": "unsupported",
+            "paths": [],
+            "sources": [
+              "https://github.com/ShakespeareLabs/open-agent-relay/blob/87f619b756a91c4ed9b18f05ae8835017e283481/src/openagentrelay/cli.py#L17-L47",
+              "https://github.com/ShakespeareLabs/open-agent-relay/blob/87f619b756a91c4ed9b18f05ae8835017e283481/src/openagentrelay/cli.py#L95-L136",
+              "https://github.com/ShakespeareLabs/open-agent-relay/blob/87f619b756a91c4ed9b18f05ae8835017e283481/src/openagentrelay/runner.py#L24-L47",
+              "https://github.com/ShakespeareLabs/open-agent-relay/blob/87f619b756a91c4ed9b18f05ae8835017e283481/docs/architecture.md#L17-L32"
+            ],
+            "confidence": "inferred",
+            "notes": "Relay does not discover the shared .agents/skills directory itself; that surface belongs to the wrapped agent harness, if any."
+          },
+          "local": {
+            "status": "unsupported",
+            "paths": [],
+            "sources": [
+              "https://github.com/ShakespeareLabs/open-agent-relay/blob/87f619b756a91c4ed9b18f05ae8835017e283481/src/openagentrelay/cli.py#L17-L47",
+              "https://github.com/ShakespeareLabs/open-agent-relay/blob/87f619b756a91c4ed9b18f05ae8835017e283481/src/openagentrelay/cli.py#L95-L136",
+              "https://github.com/ShakespeareLabs/open-agent-relay/blob/87f619b756a91c4ed9b18f05ae8835017e283481/src/openagentrelay/runner.py#L24-L47",
+              "https://github.com/ShakespeareLabs/open-agent-relay/blob/87f619b756a91c4ed9b18f05ae8835017e283481/docs/architecture.md#L17-L32"
+            ],
+            "confidence": "inferred",
+            "notes": "Relay does not discover the shared project .agents/skills directory itself; that surface belongs to the wrapped agent harness, if any."
+          }
+        }
+      },
+      "acp": {
+        "status": "unknown",
+        "sources": [
+          "https://github.com/ShakespeareLabs/open-agent-relay/blob/87f619b756a91c4ed9b18f05ae8835017e283481/docs/architecture.md#L17-L32",
+          "https://github.com/ShakespeareLabs/open-agent-relay/blob/87f619b756a91c4ed9b18f05ae8835017e283481/src/openagentrelay/server.py#L119-L134"
+        ],
+        "confidence": "unknown",
+        "notes": "Checked 2026-11-29. The documented transport is custom HTTP/JSON (openagentrelay-direct-v1), but absence of a documented ACP launch is not treated as proof of non-support under the registry convention."
+      },
+      "mcp": {
+        "status": "unsupported",
+        "mcpJson": "unsupported",
+        "global": {
+          "status": "unsupported",
+          "paths": [],
+          "sources": [
+            "https://github.com/ShakespeareLabs/open-agent-relay/blob/87f619b756a91c4ed9b18f05ae8835017e283481/src/openagentrelay/cli.py#L17-L47",
+            "https://github.com/ShakespeareLabs/open-agent-relay/blob/87f619b756a91c4ed9b18f05ae8835017e283481/src/openagentrelay/cli.py#L95-L136",
+            "https://github.com/ShakespeareLabs/open-agent-relay/blob/87f619b756a91c4ed9b18f05ae8835017e283481/src/openagentrelay/runner.py#L24-L47",
+            "https://github.com/ShakespeareLabs/open-agent-relay/blob/87f619b756a91c4ed9b18f05ae8835017e283481/docs/architecture.md#L17-L32"
+          ],
+          "confidence": "source",
+          "notes": "Relay has no native global MCP server configuration file or MCP client surface."
+        },
+        "local": {
+          "status": "unsupported",
+          "paths": [],
+          "sources": [
+            "https://github.com/ShakespeareLabs/open-agent-relay/blob/87f619b756a91c4ed9b18f05ae8835017e283481/src/openagentrelay/cli.py#L17-L47",
+            "https://github.com/ShakespeareLabs/open-agent-relay/blob/87f619b756a91c4ed9b18f05ae8835017e283481/src/openagentrelay/cli.py#L95-L136",
+            "https://github.com/ShakespeareLabs/open-agent-relay/blob/87f619b756a91c4ed9b18f05ae8835017e283481/src/openagentrelay/runner.py#L24-L47",
+            "https://github.com/ShakespeareLabs/open-agent-relay/blob/87f619b756a91c4ed9b18f05ae8835017e283481/docs/architecture.md#L17-L32"
+          ],
+          "confidence": "source",
+          "notes": "Relay has no project MCP configuration surface and does not read .mcp.json."
+        },
+        "sources": [
+          "https://github.com/ShakespeareLabs/open-agent-relay/blob/87f619b756a91c4ed9b18f05ae8835017e283481/src/openagentrelay/cli.py#L17-L47",
+          "https://github.com/ShakespeareLabs/open-agent-relay/blob/87f619b756a91c4ed9b18f05ae8835017e283481/src/openagentrelay/cli.py#L95-L136",
+          "https://github.com/ShakespeareLabs/open-agent-relay/blob/87f619b756a91c4ed9b18f05ae8835017e283481/src/openagentrelay/runner.py#L24-L47",
+          "https://github.com/ShakespeareLabs/open-agent-relay/blob/87f619b756a91c4ed9b18f05ae8835017e283481/docs/architecture.md#L17-L32"
+        ],
+        "confidence": "source",
+        "notes": "Relay itself is an argv/environment CLI and HTTP/JSON relay with stdin/stdout forwarding to the child command, not an MCP client; no .mcp.json reader or native MCP server configuration is present."
       }
     },
     {

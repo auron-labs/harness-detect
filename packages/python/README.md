@@ -31,6 +31,10 @@ print(codex.support.config.global_.status)
 print(len(list_harness_support()))
 ```
 
+## Detection semantics
+
+A harness counts as installed when either a matching executable is found on `PATH` or one or more owned config, state, cache, install, or project paths exist. Paths marked `shared: true` are read/discovery locations owned by another tool or shared by convention. They remain in the resolved `paths` result with accurate `exists` values, but they are excluded from `matched_paths` and `reasons` and are not installation evidence.
+
 ## Exported API
 
 - `get_raw_harness_data()` returns the full registry object.
