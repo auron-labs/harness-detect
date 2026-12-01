@@ -188,6 +188,8 @@ def to_registry_json(value: Any) -> Any:
                 continue
             if item.name in _OMIT_EMPTY_LISTS and len(field_value) == 0:
                 continue
+            if item.name == "shared" and field_value is False:
+                continue
             if item.name == "defaults" and len(field_value) == 0:
                 continue
             out[_json_name(item.name)] = to_registry_json(field_value)
@@ -311,6 +313,7 @@ def normalize_check_result(
                     "id": path.id,
                     "path": normalize_path_value(path.path, roots),
                     "exists": bool(path.exists),
+                    "shared": bool(path.shared),
                 }
                 for path in result.paths
             ),

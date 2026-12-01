@@ -75,13 +75,18 @@ const resolveHarnessRoots = (harness, baseEnv) => {
   const resolved = { ...baseEnv };
 
   for (const root of harness.roots || []) {
-    const envVal = root.env ? lookupEnv(baseEnv, root.env) : undefined;
+    const overridesEnabled =
+      !root.overrideWhen || lookupEnv(baseEnv, root.overrideWhen) !== undefined;
+
+    const envVal =
+      overridesEnabled && root.env ? lookupEnv(baseEnv, root.env) : undefined;
 
     // fallbackEnv preserves products that use a legacy override when the
     // preferred override is absent, before applying their static fallback.
-    const fallbackEnvVal = root.fallbackEnv
-      ? lookupEnv(baseEnv, root.fallbackEnv)
-      : undefined;
+    const fallbackEnvVal =
+      overridesEnabled && root.fallbackEnv
+        ? lookupEnv(baseEnv, root.fallbackEnv)
+        : undefined;
 
     let value;
 
@@ -526,7 +531,11 @@ export const checkHarness = (input, options = {}) => {
   const env = resolveHarnessRoots(harness, baseEnv);
   const executablePath = findExecutable(harness.executables || [], env);
   const paths = resolvePaths(harness, env);
-  const matchedPaths = paths.filter((entry) => entry.exists);
+
+  const matchedPaths = paths.filter(
+    (entry) => entry.exists && entry.shared !== true
+  );
+
   const reasons = [];
 
   if (executablePath) {

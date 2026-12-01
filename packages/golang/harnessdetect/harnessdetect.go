@@ -89,10 +89,12 @@ type HarnessEnvVar struct {
 
 // HarnessPathSpec is one path template to check for a harness.
 type HarnessPathSpec struct {
-	ID        string   `json:"id"`
-	Category  string   `json:"category"`
-	Kind      string   `json:"kind"`
-	Template  string   `json:"template"`
+	ID       string `json:"id"`
+	Category string `json:"category"`
+	Kind     string `json:"kind"`
+	Template string `json:"template"`
+	// Shared marks a location the harness reads or discovers but does not own.
+	Shared    bool     `json:"shared,omitempty"`
 	Platforms []string `json:"platforms,omitempty"`
 }
 
@@ -188,11 +190,12 @@ type HarnessACPRecord struct {
 
 // HarnessRootDef declares a derived template variable for a harness.
 type HarnessRootDef struct {
-	Name        string `json:"name"`
-	Env         string `json:"env,omitempty"`
-	Use         string `json:"use,omitempty"`
-	Fallback    string `json:"fallback"`
-	FallbackEnv string `json:"fallbackEnv,omitempty"`
+	Name         string `json:"name"`
+	Env          string `json:"env,omitempty"`
+	Use          string `json:"use,omitempty"`
+	Fallback     string `json:"fallback"`
+	FallbackEnv  string `json:"fallbackEnv,omitempty"`
+	OverrideWhen string `json:"overrideWhen,omitempty"`
 }
 
 // HarnessInstallation describes one documented installation method.
@@ -427,6 +430,7 @@ func clonePathSpecs(paths []HarnessPathSpec) []HarnessPathSpec {
 			Category:  path.Category,
 			Kind:      path.Kind,
 			Template:  path.Template,
+			Shared:    path.Shared,
 			Platforms: slices.Clone(path.Platforms),
 		}
 	}
@@ -477,6 +481,7 @@ func cloneResolvedPaths(paths []ResolvedHarnessPath) []ResolvedHarnessPath {
 				Category:  path.Category,
 				Kind:      path.Kind,
 				Template:  path.Template,
+				Shared:    path.Shared,
 				Platforms: slices.Clone(path.Platforms),
 			},
 			Path:   path.Path,
@@ -526,7 +531,7 @@ func CheckHarness(input string, options CheckOptions) (HarnessCheckResult, error
 	}
 
 	for _, entry := range paths {
-		if entry.Exists {
+		if entry.Exists && !entry.Shared {
 			matchedPaths = append(matchedPaths, entry)
 			reasons = append(reasons, entry.Category+":"+entry.ID)
 		}
@@ -718,12 +723,16 @@ func resolveHarnessRoots(harness HarnessDefinition, baseEnv map[string]string) m
 
 	for _, root := range harness.Roots {
 		var value string
+		overridesEnabled := root.OverrideWhen == ""
+		if !overridesEnabled {
+			_, overridesEnabled = lookupEnv(baseEnv, root.OverrideWhen)
+		}
 		envVal := ""
-		if root.Env != "" {
+		if overridesEnabled && root.Env != "" {
 			envVal = envValue(baseEnv, root.Env)
 		}
 		fallbackEnvVal := ""
-		if root.FallbackEnv != "" {
+		if overridesEnabled && root.FallbackEnv != "" {
 			fallbackEnvVal = envValue(baseEnv, root.FallbackEnv)
 		}
 
@@ -861,6 +870,7 @@ func resolvePaths(harness HarnessDefinition, env map[string]string) []ResolvedHa
 				Category:  entry.Category,
 				Kind:      entry.Kind,
 				Template:  entry.Template,
+				Shared:    entry.Shared,
 				Platforms: slices.Clone(entry.Platforms),
 			},
 			Path:   stringPointerOrNil(resolved),

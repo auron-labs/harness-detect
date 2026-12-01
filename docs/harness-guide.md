@@ -100,7 +100,7 @@ Checklist:
 - `key` stays stable, lowercase, and hyphenated as needed. **Never rename an existing key.**
 - `aliases`, `executables`, `paths`, and `env` must still exist even when empty.
 - `installations` must still exist even when the metadata is minimal.
-- Each `paths[]` item must include `id`, `category`, `kind`, and `template`.
+- Each `paths[]` item must include `id`, `category`, `kind`, and `template`; add `shared: true` when the entry is intentionally kept as detection data even though the harness only reads or discovers a location owned by another product or shared convention.
 - Use `category` values that match the schema: `install`, `config`, `state`, `cache`, `project`.
 - Use `kind` values that match the schema: `file` or `dir`.
 - Add `platforms` only when the rule is truly platform-specific and you have evidence.
@@ -115,7 +115,7 @@ Checklist:
 - Keep top-level registry `version` at `1`. The per-harness `version` string is different: set it to the upstream release you verified against (no leading `v`) and update it whenever you re-verify the entry.
 - `support.agentsSkills` covers only the shared `.agents/skills` directory, read by default. Supported leaves list `${HOME}/.agents/skills` (global) or `${CWD}/.agents/skills` (local). A documented override can replace `${HOME}` in the global path with a derived root that defaults to `${HOME}`. Opt-in discovery is `unsupported` with a note.
 - `mcp.mcpJson` covers only the project-root `.mcp.json`; vendor files such as `.cursor/mcp.json` belong in `mcp.local.paths`. Supported scopes with paths need `format` and `keyPath`, and the entry needs a `serverFormat` taken from the docs' own stdio and remote examples. See [MCP metadata](./configuration.md#mcp-metadata-mcp).
-- Do not add shared paths (`.mcp.json`, `AGENTS.md`, `.agents/...`, `.claude/skills`) as detection `paths`; they are read by many products and cause false positives.
+- Do not add shared paths (`.mcp.json`, `AGENTS.md`, `.agents/...`, `.claude/skills`) as unqualified detection evidence; they are read by many products and cause false positives. Prefer recording them in `support` or `mcp`. If a read-only discovery location is intentionally kept in detection `paths` for resolved-path consumers, mark it `shared: true` so it stays in `paths` with `exists` but cannot enter `matchedPaths`, `reasons`, or installed status.
 - Keep contributor-facing support documentation aligned across `docs/api.md`, `docs/configuration.md`, and `docs/support-matrix.md`.
 - After editing `support`, regenerate `docs/support-matrix.md` and run `mise run docs:check` so stale generated docs fail locally before CI.
 - When upgrading a leaf from `unknown`, prefer the evidence order official docs first, then upstream source, then observed installs; leave the leaf `unknown` if none of those produce defensible evidence.
@@ -150,7 +150,8 @@ Rules:
 
 - Prefer derived roots like `${CODEX_ROOT}` or `${GEMINI_ROOT}` over repeating raw `${HOME}/...` templates.
 - Use `use` when the documented override needs transformation before becoming the effective root. Use `fallbackEnv` when an upstream primary override falls back to a legacy environment variable before the static fallback.
-- Keep `env[]` descriptions in sync with any root overrides you model.
+- Use `overrideWhen` when upstream honors overrides only under a feature-flag variable. The gate checks presence, not truthiness: an empty flag value still enables the override chain, while an absent flag makes the root resolve its static `fallback`.
+- Keep `env[]` descriptions in sync with any root overrides and gates you model.
 - Do not add env vars to `env[]` unless they are real, documented variables.
 
 ## 6. Source URL expectations
