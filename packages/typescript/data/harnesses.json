@@ -45726,6 +45726,328 @@
           }
         }
       }
+    },
+    {
+      "key": "openagentrelay",
+      "name": "OpenAgentRelay",
+      "version": "0.1.0",
+      "aliases": [
+        "open-agent-relay",
+        "ShakespeareLabs/open-agent-relay"
+      ],
+      "executables": [],
+      "paths": [
+        {
+          "id": "caller-id",
+          "category": "state",
+          "kind": "file",
+          "template": "${XDG_CONFIG_HOME}/openagentrelay/caller-id"
+        },
+        {
+          "id": "pipx-linux-metadata",
+          "category": "install",
+          "kind": "file",
+          "template": "${OPENAGENTRELAY_PIPX_LINUX_HOME}/venvs/open-agent-relay/pipx_metadata.json",
+          "platforms": [
+            "linux"
+          ]
+        },
+        {
+          "id": "pipx-macos-metadata",
+          "category": "install",
+          "kind": "file",
+          "template": "${OPENAGENTRELAY_PIPX_MACOS_HOME}/venvs/open-agent-relay/pipx_metadata.json",
+          "platforms": [
+            "darwin"
+          ]
+        },
+        {
+          "id": "pipx-macos-xdg-metadata",
+          "category": "install",
+          "kind": "file",
+          "template": "${OPENAGENTRELAY_PIPX_MACOS_XDG_DATA_HOME}/pipx/venvs/open-agent-relay/pipx_metadata.json",
+          "platforms": [
+            "darwin"
+          ]
+        },
+        {
+          "id": "pipx-windows-metadata",
+          "category": "install",
+          "kind": "file",
+          "template": "${OPENAGENTRELAY_PIPX_WINDOWS_HOME}/venvs/open-agent-relay/pipx_metadata.json",
+          "platforms": [
+            "win32"
+          ]
+        },
+        {
+          "id": "pipx-legacy-metadata",
+          "category": "install",
+          "kind": "file",
+          "template": "${HOME}/.local/pipx/venvs/open-agent-relay/pipx_metadata.json"
+        },
+        {
+          "id": "pipx-windows-legacy-metadata",
+          "category": "install",
+          "kind": "file",
+          "template": "${USERPROFILE}/pipx/venvs/open-agent-relay/pipx_metadata.json",
+          "platforms": [
+            "win32"
+          ]
+        }
+      ],
+      "roots": [
+        {
+          "name": "OPENAGENTRELAY_PIPX_LINUX_HOME",
+          "env": "PIPX_HOME",
+          "fallback": "${XDG_DATA_HOME}/pipx"
+        },
+        {
+          "name": "OPENAGENTRELAY_PIPX_MACOS_HOME",
+          "env": "PIPX_HOME",
+          "fallback": "${HOME}/Library/Application Support/pipx"
+        },
+        {
+          "name": "OPENAGENTRELAY_PIPX_WINDOWS_LOCALAPPDATA",
+          "env": "LOCALAPPDATA",
+          "fallback": "${USERPROFILE}/AppData/Local"
+        },
+        {
+          "name": "OPENAGENTRELAY_PIPX_WINDOWS_HOME",
+          "env": "PIPX_HOME",
+          "fallback": "${OPENAGENTRELAY_PIPX_WINDOWS_LOCALAPPDATA}/pipx/pipx"
+        },
+        {
+          "name": "OPENAGENTRELAY_PIPX_MACOS_XDG_DATA_HOME",
+          "env": "XDG_DATA_HOME",
+          "fallback": ""
+        }
+      ],
+      "env": [
+        {
+          "name": "XDG_CONFIG_HOME",
+          "description": "Redirects the config root used for the stored caller identity; defaults to ~/.config."
+        },
+        {
+          "name": "RELAY_ACCESS_KEY",
+          "description": "Supplies the shared bearer key for relay serve or relay ask when the corresponding CLI option is omitted."
+        },
+        {
+          "name": "RELAY_CALLER_ID",
+          "description": "Supplies the caller identity for Relay-managed conversations without reading or creating the caller-id state file."
+        },
+        {
+          "name": "PIPX_HOME",
+          "description": "Overrides the pipx virtual-environment root used as package-installation evidence."
+        },
+        {
+          "name": "XDG_DATA_HOME",
+          "description": "Redirects the platformdirs data root used by pipx on Linux, and on macOS when explicitly set."
+        }
+      ],
+      "sources": [
+        "https://github.com/ShakespeareLabs/open-agent-relay/blob/87f619b756a91c4ed9b18f05ae8835017e283481/README.md#L50-L67",
+        "https://github.com/ShakespeareLabs/open-agent-relay/blob/87f619b756a91c4ed9b18f05ae8835017e283481/pyproject.toml#L5-L10",
+        "https://github.com/ShakespeareLabs/open-agent-relay/blob/87f619b756a91c4ed9b18f05ae8835017e283481/pyproject.toml#L34-L35",
+        "https://github.com/ShakespeareLabs/open-agent-relay/blob/87f619b756a91c4ed9b18f05ae8835017e283481/src/openagentrelay/cli.py#L159-L173",
+        "https://pypi.org/project/open-agent-relay/0.1.0/",
+        "https://pipx.pypa.io/stable/reference/environment-variables.html#settable-variables",
+        "https://pipx.pypa.io/stable/reference/environment-variables.html#legacy-fallback-home",
+        "https://pipx.pypa.io/stable/reference/metadata.html#on-disk-metadata",
+        "https://platformdirs.readthedocs.io/en/stable/parameters.html#xdg-environment-variables"
+      ],
+      "installations": [
+        {
+          "method": "pipx",
+          "package": "open-agent-relay",
+          "command": "pipx install open-agent-relay",
+          "url": "https://github.com/ShakespeareLabs/open-agent-relay/blob/87f619b756a91c4ed9b18f05ae8835017e283481/README.md#L50-L59",
+          "notes": "Requires Python 3.11 or newer. The real console script is relay, but that basename is deliberately not detection evidence because it is too generic. pipx --global installs, uv tool installs, and stateless or direct callers without caller-id state remain false negatives."
+        },
+        {
+          "method": "pip",
+          "package": "open-agent-relay",
+          "command": "python -m pip install open-agent-relay",
+          "url": "https://github.com/ShakespeareLabs/open-agent-relay/blob/87f619b756a91c4ed9b18f05ae8835017e283481/README.md#L61-L67",
+          "notes": "Requires Python 3.11 or newer. pip installations in arbitrary virtual environments have no portable, package-specific filesystem evidence and are not detected unless caller-id state exists."
+        }
+      ],
+      "support": {
+        "config": {
+          "global": {
+            "status": "unsupported",
+            "paths": [],
+            "sources": [
+              "https://github.com/ShakespeareLabs/open-agent-relay/blob/87f619b756a91c4ed9b18f05ae8835017e283481/src/openagentrelay/cli.py#L17-L47",
+              "https://github.com/ShakespeareLabs/open-agent-relay/blob/87f619b756a91c4ed9b18f05ae8835017e283481/src/openagentrelay/cli.py#L95-L136",
+              "https://github.com/ShakespeareLabs/open-agent-relay/blob/87f619b756a91c4ed9b18f05ae8835017e283481/src/openagentrelay/runner.py#L24-L47",
+              "https://github.com/ShakespeareLabs/open-agent-relay/blob/87f619b756a91c4ed9b18f05ae8835017e283481/docs/architecture.md#L17-L32"
+            ],
+            "confidence": "source",
+            "notes": "Server command and access settings are CLI arguments or environment variables. The only Relay-owned persisted file found is the caller-id state file, not a configuration surface."
+          },
+          "local": {
+            "status": "unsupported",
+            "paths": [],
+            "sources": [
+              "https://github.com/ShakespeareLabs/open-agent-relay/blob/87f619b756a91c4ed9b18f05ae8835017e283481/src/openagentrelay/cli.py#L17-L47",
+              "https://github.com/ShakespeareLabs/open-agent-relay/blob/87f619b756a91c4ed9b18f05ae8835017e283481/src/openagentrelay/cli.py#L95-L136",
+              "https://github.com/ShakespeareLabs/open-agent-relay/blob/87f619b756a91c4ed9b18f05ae8835017e283481/src/openagentrelay/runner.py#L24-L47",
+              "https://github.com/ShakespeareLabs/open-agent-relay/blob/87f619b756a91c4ed9b18f05ae8835017e283481/docs/architecture.md#L17-L32"
+            ],
+            "confidence": "source",
+            "notes": "Relay does not read a project configuration file; invocation settings come from argv/environment and the child command receives stdin/stdout forwarding."
+          }
+        },
+        "skills": {
+          "global": {
+            "status": "unsupported",
+            "paths": [],
+            "sources": [
+              "https://github.com/ShakespeareLabs/open-agent-relay/blob/87f619b756a91c4ed9b18f05ae8835017e283481/src/openagentrelay/cli.py#L17-L47",
+              "https://github.com/ShakespeareLabs/open-agent-relay/blob/87f619b756a91c4ed9b18f05ae8835017e283481/src/openagentrelay/cli.py#L95-L136",
+              "https://github.com/ShakespeareLabs/open-agent-relay/blob/87f619b756a91c4ed9b18f05ae8835017e283481/src/openagentrelay/runner.py#L24-L47",
+              "https://github.com/ShakespeareLabs/open-agent-relay/blob/87f619b756a91c4ed9b18f05ae8835017e283481/docs/architecture.md#L17-L32"
+            ],
+            "confidence": "inferred",
+            "notes": "Relay exposes no skill directory or discovery mechanism of its own; any skills belong to the underlying command or harness it forwards to."
+          },
+          "local": {
+            "status": "unsupported",
+            "paths": [],
+            "sources": [
+              "https://github.com/ShakespeareLabs/open-agent-relay/blob/87f619b756a91c4ed9b18f05ae8835017e283481/src/openagentrelay/cli.py#L17-L47",
+              "https://github.com/ShakespeareLabs/open-agent-relay/blob/87f619b756a91c4ed9b18f05ae8835017e283481/src/openagentrelay/cli.py#L95-L136",
+              "https://github.com/ShakespeareLabs/open-agent-relay/blob/87f619b756a91c4ed9b18f05ae8835017e283481/src/openagentrelay/runner.py#L24-L47",
+              "https://github.com/ShakespeareLabs/open-agent-relay/blob/87f619b756a91c4ed9b18f05ae8835017e283481/docs/architecture.md#L17-L32"
+            ],
+            "confidence": "inferred",
+            "notes": "Relay exposes no project skill directory or discovery mechanism of its own; any skills belong to the underlying command or harness it forwards to."
+          }
+        },
+        "commands": {
+          "global": {
+            "status": "unsupported",
+            "paths": [],
+            "sources": [
+              "https://github.com/ShakespeareLabs/open-agent-relay/blob/87f619b756a91c4ed9b18f05ae8835017e283481/src/openagentrelay/cli.py#L17-L47",
+              "https://github.com/ShakespeareLabs/open-agent-relay/blob/87f619b756a91c4ed9b18f05ae8835017e283481/src/openagentrelay/cli.py#L95-L136",
+              "https://github.com/ShakespeareLabs/open-agent-relay/blob/87f619b756a91c4ed9b18f05ae8835017e283481/src/openagentrelay/runner.py#L24-L47",
+              "https://github.com/ShakespeareLabs/open-agent-relay/blob/87f619b756a91c4ed9b18f05ae8835017e283481/docs/architecture.md#L17-L32"
+            ],
+            "confidence": "inferred",
+            "notes": "Relay has no global custom-command artifact surface; the served child command is supplied directly as argv."
+          },
+          "local": {
+            "status": "unsupported",
+            "paths": [],
+            "sources": [
+              "https://github.com/ShakespeareLabs/open-agent-relay/blob/87f619b756a91c4ed9b18f05ae8835017e283481/src/openagentrelay/cli.py#L17-L47",
+              "https://github.com/ShakespeareLabs/open-agent-relay/blob/87f619b756a91c4ed9b18f05ae8835017e283481/src/openagentrelay/cli.py#L95-L136",
+              "https://github.com/ShakespeareLabs/open-agent-relay/blob/87f619b756a91c4ed9b18f05ae8835017e283481/src/openagentrelay/runner.py#L24-L47",
+              "https://github.com/ShakespeareLabs/open-agent-relay/blob/87f619b756a91c4ed9b18f05ae8835017e283481/docs/architecture.md#L17-L32"
+            ],
+            "confidence": "inferred",
+            "notes": "Relay has no project custom-command artifact surface; the served child command is supplied directly as argv."
+          }
+        },
+        "agents": {
+          "global": {
+            "status": "unsupported",
+            "paths": [],
+            "sources": [
+              "https://github.com/ShakespeareLabs/open-agent-relay/blob/87f619b756a91c4ed9b18f05ae8835017e283481/src/openagentrelay/cli.py#L17-L47",
+              "https://github.com/ShakespeareLabs/open-agent-relay/blob/87f619b756a91c4ed9b18f05ae8835017e283481/src/openagentrelay/cli.py#L95-L136",
+              "https://github.com/ShakespeareLabs/open-agent-relay/blob/87f619b756a91c4ed9b18f05ae8835017e283481/src/openagentrelay/runner.py#L24-L47",
+              "https://github.com/ShakespeareLabs/open-agent-relay/blob/87f619b756a91c4ed9b18f05ae8835017e283481/docs/architecture.md#L17-L32"
+            ],
+            "confidence": "inferred",
+            "notes": "Relay publishes one existing command as a capability and does not define or discover global agent artifacts itself."
+          },
+          "local": {
+            "status": "unsupported",
+            "paths": [],
+            "sources": [
+              "https://github.com/ShakespeareLabs/open-agent-relay/blob/87f619b756a91c4ed9b18f05ae8835017e283481/src/openagentrelay/cli.py#L17-L47",
+              "https://github.com/ShakespeareLabs/open-agent-relay/blob/87f619b756a91c4ed9b18f05ae8835017e283481/src/openagentrelay/cli.py#L95-L136",
+              "https://github.com/ShakespeareLabs/open-agent-relay/blob/87f619b756a91c4ed9b18f05ae8835017e283481/src/openagentrelay/runner.py#L24-L47",
+              "https://github.com/ShakespeareLabs/open-agent-relay/blob/87f619b756a91c4ed9b18f05ae8835017e283481/docs/architecture.md#L17-L32"
+            ],
+            "confidence": "inferred",
+            "notes": "Relay publishes one existing command as a capability and does not define or discover project agent artifacts itself."
+          }
+        },
+        "agentsSkills": {
+          "global": {
+            "status": "unsupported",
+            "paths": [],
+            "sources": [
+              "https://github.com/ShakespeareLabs/open-agent-relay/blob/87f619b756a91c4ed9b18f05ae8835017e283481/src/openagentrelay/cli.py#L17-L47",
+              "https://github.com/ShakespeareLabs/open-agent-relay/blob/87f619b756a91c4ed9b18f05ae8835017e283481/src/openagentrelay/cli.py#L95-L136",
+              "https://github.com/ShakespeareLabs/open-agent-relay/blob/87f619b756a91c4ed9b18f05ae8835017e283481/src/openagentrelay/runner.py#L24-L47",
+              "https://github.com/ShakespeareLabs/open-agent-relay/blob/87f619b756a91c4ed9b18f05ae8835017e283481/docs/architecture.md#L17-L32"
+            ],
+            "confidence": "inferred",
+            "notes": "Relay does not discover the shared .agents/skills directory itself; that surface belongs to the wrapped agent harness, if any."
+          },
+          "local": {
+            "status": "unsupported",
+            "paths": [],
+            "sources": [
+              "https://github.com/ShakespeareLabs/open-agent-relay/blob/87f619b756a91c4ed9b18f05ae8835017e283481/src/openagentrelay/cli.py#L17-L47",
+              "https://github.com/ShakespeareLabs/open-agent-relay/blob/87f619b756a91c4ed9b18f05ae8835017e283481/src/openagentrelay/cli.py#L95-L136",
+              "https://github.com/ShakespeareLabs/open-agent-relay/blob/87f619b756a91c4ed9b18f05ae8835017e283481/src/openagentrelay/runner.py#L24-L47",
+              "https://github.com/ShakespeareLabs/open-agent-relay/blob/87f619b756a91c4ed9b18f05ae8835017e283481/docs/architecture.md#L17-L32"
+            ],
+            "confidence": "inferred",
+            "notes": "Relay does not discover the shared project .agents/skills directory itself; that surface belongs to the wrapped agent harness, if any."
+          }
+        }
+      },
+      "acp": {
+        "status": "unknown",
+        "sources": [
+          "https://github.com/ShakespeareLabs/open-agent-relay/blob/87f619b756a91c4ed9b18f05ae8835017e283481/docs/architecture.md#L17-L32",
+          "https://github.com/ShakespeareLabs/open-agent-relay/blob/87f619b756a91c4ed9b18f05ae8835017e283481/src/openagentrelay/server.py#L119-L134"
+        ],
+        "confidence": "unknown",
+        "notes": "Checked 2026-11-29. The documented transport is custom HTTP/JSON (openagentrelay-direct-v1), but absence of a documented ACP launch is not treated as proof of non-support under the registry convention."
+      },
+      "mcp": {
+        "status": "unsupported",
+        "mcpJson": "unsupported",
+        "global": {
+          "status": "unsupported",
+          "paths": [],
+          "sources": [
+            "https://github.com/ShakespeareLabs/open-agent-relay/blob/87f619b756a91c4ed9b18f05ae8835017e283481/src/openagentrelay/cli.py#L17-L47",
+            "https://github.com/ShakespeareLabs/open-agent-relay/blob/87f619b756a91c4ed9b18f05ae8835017e283481/src/openagentrelay/cli.py#L95-L136",
+            "https://github.com/ShakespeareLabs/open-agent-relay/blob/87f619b756a91c4ed9b18f05ae8835017e283481/src/openagentrelay/runner.py#L24-L47",
+            "https://github.com/ShakespeareLabs/open-agent-relay/blob/87f619b756a91c4ed9b18f05ae8835017e283481/docs/architecture.md#L17-L32"
+          ],
+          "confidence": "source",
+          "notes": "Relay has no native global MCP server configuration file or MCP client surface."
+        },
+        "local": {
+          "status": "unsupported",
+          "paths": [],
+          "sources": [
+            "https://github.com/ShakespeareLabs/open-agent-relay/blob/87f619b756a91c4ed9b18f05ae8835017e283481/src/openagentrelay/cli.py#L17-L47",
+            "https://github.com/ShakespeareLabs/open-agent-relay/blob/87f619b756a91c4ed9b18f05ae8835017e283481/src/openagentrelay/cli.py#L95-L136",
+            "https://github.com/ShakespeareLabs/open-agent-relay/blob/87f619b756a91c4ed9b18f05ae8835017e283481/src/openagentrelay/runner.py#L24-L47",
+            "https://github.com/ShakespeareLabs/open-agent-relay/blob/87f619b756a91c4ed9b18f05ae8835017e283481/docs/architecture.md#L17-L32"
+          ],
+          "confidence": "source",
+          "notes": "Relay has no project MCP configuration surface and does not read .mcp.json."
+        },
+        "sources": [
+          "https://github.com/ShakespeareLabs/open-agent-relay/blob/87f619b756a91c4ed9b18f05ae8835017e283481/src/openagentrelay/cli.py#L17-L47",
+          "https://github.com/ShakespeareLabs/open-agent-relay/blob/87f619b756a91c4ed9b18f05ae8835017e283481/src/openagentrelay/cli.py#L95-L136",
+          "https://github.com/ShakespeareLabs/open-agent-relay/blob/87f619b756a91c4ed9b18f05ae8835017e283481/src/openagentrelay/runner.py#L24-L47",
+          "https://github.com/ShakespeareLabs/open-agent-relay/blob/87f619b756a91c4ed9b18f05ae8835017e283481/docs/architecture.md#L17-L32"
+        ],
+        "confidence": "source",
+        "notes": "Relay itself is an argv/environment CLI and HTTP/JSON relay with stdin/stdout forwarding to the child command, not an MCP client; no .mcp.json reader or native MCP server configuration is present."
+      }
     }
   ]
 }
