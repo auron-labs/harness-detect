@@ -78,6 +78,7 @@ const executablePath: string | null = checkResult.executablePath;
 const firstResolvedPath = checkResult.paths[0]!;
 const resolvedPathValue: string | null = firstResolvedPath.path;
 const resolvedPathExists: boolean = firstResolvedPath.exists;
+const resolvedPathShared: boolean | undefined = firstResolvedPath.shared;
 const matchedPathId: string | undefined = checkResult.matchedPaths[0]?.id;
 const reason: string | undefined = checkResult.reasons[0];
 const harnessAliases: string[] = checkResult.harness.aliases;
@@ -108,6 +109,10 @@ type _ResolvedPathPathIsNullable = Assert<
   IsExact<typeof firstResolvedPath.path, string | null>
 >;
 
+type _ResolvedPathSharedIsOptionalBoolean = Assert<
+  IsExact<typeof firstResolvedPath.shared, boolean | undefined>
+>;
+
 type _HarnessRootsStayOptional = Assert<
   IsExact<
     typeof checkResult.harness.roots,
@@ -116,6 +121,7 @@ type _HarnessRootsStayOptional = Assert<
         env?: string;
         use?: string;
         fallbackEnv?: string;
+        overrideWhen?: string;
         fallback: string;
       }[]
     | undefined
@@ -141,6 +147,8 @@ void executablePath;
 void resolvedPathValue;
 
 void resolvedPathExists;
+
+void resolvedPathShared;
 
 void matchedPathId;
 

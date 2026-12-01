@@ -52,8 +52,15 @@ pub struct HarnessPathSpec {
     pub category: String,
     pub kind: String,
     pub template: String,
+    /// True when this location is read or discovered but not owned by the harness.
+    #[serde(default, skip_serializing_if = "is_false")]
+    pub shared: bool,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub platforms: Vec<String>,
+}
+
+fn is_false(value: &bool) -> bool {
+    !*value
 }
 
 /// One support-related path template.
@@ -318,6 +325,12 @@ pub struct HarnessRootDef {
         skip_serializing_if = "String::is_empty"
     )]
     pub fallback_env: String,
+    #[serde(
+        rename = "overrideWhen",
+        default,
+        skip_serializing_if = "String::is_empty"
+    )]
+    pub override_when: String,
     pub fallback: String,
 }
 
@@ -386,6 +399,8 @@ pub struct ResolvedHarnessPath {
     pub category: String,
     pub kind: String,
     pub template: String,
+    #[serde(default, skip_serializing_if = "is_false")]
+    pub shared: bool,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub platforms: Vec<String>,
     /// `None` when a template placeholder was unresolved (the path is skipped).
@@ -737,8 +752,11 @@ pub fn check_harness(
     let env = resolve_harness_roots(&harness, &base_env);
     let executable_path = find_executable(&harness.executables, &env, false);
     let paths = resolve_paths(&harness, &env);
-    let matched_paths: Vec<ResolvedHarnessPath> =
-        paths.iter().filter(|p| p.exists).cloned().collect();
+    let matched_paths: Vec<ResolvedHarnessPath> = paths
+        .iter()
+        .filter(|p| p.exists && !p.shared)
+        .cloned()
+        .collect();
     let mut reasons: Vec<String> = Vec::new();
 
     if let Some(ref exe) = executable_path {
@@ -980,13 +998,15 @@ fn resolve_harness_roots(
     let mut out = base_env.clone();
 
     for root in &harness.roots {
-        let env_val = if root.env.is_empty() {
+        let overrides_enabled = root.override_when.is_empty()
+            || lookup_env(base_env, &root.override_when, cfg!(windows)).is_some();
+        let env_val = if !overrides_enabled || root.env.is_empty() {
             None
         } else {
             lookup_env(base_env, &root.env, cfg!(windows)).map(String::as_str)
         };
         let env_val_nonempty = env_val.filter(|s| !s.is_empty());
-        let fallback_env_val = if root.fallback_env.is_empty() {
+        let fallback_env_val = if !overrides_enabled || root.fallback_env.is_empty() {
             None
         } else {
             lookup_env(base_env, &root.fallback_env, cfg!(windows)).filter(|s| !s.is_empty())
@@ -1210,6 +1230,7 @@ fn resolve_paths(
                 category: entry.category.clone(),
                 kind: entry.kind.clone(),
                 template: entry.template.clone(),
+                shared: entry.shared,
                 platforms: entry.platforms.clone(),
                 path: resolved,
                 exists,
