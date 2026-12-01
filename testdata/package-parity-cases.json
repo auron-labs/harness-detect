@@ -17140,6 +17140,243 @@
         "executablePath": null,
         "matchedPathIds": []
       }
+    },
+    {
+      "id": "check-pearai-config-json",
+      "operation": "checkHarness",
+      "input": "pearai",
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": ""
+      },
+      "setup": [
+        {
+          "type": "file",
+          "path": "${HOME}/.pearai/config.json",
+          "content": "{}"
+        }
+      ],
+      "expect": {
+        "key": "pearai",
+        "installed": true,
+        "executablePath": null,
+        "matchedPathIds": ["config-json"],
+        "pathAssertions": [
+          {
+            "id": "config-json",
+            "path": "${HOME}/.pearai/config.json",
+            "exists": true
+          },
+          {
+            "id": "config-ts",
+            "path": "${HOME}/.pearai/config.ts",
+            "exists": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-pearai-config-ts",
+      "operation": "checkHarness",
+      "input": "pearai",
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": ""
+      },
+      "setup": [
+        {
+          "type": "file",
+          "path": "${HOME}/.pearai/config.ts",
+          "content": "export function modifyConfig(config) { return config; }\n"
+        }
+      ],
+      "expect": {
+        "key": "pearai",
+        "installed": true,
+        "executablePath": null,
+        "matchedPathIds": ["config-ts"],
+        "pathAssertions": [
+          {
+            "id": "config-json",
+            "path": "${HOME}/.pearai/config.json",
+            "exists": false
+          },
+          {
+            "id": "config-ts",
+            "path": "${HOME}/.pearai/config.ts",
+            "exists": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-pearai-continue-global-dir-override",
+      "operation": "checkHarness",
+      "input": "pearai",
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "CONTINUE_GLOBAL_DIR": "${TMP}/pearai-home",
+        "PATH": ""
+      },
+      "setup": [
+        {
+          "type": "file",
+          "path": "${TMP}/pearai-home/config.json",
+          "content": "{}"
+        },
+        {
+          "type": "file",
+          "path": "${TMP}/pearai-home/config.ts",
+          "content": "export function modifyConfig(config) { return config; }\n"
+        }
+      ],
+      "expect": {
+        "key": "pearai",
+        "installed": true,
+        "executablePath": null,
+        "matchedPathIds": ["config-json", "config-ts"],
+        "pathAssertions": [
+          {
+            "id": "config-json",
+            "path": "${TMP}/pearai-home/config.json",
+            "exists": true
+          },
+          {
+            "id": "config-ts",
+            "path": "${TMP}/pearai-home/config.ts",
+            "exists": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-pearai-executable-alias",
+      "operation": "checkHarness",
+      "input": "trypear/pearai-app",
+      "platforms": ["darwin", "linux"],
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": "${BIN}"
+      },
+      "setup": [
+        {
+          "type": "executable",
+          "path": "${BIN}/pearai",
+          "content": "#!/bin/sh\nexit 0\n"
+        }
+      ],
+      "expect": {
+        "key": "pearai",
+        "installed": true,
+        "executablePath": "${BIN}/pearai",
+        "matchedPathIds": []
+      }
+    },
+    {
+      "id": "check-pearai-ignores-integrated-tooling",
+      "operation": "checkHarness",
+      "input": "pearai",
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": ""
+      },
+      "setup": [
+        {
+          "type": "file",
+          "path": "${HOME}/.aider.conf.yml",
+          "content": "model: claude\n"
+        },
+        {
+          "type": "file",
+          "path": "${HOME}/.continue/config.yaml",
+          "content": "name: continue\n"
+        },
+        {
+          "type": "file",
+          "path": "${CWD}/.roo/mcp.json",
+          "content": "{\"mcpServers\":{}}\n"
+        }
+      ],
+      "expect": {
+        "key": "pearai",
+        "installed": false,
+        "executablePath": null,
+        "matchedPathIds": [],
+        "pathAssertions": [
+          {
+            "id": "config-json",
+            "path": "${HOME}/.pearai/config.json",
+            "exists": false
+          },
+          {
+            "id": "config-ts",
+            "path": "${HOME}/.pearai/config.ts",
+            "exists": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "translate-pearai-project-transports",
+      "operation": "translateMcpJson",
+      "input": "pearai",
+      "scope": "local",
+      "mcpJson": {
+        "mcpServers": {
+          "docs": {
+            "type": "http",
+            "url": "https://example.com/mcp"
+          },
+          "events": {
+            "type": "sse",
+            "url": "https://example.com/events",
+            "headers": {
+              "X-Client": "test"
+            }
+          },
+          "local": {
+            "command": "mcp-tool",
+            "args": ["--stdio"],
+            "env": {
+              "MODE": "test"
+            }
+          }
+        }
+      },
+      "expect": {
+        "scope": "local",
+        "format": "json",
+        "keyPath": ["mcpServers"],
+        "config": {
+          "mcpServers": {
+            "events": {
+              "type": "sse",
+              "url": "https://example.com/events",
+              "headers": {
+                "X-Client": "test"
+              }
+            },
+            "local": {
+              "command": "mcp-tool",
+              "args": ["--stdio"],
+              "env": {
+                "MODE": "test"
+              }
+            }
+          }
+        },
+        "skipped": [
+          {
+            "name": "docs",
+            "reason": "unsupported transport: http"
+          }
+        ]
+      }
     }
   ]
 }
