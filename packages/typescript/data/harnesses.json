@@ -44156,6 +44156,1320 @@
       }
     },
     {
+      "key": "babyagi",
+      "name": "BabyAGI",
+      "version": "0.1.4",
+      "aliases": [
+        "yoheinakajima/babyagi"
+      ],
+      "executables": [],
+      "paths": [
+        {
+          "id": "functionz-local-db-source",
+          "category": "install",
+          "kind": "file",
+          "template": "${CWD}/babyagi/functionz/db/local_db.py"
+        },
+        {
+          "id": "functionz-database",
+          "category": "state",
+          "kind": "file",
+          "template": "${CWD}/funztionz.db"
+        }
+      ],
+      "env": [],
+      "sources": [
+        "https://github.com/yoheinakajima/babyagi/blob/fa8930ebe72a82e5ad57b356e7cbec96290e5bb2/README.md",
+        "https://github.com/yoheinakajima/babyagi/blob/fa8930ebe72a82e5ad57b356e7cbec96290e5bb2/babyagi/functionz/db/local_db.py",
+        "https://pypi.org/project/babyagi/0.1.4/",
+        "https://files.pythonhosted.org/packages/b7/4b/1c1ee1561130e6b3fb5e97f08704543959d7d0c55ca1c3bd2ad51bc10dc4/babyagi-0.1.4-py3-none-any.whl"
+      ],
+      "installations": [
+        {
+          "method": "pip",
+          "package": "babyagi",
+          "command": "pip install babyagi",
+          "url": "https://github.com/yoheinakajima/babyagi/blob/fa8930ebe72a82e5ad57b356e7cbec96290e5bb2/README.md",
+          "notes": "Verified against PyPI babyagi 0.1.4. The 0.1.4 wheel declares the console script babyagi = babyagi.main:main but omits babyagi/main.py, so the generated shim is broken and executables intentionally remains empty."
+        }
+      ],
+      "support": {
+        "config": {
+          "global": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          },
+          "local": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          }
+        },
+        "skills": {
+          "global": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          },
+          "local": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          }
+        },
+        "commands": {
+          "global": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          },
+          "local": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          }
+        },
+        "agents": {
+          "global": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          },
+          "local": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          }
+        },
+        "agentsSkills": {
+          "global": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          },
+          "local": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          }
+        }
+      },
+      "acp": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
+      },
+      "mcp": {
+        "status": "unknown",
+        "mcpJson": "unknown",
+        "global": {
+          "status": "unknown",
+          "paths": [],
+          "sources": [],
+          "confidence": "unknown"
+        },
+        "local": {
+          "status": "unknown",
+          "paths": [],
+          "sources": [],
+          "confidence": "unknown"
+        },
+        "sources": [],
+        "confidence": "unknown"
+      }
+    },
+    {
+      "key": "babyagi-archive",
+      "name": "BabyAGI Archive",
+      "version": "unknown",
+      "aliases": [
+        "yoheinakajima/babyagi_archive"
+      ],
+      "executables": [],
+      "paths": [
+        {
+          "id": "task-loop-script",
+          "category": "install",
+          "kind": "file",
+          "template": "${CWD}/babyagi.py"
+        }
+      ],
+      "env": [
+        {
+          "name": "OBJECTIVE",
+          "description": "Sets the objective the archived task-loop agent plans tasks around."
+        },
+        {
+          "name": "INITIAL_TASK",
+          "description": "Sets the initial task; FIRST_TASK is a legacy fallback."
+        },
+        {
+          "name": "RESULTS_STORE_NAME",
+          "description": "Names the results store collection; TABLE_NAME is a legacy fallback."
+        },
+        {
+          "name": "INSTANCE_NAME",
+          "description": "Names the archived BabyAGI instance; BABY_NAME is a legacy fallback."
+        }
+      ],
+      "sources": [
+        "https://github.com/yoheinakajima/babyagi_archive/blob/e8726e3f83b81e51bdbfebf6df6ab034d52e58ec/README.md",
+        "https://github.com/yoheinakajima/babyagi_archive/blob/e8726e3f83b81e51bdbfebf6df6ab034d52e58ec/babyagi.py",
+        "https://github.com/yoheinakajima/babyagi_archive/blob/e8726e3f83b81e51bdbfebf6df6ab034d52e58ec/.env.example"
+      ],
+      "installations": [
+        {
+          "method": "manual",
+          "command": "git clone https://github.com/yoheinakajima/babyagi_archive.git && cd babyagi_archive && pip install -r requirements.txt && cp .env.example .env",
+          "url": "https://github.com/yoheinakajima/babyagi_archive/blob/e8726e3f83b81e51bdbfebf6df6ab034d52e58ec/README.md",
+          "notes": "Edit .env with the objective, initial task, results-store name, instance name, and model credentials, then run python babyagi.py. The archived upstream publishes no release."
+        }
+      ],
+      "support": {
+        "config": {
+          "global": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          },
+          "local": {
+            "status": "supported",
+            "paths": [
+              {
+                "id": "env-file",
+                "kind": "file",
+                "template": "${CWD}/.env",
+                "description": "Checkout-local environment file loaded by the archived task-loop script."
+              }
+            ],
+            "sources": [
+              "https://github.com/yoheinakajima/babyagi_archive/blob/e8726e3f83b81e51bdbfebf6df6ab034d52e58ec/babyagi.py",
+              "https://github.com/yoheinakajima/babyagi_archive/blob/e8726e3f83b81e51bdbfebf6df6ab034d52e58ec/.env.example"
+            ],
+            "confidence": "source",
+            "notes": "Descriptive configuration metadata only: .env is a generic filename shared by many tools and is deliberately not detection evidence."
+          }
+        },
+        "skills": {
+          "global": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          },
+          "local": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          }
+        },
+        "commands": {
+          "global": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          },
+          "local": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          }
+        },
+        "agents": {
+          "global": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          },
+          "local": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          }
+        },
+        "agentsSkills": {
+          "global": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          },
+          "local": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          }
+        }
+      },
+      "acp": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
+      },
+      "mcp": {
+        "status": "unknown",
+        "mcpJson": "unknown",
+        "global": {
+          "status": "unknown",
+          "paths": [],
+          "sources": [],
+          "confidence": "unknown"
+        },
+        "local": {
+          "status": "unknown",
+          "paths": [],
+          "sources": [],
+          "confidence": "unknown"
+        },
+        "sources": [],
+        "confidence": "unknown"
+      }
+    },
+    {
+      "key": "void",
+      "name": "Void",
+      "version": "1.99.30044",
+      "aliases": [
+        "voideditor/void",
+        "void-editor"
+      ],
+      "executables": [
+        "void"
+      ],
+      "roots": [
+        {
+          "name": "VOID_WIN_ROAMING",
+          "env": "APPDATA",
+          "fallback": "${USERPROFILE}/AppData/Roaming"
+        }
+      ],
+      "paths": [
+        {
+          "id": "app-macos",
+          "category": "install",
+          "kind": "dir",
+          "template": "/Applications/Void.app",
+          "platforms": [
+            "darwin"
+          ]
+        },
+        {
+          "id": "project-voidrules",
+          "category": "project",
+          "kind": "file",
+          "template": "${CWD}/.voidrules"
+        },
+        {
+          "id": "argv-config",
+          "category": "config",
+          "kind": "file",
+          "template": "${HOME}/.void-editor/argv.json"
+        },
+        {
+          "id": "mcp-config",
+          "category": "config",
+          "kind": "file",
+          "template": "${HOME}/.void-editor/mcp.json"
+        },
+        {
+          "id": "user-data-linux",
+          "category": "config",
+          "kind": "dir",
+          "template": "${XDG_CONFIG_HOME}/Void",
+          "platforms": [
+            "linux"
+          ]
+        },
+        {
+          "id": "user-data-macos",
+          "category": "config",
+          "kind": "dir",
+          "template": "${HOME}/Library/Application Support/Void",
+          "platforms": [
+            "darwin"
+          ]
+        },
+        {
+          "id": "user-data-windows",
+          "category": "config",
+          "kind": "dir",
+          "template": "${VOID_WIN_ROAMING}/Void",
+          "platforms": [
+            "win32"
+          ]
+        }
+      ],
+      "env": [
+        {
+          "name": "APPDATA",
+          "description": "Windows roaming application-data directory that contains the default Void user-data directory."
+        }
+      ],
+      "sources": [
+        "https://github.com/voideditor/void/blob/b3166e7ef2aefbdfeb139445fdf248a561b85d4d/product.json#L2-L7",
+        "https://github.com/voideditor/void/blob/b3166e7ef2aefbdfeb139445fdf248a561b85d4d/src/vs/workbench/contrib/void/browser/convertToLLMMessageService.ts#L268-L276",
+        "https://github.com/voideditor/void/blob/b3166e7ef2aefbdfeb139445fdf248a561b85d4d/src/vs/workbench/contrib/void/browser/convertToLLMMessageService.ts#L548-L574",
+        "https://github.com/voideditor/void/blob/b3166e7ef2aefbdfeb139445fdf248a561b85d4d/src/vs/workbench/contrib/void/browser/convertToLLMMessageWorkbenchContrib.ts#L21-L32",
+        "https://github.com/voideditor/void/blob/b3166e7ef2aefbdfeb139445fdf248a561b85d4d/src/vs/workbench/contrib/void/browser/react/src/void-settings-tsx/Settings.tsx#L1493-L1504",
+        "https://github.com/voideditor/void/blob/b3166e7ef2aefbdfeb139445fdf248a561b85d4d/src/main.ts#L363-L428",
+        "https://github.com/voideditor/void/blob/b3166e7ef2aefbdfeb139445fdf248a561b85d4d/src/vs/platform/environment/node/userDataPath.ts#L18-L88",
+        "https://github.com/voideditor/void/blob/b3166e7ef2aefbdfeb139445fdf248a561b85d4d/src/vs/workbench/contrib/void/common/mcpService.ts#L46-L49",
+        "https://github.com/voideditor/void/blob/b3166e7ef2aefbdfeb139445fdf248a561b85d4d/src/vs/workbench/contrib/void/common/mcpService.ts#L227-L230",
+        "https://github.com/voideditor/void/blob/b3166e7ef2aefbdfeb139445fdf248a561b85d4d/src/vs/workbench/contrib/void/common/mcpServiceTypes.ts#L119-L132",
+        "https://github.com/voideditor/void/blob/b3166e7ef2aefbdfeb139445fdf248a561b85d4d/src/vs/workbench/contrib/void/electron-main/mcpChannel.ts#L171-L206",
+        "https://github.com/voideditor/void/blob/b3166e7ef2aefbdfeb139445fdf248a561b85d4d/build/gulpfile.vscode.js#L400-L430",
+        "https://github.com/voideditor/void/blob/b3166e7ef2aefbdfeb139445fdf248a561b85d4d/build/gulpfile.vscode.linux.js#L37-L116",
+        "https://github.com/voideditor/void/blob/b3166e7ef2aefbdfeb139445fdf248a561b85d4d/resources/linux/debian/postinst.template#L6-L13",
+        "https://github.com/voideditor/binaries/releases/tag/1.99.30044"
+      ],
+      "installations": [
+        {
+          "method": "binary",
+          "url": "https://github.com/voideditor/binaries/releases/tag/1.99.30044",
+          "platforms": [
+            "darwin",
+            "linux",
+            "win32"
+          ],
+          "notes": "Release assets include macOS zips, Linux AppImages, tarballs, DEB/RPM packages, and Windows installers or archives. The source repository is archived; upstream product.json internally carries voidVersion 1.4.9 plus voidRelease 0044, while this registry version uses the binary release tag."
+        }
+      ],
+      "support": {
+        "config": {
+          "global": {
+            "status": "supported",
+            "paths": [
+              {
+                "id": "argv-config",
+                "kind": "file",
+                "template": "${HOME}/.void-editor/argv.json"
+              },
+              {
+                "id": "mcp-config",
+                "kind": "file",
+                "template": "${HOME}/.void-editor/mcp.json"
+              },
+              {
+                "id": "user-data-linux",
+                "kind": "dir",
+                "template": "${XDG_CONFIG_HOME}/Void",
+                "platforms": [
+                  "linux"
+                ]
+              },
+              {
+                "id": "user-data-macos",
+                "kind": "dir",
+                "template": "${HOME}/Library/Application Support/Void",
+                "platforms": [
+                  "darwin"
+                ]
+              },
+              {
+                "id": "user-data-windows",
+                "kind": "dir",
+                "template": "${VOID_WIN_ROAMING}/Void",
+                "platforms": [
+                  "win32"
+                ]
+              }
+            ],
+            "sources": [
+              "https://github.com/voideditor/void/blob/b3166e7ef2aefbdfeb139445fdf248a561b85d4d/src/main.ts#L363-L428",
+              "https://github.com/voideditor/void/blob/b3166e7ef2aefbdfeb139445fdf248a561b85d4d/src/vs/platform/environment/node/userDataPath.ts#L18-L88",
+              "https://github.com/voideditor/void/blob/b3166e7ef2aefbdfeb139445fdf248a561b85d4d/src/vs/workbench/contrib/void/common/mcpService.ts#L227-L230"
+            ],
+            "confidence": "source",
+            "notes": "Void creates argv.json and mcp.json below the user-home .void-editor data folder, while editor user data is platform-specific. Portable mode, VSCODE_APPDATA, and --user-data-dir can relocate user data but are not modeled as detection surfaces."
+          },
+          "local": {
+            "status": "supported",
+            "paths": [
+              {
+                "id": "project-voidrules",
+                "kind": "file",
+                "template": "${CWD}/.voidrules"
+              }
+            ],
+            "sources": [
+              "https://github.com/voideditor/void/blob/b3166e7ef2aefbdfeb139445fdf248a561b85d4d/src/vs/workbench/contrib/void/browser/convertToLLMMessageService.ts#L548-L574",
+              "https://github.com/voideditor/void/blob/b3166e7ef2aefbdfeb139445fdf248a561b85d4d/src/vs/workbench/contrib/void/browser/convertToLLMMessageWorkbenchContrib.ts#L21-L32",
+              "https://github.com/voideditor/void/blob/b3166e7ef2aefbdfeb139445fdf248a561b85d4d/src/vs/workbench/contrib/void/browser/react/src/void-settings-tsx/Settings.tsx#L1493-L1504"
+            ],
+            "confidence": "source",
+            "notes": "Void initializes and reads .voidrules for every workspace folder, concatenating their contents into agent instructions. The registry anchors this shipped single-file surface at the caller-selected project root; proposed .void/rules directories are not implemented upstream."
+          }
+        },
+        "skills": {
+          "global": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          },
+          "local": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          }
+        },
+        "commands": {
+          "global": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          },
+          "local": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          }
+        },
+        "agents": {
+          "global": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          },
+          "local": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          }
+        },
+        "agentsSkills": {
+          "global": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          },
+          "local": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          }
+        }
+      },
+      "acp": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown",
+        "notes": "Checked 2026-11-29. No verified ACP agent launch evidence was found in the archived upstream source or release materials. Unknown rather than unsupported because absence of launch evidence is not proof that ACP is impossible."
+      },
+      "mcp": {
+        "status": "supported",
+        "mcpJson": "unsupported",
+        "global": {
+          "status": "supported",
+          "paths": [
+            {
+              "id": "user-mcp",
+              "kind": "file",
+              "template": "${HOME}/.void-editor/mcp.json"
+            }
+          ],
+          "format": "json",
+          "keyPath": [
+            "mcpServers"
+          ],
+          "sources": [
+            "https://github.com/voideditor/void/blob/b3166e7ef2aefbdfeb139445fdf248a561b85d4d/src/vs/workbench/contrib/void/common/mcpService.ts#L46-L49",
+            "https://github.com/voideditor/void/blob/b3166e7ef2aefbdfeb139445fdf248a561b85d4d/src/vs/workbench/contrib/void/common/mcpService.ts#L227-L230",
+            "https://github.com/voideditor/void/blob/b3166e7ef2aefbdfeb139445fdf248a561b85d4d/src/vs/workbench/contrib/void/common/mcpServiceTypes.ts#L119-L132"
+          ],
+          "confidence": "source",
+          "notes": "The MCP service auto-creates and watches this single user-home mcp.json file."
+        },
+        "local": {
+          "status": "unsupported",
+          "paths": [],
+          "sources": [
+            "https://github.com/voideditor/void/blob/b3166e7ef2aefbdfeb139445fdf248a561b85d4d/src/vs/workbench/contrib/void/common/mcpService.ts#L227-L230"
+          ],
+          "confidence": "source",
+          "notes": "The sole config path builder is userHome/dataFolderName/mcp.json; no workspace-scoped MCP file is read."
+        },
+        "serverFormat": {
+          "container": "map",
+          "stdio": {
+            "command": "command",
+            "args": "args",
+            "env": "env"
+          },
+          "http": {
+            "url": "url"
+          },
+          "sse": {
+            "url": "url"
+          }
+        },
+        "sources": [
+          "https://github.com/voideditor/void/blob/b3166e7ef2aefbdfeb139445fdf248a561b85d4d/src/vs/workbench/contrib/void/common/mcpService.ts#L46-L49",
+          "https://github.com/voideditor/void/blob/b3166e7ef2aefbdfeb139445fdf248a561b85d4d/src/vs/workbench/contrib/void/common/mcpService.ts#L227-L230",
+          "https://github.com/voideditor/void/blob/b3166e7ef2aefbdfeb139445fdf248a561b85d4d/src/vs/workbench/contrib/void/common/mcpServiceTypes.ts#L119-L132",
+          "https://github.com/voideditor/void/blob/b3166e7ef2aefbdfeb139445fdf248a561b85d4d/src/vs/workbench/contrib/void/electron-main/mcpChannel.ts#L171-L206"
+        ],
+        "confidence": "source",
+        "notes": "A URL entry is tried as streamable HTTP first and falls back to SSE. The TypeScript config interface declares headers, but mcpChannel.ts does not pass them to either remote transport, so headers are intentionally absent from serverFormat and header-bearing servers are skipped rather than silently dropping credentials. Void does not read the project-root .mcp.json or a project-local MCP config."
+      }
+    },
+    {
+      "key": "oi",
+      "name": "oi",
+      "version": "0.1.9",
+      "aliases": [
+        "egoist/oi"
+      ],
+      "executables": [
+        "oi"
+      ],
+      "roots": [
+        {
+          "name": "OI_CONFIG_ROOT",
+          "env": "XDG_CONFIG_HOME",
+          "use": "${XDG_CONFIG_HOME}/oi",
+          "fallback": "${HOME}/.config/oi"
+        },
+        {
+          "name": "OI_DATA_ROOT",
+          "env": "XDG_DATA_HOME",
+          "use": "${XDG_DATA_HOME}/oi",
+          "fallback": "${HOME}/.local/share/oi"
+        },
+        {
+          "name": "OI_CACHE_ROOT",
+          "env": "XDG_CACHE_HOME",
+          "use": "${XDG_CACHE_HOME}/oi",
+          "fallback": "${HOME}/.cache/oi"
+        },
+        {
+          "name": "OI_DB_FILE",
+          "env": "OI_DB",
+          "fallback": "${OI_DATA_ROOT}/oi.db"
+        },
+        {
+          "name": "OI_INSTALL_ROOT",
+          "env": "OI_INSTALL_DIR",
+          "fallback": "${HOME}/.local/bin"
+        },
+        {
+          "name": "OI_WINDOWS_LOCALAPPDATA",
+          "env": "LOCALAPPDATA",
+          "fallback": "${USERPROFILE}/AppData/Local"
+        },
+        {
+          "name": "OI_WINDOWS_INSTALL_ROOT",
+          "env": "OI_INSTALL_DIR",
+          "fallback": "${OI_WINDOWS_LOCALAPPDATA}/Programs/oi"
+        }
+      ],
+      "paths": [
+        {
+          "id": "install-script-unix",
+          "category": "install",
+          "kind": "file",
+          "template": "${OI_INSTALL_ROOT}/oi",
+          "platforms": [
+            "darwin",
+            "linux"
+          ]
+        },
+        {
+          "id": "install-script-windows",
+          "category": "install",
+          "kind": "file",
+          "template": "${OI_WINDOWS_INSTALL_ROOT}/oi.exe",
+          "platforms": [
+            "win32"
+          ]
+        },
+        {
+          "id": "user-config",
+          "category": "config",
+          "kind": "file",
+          "template": "${OI_CONFIG_ROOT}/config.json"
+        },
+        {
+          "id": "user-projects",
+          "category": "config",
+          "kind": "file",
+          "template": "${OI_CONFIG_ROOT}/projects.json"
+        },
+        {
+          "id": "user-mcp",
+          "category": "config",
+          "kind": "file",
+          "template": "${OI_CONFIG_ROOT}/mcp.json"
+        },
+        {
+          "id": "project-config",
+          "category": "project",
+          "kind": "file",
+          "template": "${CWD}/.oi/config.json"
+        },
+        {
+          "id": "project-mcp",
+          "category": "project",
+          "kind": "file",
+          "template": "${CWD}/.oi/mcp.json"
+        },
+        {
+          "id": "data-root",
+          "category": "state",
+          "kind": "dir",
+          "template": "${OI_DATA_ROOT}"
+        },
+        {
+          "id": "db-file",
+          "category": "state",
+          "kind": "file",
+          "template": "${OI_DB_FILE}"
+        },
+        {
+          "id": "models-cache",
+          "category": "cache",
+          "kind": "file",
+          "template": "${OI_CACHE_ROOT}/models.json"
+        },
+        {
+          "id": "user-skills",
+          "category": "config",
+          "kind": "dir",
+          "template": "${OI_CONFIG_ROOT}/skills"
+        },
+        {
+          "id": "project-skills",
+          "category": "project",
+          "kind": "dir",
+          "template": "${CWD}/.oi/skills"
+        },
+        {
+          "id": "user-commands",
+          "category": "config",
+          "kind": "dir",
+          "template": "${OI_CONFIG_ROOT}/commands"
+        },
+        {
+          "id": "project-commands",
+          "category": "project",
+          "kind": "dir",
+          "template": "${CWD}/.oi/commands"
+        },
+        {
+          "id": "user-agents",
+          "category": "config",
+          "kind": "dir",
+          "template": "${OI_CONFIG_ROOT}/agents"
+        },
+        {
+          "id": "project-agents",
+          "category": "project",
+          "kind": "dir",
+          "template": "${CWD}/.oi/agents"
+        },
+        {
+          "id": "user-agents-instructions",
+          "category": "config",
+          "kind": "file",
+          "template": "${OI_CONFIG_ROOT}/AGENTS.md"
+        },
+        {
+          "id": "global-agents-skills",
+          "category": "config",
+          "kind": "dir",
+          "template": "${HOME}/.agents/skills",
+          "shared": true
+        },
+        {
+          "id": "project-agents-skills",
+          "category": "project",
+          "kind": "dir",
+          "template": "${CWD}/.agents/skills",
+          "shared": true
+        },
+        {
+          "id": "project-agents-instructions",
+          "category": "project",
+          "kind": "file",
+          "template": "${CWD}/AGENTS.md",
+          "shared": true
+        }
+      ],
+      "env": [
+        {
+          "name": "XDG_CONFIG_HOME",
+          "description": "Redirects the base directory for the oi config root; defaults to the user home .config directory."
+        },
+        {
+          "name": "XDG_DATA_HOME",
+          "description": "Redirects the base directory for oi data, including the default SQLite database location."
+        },
+        {
+          "name": "XDG_CACHE_HOME",
+          "description": "Redirects the base directory for the oi cache, including the models.dev cache."
+        },
+        {
+          "name": "OI_DB",
+          "description": "Moves only the oi SQLite database file; other data remains under the data root."
+        },
+        {
+          "name": "OI_INSTALL_DIR",
+          "description": "Installer-time destination directory for the oi binary instead of the platform default."
+        },
+        {
+          "name": "LOCALAPPDATA",
+          "description": "Windows local application-data directory used for the default oi installer destination."
+        }
+      ],
+      "sources": [
+        "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/docs/getting-started.md#L5-L16",
+        "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/docs/getting-started.md#L29-L45",
+        "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/docs/configuration.md#L3-L9",
+        "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/docs/prompts.md#L14-L33",
+        "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/docs/subagents.md#L27-L54",
+        "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/docs/mcp.md#L1-L18",
+        "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/docs/integrations.md#L5-L14",
+        "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/docs/platforms.md#L1-L12",
+        "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/website/public/install.sh#L5-L12",
+        "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/website/public/install.sh#L16-L30",
+        "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/website/public/install.sh#L63-L66",
+        "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/website/public/install.ps1#L5-L12",
+        "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/website/public/install.ps1#L39-L44",
+        "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/src/util.zig#L98-L120",
+        "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/src/config.zig#L226-L235",
+        "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/src/config.zig#L255-L295",
+        "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/src/catalog.zig#L1-L4",
+        "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/src/catalog.zig#L429-L433",
+        "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/src/skills.zig#L1-L12",
+        "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/src/skills.zig#L43-L50",
+        "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/src/commands.zig#L1-L6",
+        "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/src/commands.zig#L62-L66",
+        "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/src/subagent.zig#L219-L233",
+        "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/src/agent.zig#L534-L542",
+        "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/src/plane/mcp.zig#L1-L7",
+        "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/src/plane/mcp.zig#L136-L170",
+        "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/src/rpc.zig#L1-L24",
+        "https://github.com/egoist/oi/releases/tag/v0.1.9"
+      ],
+      "installations": [
+        {
+          "method": "script",
+          "command": "curl -fsSL https://oi.egoist.dev/install.sh | sh",
+          "url": "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/website/public/install.sh#L1-L12",
+          "platforms": [
+            "darwin",
+            "linux"
+          ],
+          "notes": "Installs the checksum-verified release binary as oi in OI_INSTALL_DIR, or ~/.local/bin by default. Linux release assets cover x64 and arm64; macOS is arm64-only and the script refuses Intel macOS."
+        },
+        {
+          "method": "script",
+          "command": "irm https://oi.egoist.dev/install.ps1 | iex",
+          "url": "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/website/public/install.ps1#L1-L12",
+          "platforms": [
+            "win32"
+          ],
+          "notes": "Installs the checksum-verified release binary as oi.exe in OI_INSTALL_DIR, or %LOCALAPPDATA%\\Programs\\oi by default. Windows release assets cover x64 and arm64."
+        },
+        {
+          "method": "binary",
+          "url": "https://github.com/egoist/oi/releases/tag/v0.1.9",
+          "platforms": [
+            "darwin",
+            "linux",
+            "win32"
+          ],
+          "notes": "GitHub release v0.1.9 publishes checksums plus oi-linux-x64, oi-linux-arm64, oi-darwin-arm64, oi-windows-x64.exe, and oi-windows-arm64.exe. There is no macOS x64 asset."
+        }
+      ],
+      "support": {
+        "config": {
+          "global": {
+            "status": "supported",
+            "paths": [
+              {
+                "id": "user-config",
+                "kind": "file",
+                "template": "${OI_CONFIG_ROOT}/config.json"
+              },
+              {
+                "id": "user-projects",
+                "kind": "file",
+                "template": "${OI_CONFIG_ROOT}/projects.json"
+              }
+            ],
+            "sources": [
+              "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/docs/configuration.md#L3-L9",
+              "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/src/config.zig#L255-L295"
+            ],
+            "confidence": "official",
+            "notes": "config.json holds user defaults, while projects.json holds trusted per-project settings keyed by absolute project path."
+          },
+          "local": {
+            "status": "supported",
+            "paths": [
+              {
+                "id": "project-config",
+                "kind": "file",
+                "template": "${CWD}/.oi/config.json"
+              }
+            ],
+            "sources": [
+              "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/docs/configuration.md#L3-L9",
+              "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/src/config.zig#L255-L270"
+            ],
+            "confidence": "official",
+            "notes": "Project .oi/config.json is shared with the repository and is less trusted than user configuration; hooks from it need approval."
+          }
+        },
+        "skills": {
+          "global": {
+            "status": "supported",
+            "paths": [
+              {
+                "id": "global-agents-skills",
+                "kind": "dir",
+                "template": "${HOME}/.agents/skills"
+              },
+              {
+                "id": "user-skills",
+                "kind": "dir",
+                "template": "${OI_CONFIG_ROOT}/skills"
+              }
+            ],
+            "sources": [
+              "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/docs/prompts.md#L29-L33",
+              "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/src/skills.zig#L8-L12",
+              "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/src/skills.zig#L43-L50"
+            ],
+            "confidence": "official",
+            "notes": "Both the shared user .agents/skills directory and the product-owned config skills directory are scanned by default."
+          },
+          "local": {
+            "status": "supported",
+            "paths": [
+              {
+                "id": "project-agents-skills",
+                "kind": "dir",
+                "template": "${CWD}/.agents/skills"
+              },
+              {
+                "id": "project-skills",
+                "kind": "dir",
+                "template": "${CWD}/.oi/skills"
+              }
+            ],
+            "sources": [
+              "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/docs/prompts.md#L29-L33",
+              "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/src/skills.zig#L8-L12",
+              "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/src/skills.zig#L43-L50"
+            ],
+            "confidence": "official",
+            "notes": "Both the shared project .agents/skills directory and the product-owned .oi/skills directory are scanned by default."
+          }
+        },
+        "commands": {
+          "global": {
+            "status": "supported",
+            "paths": [
+              {
+                "id": "user-commands",
+                "kind": "dir",
+                "template": "${OI_CONFIG_ROOT}/commands"
+              }
+            ],
+            "sources": [
+              "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/docs/prompts.md#L14-L27",
+              "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/src/commands.zig#L1-L6",
+              "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/src/commands.zig#L62-L66"
+            ],
+            "confidence": "official",
+            "notes": "Markdown prompt templates below this directory become custom slash commands."
+          },
+          "local": {
+            "status": "supported",
+            "paths": [
+              {
+                "id": "project-commands",
+                "kind": "dir",
+                "template": "${CWD}/.oi/commands"
+              }
+            ],
+            "sources": [
+              "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/docs/prompts.md#L14-L27",
+              "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/src/commands.zig#L1-L6",
+              "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/src/commands.zig#L62-L66"
+            ],
+            "confidence": "official",
+            "notes": "Project Markdown prompt templates below .oi/commands become custom slash commands."
+          }
+        },
+        "agents": {
+          "global": {
+            "status": "supported",
+            "paths": [
+              {
+                "id": "user-agents",
+                "kind": "dir",
+                "template": "${OI_CONFIG_ROOT}/agents",
+                "description": "Sub-agent profile Markdown files."
+              },
+              {
+                "id": "user-agents-instructions",
+                "kind": "file",
+                "template": "${OI_CONFIG_ROOT}/AGENTS.md",
+                "description": "User-level agent instructions added to the system prompt."
+              }
+            ],
+            "sources": [
+              "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/docs/subagents.md#L27-L54",
+              "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/docs/getting-started.md#L45-L45",
+              "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/src/subagent.zig#L219-L233",
+              "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/src/agent.zig#L534-L542"
+            ],
+            "confidence": "official",
+            "notes": "The agents directory contains named sub-agent profiles; AGENTS.md is separate user-level instruction text, not a profile."
+          },
+          "local": {
+            "status": "supported",
+            "paths": [
+              {
+                "id": "project-agents",
+                "kind": "dir",
+                "template": "${CWD}/.oi/agents",
+                "description": "Project sub-agent profile Markdown files."
+              },
+              {
+                "id": "project-agents-instructions",
+                "kind": "file",
+                "template": "${CWD}/AGENTS.md",
+                "description": "Workspace agent instructions added to the system prompt."
+              }
+            ],
+            "sources": [
+              "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/docs/subagents.md#L27-L54",
+              "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/docs/getting-started.md#L45-L45",
+              "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/src/subagent.zig#L219-L233",
+              "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/src/agent.zig#L534-L542"
+            ],
+            "confidence": "official",
+            "notes": "The .oi/agents directory contains named sub-agent profiles; the workspace AGENTS.md is separate instruction text, not a profile."
+          }
+        },
+        "agentsSkills": {
+          "global": {
+            "status": "supported",
+            "paths": [
+              {
+                "id": "global-agents-skills",
+                "kind": "dir",
+                "template": "${HOME}/.agents/skills"
+              }
+            ],
+            "sources": [
+              "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/docs/prompts.md#L29-L33",
+              "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/src/skills.zig#L8-L12",
+              "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/src/skills.zig#L43-L50"
+            ],
+            "confidence": "official",
+            "notes": "The shared user .agents/skills directory is scanned by default."
+          },
+          "local": {
+            "status": "supported",
+            "paths": [
+              {
+                "id": "project-agents-skills",
+                "kind": "dir",
+                "template": "${CWD}/.agents/skills"
+              }
+            ],
+            "sources": [
+              "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/docs/prompts.md#L29-L33",
+              "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/src/skills.zig#L8-L12",
+              "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/src/skills.zig#L43-L50"
+            ],
+            "confidence": "official",
+            "notes": "The shared project .agents/skills directory is scanned by default."
+          }
+        }
+      },
+      "acp": {
+        "status": "supported",
+        "launches": [
+          {
+            "command": "oi",
+            "args": [
+              "rpc"
+            ],
+            "platforms": [
+              "darwin",
+              "linux",
+              "win32"
+            ]
+          }
+        ],
+        "installedLaunches": [
+          {
+            "command": "oi",
+            "args": [
+              "rpc"
+            ],
+            "platforms": [
+              "darwin",
+              "linux",
+              "win32"
+            ]
+          }
+        ],
+        "sources": [
+          "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/docs/integrations.md#L5-L14",
+          "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/docs/platforms.md#L1-L3",
+          "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/docs/platforms.md#L19-L21",
+          "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/src/rpc.zig#L1-L24",
+          "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/src/rpc.zig#L313-L320"
+        ],
+        "confidence": "official",
+        "notes": "Checked 2026-11-30. oi rpc is the native agent-side ACP stdio server; no adapter is needed. It implements preview ACP v2 schema v2.0.0-beta.4 and refuses v1 clients. Normal provider credentials or subscription login and oi configuration are still required for model use."
+      },
+      "mcp": {
+        "status": "supported",
+        "mcpJson": "unsupported",
+        "global": {
+          "status": "supported",
+          "paths": [
+            {
+              "id": "user-mcp",
+              "kind": "file",
+              "template": "${OI_CONFIG_ROOT}/mcp.json"
+            }
+          ],
+          "format": "json",
+          "keyPath": [
+            "servers"
+          ],
+          "sources": [
+            "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/docs/mcp.md#L1-L18",
+            "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/src/plane/mcp.zig#L136-L149"
+          ],
+          "confidence": "official",
+          "notes": "User MCP servers are stored under the top-level servers object in the config-root mcp.json file."
+        },
+        "local": {
+          "status": "supported",
+          "paths": [
+            {
+              "id": "project-mcp",
+              "kind": "file",
+              "template": "${CWD}/.oi/mcp.json"
+            }
+          ],
+          "format": "json",
+          "keyPath": [
+            "servers"
+          ],
+          "sources": [
+            "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/docs/mcp.md#L1-L18",
+            "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/src/plane/mcp.zig#L136-L149"
+          ],
+          "confidence": "official",
+          "notes": "Project MCP servers are stored under the top-level servers object in .oi/mcp.json."
+        },
+        "serverFormat": {
+          "container": "map",
+          "stdio": {
+            "command": "command",
+            "args": "args",
+            "env": "env"
+          },
+          "http": {
+            "url": "url",
+            "headers": "headers"
+          }
+        },
+        "sources": [
+          "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/docs/mcp.md#L1-L18",
+          "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/src/plane/mcp.zig#L1-L7",
+          "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/src/plane/mcp.zig#L136-L170",
+          "https://github.com/egoist/oi/blob/8dd4c80ab72cb823a6ee20a2d3e446b970303ba8/src/plane/mcp.zig#L430-L457"
+        ],
+        "confidence": "official",
+        "notes": "oi does not read the project-root .mcp.json; configure .oi/mcp.json or the user mcp.json instead. Remote servers use streamable HTTP(S), and legacy HTTP+SSE is explicitly rejected. Secret-looking plaintext env or header values are rejected, although non-secret literals such as hostnames and tenants are valid; credentials must be env or keychain object references, which generic .mcp.json translation cannot emit."
+      }
+    },
+    {
+      "key": "sweep",
+      "name": "Sweep (legacy repository bot)",
+      "version": "2.1.1",
+      "aliases": [
+        "sweepai",
+        "sweepai/sweep"
+      ],
+      "executables": [],
+      "paths": [
+        {
+          "id": "project-config",
+          "category": "project",
+          "kind": "file",
+          "template": "${CWD}/sweep.yaml"
+        }
+      ],
+      "env": [],
+      "sources": [
+        "https://github.com/sweepai/sweep/blob/a8b8b67bda4f89faac9314d34e7c7d5a64f76046/sweepai/config/client.py#L192-L227",
+        "https://github.com/sweepai/sweep/blob/a8b8b67bda4f89faac9314d34e7c7d5a64f76046/sweepai/config/client.py#L414-L473",
+        "https://github.com/sweepai/sweep/blob/a8b8b67bda4f89faac9314d34e7c7d5a64f76046/sweepai/handlers/on_ticket.py#L553-L665",
+        "https://github.com/sweepai/sweep/blob/a8b8b67bda4f89faac9314d34e7c7d5a64f76046/docs/pages/usage/config.mdx#L3-L42",
+        "https://github.com/sweepai/sweep/blob/a8b8b67bda4f89faac9314d34e7c7d5a64f76046/docs/pages/deployment.mdx",
+        "https://github.com/sweepai/sweep/blob/a8b8b67bda4f89faac9314d34e7c7d5a64f76046/README.md#L1-L5",
+        "https://pypi.org/project/sweepai/2.1.1/",
+        "https://pypi.org/project/sweepai/3.2.5/"
+      ],
+      "installations": [
+        {
+          "method": "pip",
+          "package": "sweepai",
+          "command": "pip install sweepai==2.1.1",
+          "url": "https://pypi.org/project/sweepai/2.1.1/",
+          "notes": "Pin the legacy repository-bot line. The sweep and sweepai console scripts are deliberately not detection signals because sweepai 3.x reused those names for the later Sweep Chat CLI; the 3.2.5 wheel contains no sweep.yaml repository-bot implementation."
+        },
+        {
+          "method": "manual",
+          "url": "https://github.com/sweepai/sweep/blob/a8b8b67bda4f89faac9314d34e7c7d5a64f76046/docs/pages/deployment.mdx",
+          "notes": "Self-hosted GitHub App deployment uses Docker Compose and requires GitHub App, license, and API-key setup. Container-only deployment is not a host detection signal."
+        }
+      ],
+      "support": {
+        "config": {
+          "global": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          },
+          "local": {
+            "status": "supported",
+            "paths": [
+              {
+                "id": "project-config",
+                "kind": "file",
+                "template": "${CWD}/sweep.yaml"
+              }
+            ],
+            "sources": [
+              "https://github.com/sweepai/sweep/blob/a8b8b67bda4f89faac9314d34e7c7d5a64f76046/docs/pages/usage/config.mdx#L3-L5",
+              "https://github.com/sweepai/sweep/blob/a8b8b67bda4f89faac9314d34e7c7d5a64f76046/sweepai/config/client.py#L217-L227"
+            ],
+            "confidence": "official",
+            "notes": "Legacy repository bot configuration. The current upstream README redirects users to the newer JetBrains product; this path is not verified for that plugin. A checked-in sweep.yaml indicates configured repository use, not a running local agent."
+          }
+        },
+        "skills": {
+          "global": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          },
+          "local": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          }
+        },
+        "commands": {
+          "global": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          },
+          "local": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          }
+        },
+        "agents": {
+          "global": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          },
+          "local": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          }
+        },
+        "agentsSkills": {
+          "global": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          },
+          "local": {
+            "status": "unknown",
+            "paths": [],
+            "sources": [],
+            "confidence": "unknown"
+          }
+        }
+      },
+      "acp": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
+      },
+      "mcp": {
+        "status": "unknown",
+        "mcpJson": "unknown",
+        "global": {
+          "status": "unknown",
+          "paths": [],
+          "sources": [],
+          "confidence": "unknown"
+        },
+        "local": {
+          "status": "unknown",
+          "paths": [],
+          "sources": [],
+          "confidence": "unknown"
+        },
+        "sources": [],
+        "confidence": "unknown"
+      }
+    },
+    {
       "key": "pearai",
       "name": "PearAI",
       "version": "1.8.9",

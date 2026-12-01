@@ -19,7 +19,7 @@ Prefer a clean aligned API/schema over backwards-compatibility layers, while kee
 
 <!-- automd:repo-stats section="harness-count-sentence" -->
 
-The registry currently covers **153 harnesses**.
+The registry currently covers **158 harnesses**.
 
 <!-- /automd -->
 

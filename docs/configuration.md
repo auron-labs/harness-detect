@@ -475,6 +475,13 @@ The following table lists harness-specific env vars that affect path resolution 
 | `nac` | `NAC_HOME` | — | `NAC_CONFIG_ROOT` | `${XDG_CONFIG_HOME}/nac` |
 | `no-human` | `CLAUDE_CONFIG_DIR` | — | `CLAUDE_ROOT` | `${HOME}/.claude` |
 | `oh-my-pi` | `PI_CODING_AGENT_DIR` | — | `OMP_ROOT` | `${HOME}/.omp/agent` |
+| `oi` | `XDG_CONFIG_HOME` | — | `OI_CONFIG_ROOT` | `${XDG_CONFIG_HOME}/oi` (use) or `${HOME}/.config/oi` |
+| `oi` | `XDG_DATA_HOME` | — | `OI_DATA_ROOT` | `${XDG_DATA_HOME}/oi` (use) or `${HOME}/.local/share/oi` |
+| `oi` | `XDG_CACHE_HOME` | — | `OI_CACHE_ROOT` | `${XDG_CACHE_HOME}/oi` (use) or `${HOME}/.cache/oi` |
+| `oi` | `OI_DB` | — | `OI_DB_FILE` | `${OI_DATA_ROOT}/oi.db` |
+| `oi` | `OI_INSTALL_DIR` | — | `OI_INSTALL_ROOT` | `${HOME}/.local/bin` |
+| `oi` | `LOCALAPPDATA` | — | `OI_WINDOWS_LOCALAPPDATA` | `${USERPROFILE}/AppData/Local` |
+| `oi` | `OI_INSTALL_DIR` | — | `OI_WINDOWS_INSTALL_ROOT` | `${OI_WINDOWS_LOCALAPPDATA}/Programs/oi` |
 | `omnigent` | `OMNIGENT_CONFIG_HOME` | — | `OMNIGENT_CONFIG_ROOT` | `${HOME}/.omnigent` |
 | `omnigent` | `OMNIGENT_DATA_DIR` | — | `OMNIGENT_DATA_ROOT` | `${HOME}/.omnigent` |
 | `open-design` | `OD_DATA_DIR` | — | `OPEN_DESIGN_SOURCE_DATA` | `${CWD}/.od` |
@@ -553,6 +560,7 @@ The following table lists harness-specific env vars that affect path resolution 
 | `tianshu` | `RIVET_CONFIG_PATH` | — | `TIANSHU_EXPLICIT_CONFIG` | (empty — path resolves to null) |
 | `trae-agent` | — | — | `TRAE_AGENT_ROOT` | `${HOME}/.trae-agent` |
 | `tuios` | `LOCALAPPDATA` | — | `TUIOS_WINDOWS_CONFIG_BASE` | `${USERPROFILE}/AppData/Local` |
+| `void` | `APPDATA` | — | `VOID_WIN_ROAMING` | `${USERPROFILE}/AppData/Roaming` |
 | `vtcode` | `VTCODE_CONFIG` | — | `VTCODE_CONFIG_XDG` | `${XDG_CONFIG_HOME}/vtcode` |
 | `vtcode` | `VTCODE_CONFIG` | — | `VTCODE_CONFIG_MACOS` | `${HOME}/Library/Application Support/com.vinhnx.vtcode` |
 | `vtcode` | `VTCODE_CONFIG` | — | `VTCODE_CONFIG_WINDOWS` | `${APPDATA}/vinhnx/vtcode/config` |
@@ -638,7 +646,7 @@ const require = createRequire(import.meta.url);
 const harnesses = require("@auron-labs/harness-detect/data");
 
 console.log(harnesses.version);
-console.log(harnesses.harnesses.length);  // 153
+console.log(harnesses.harnesses.length);  // 158
 ```
 
 <!-- /automd -->

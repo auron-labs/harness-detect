@@ -16615,6 +16615,533 @@
       }
     },
     {
+      "id": "check-babyagi-functionz-checkout",
+      "operation": "checkHarness",
+      "input": "babyagi",
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": ""
+      },
+      "setup": [
+        {
+          "type": "file",
+          "path": "${CWD}/babyagi/functionz/db/local_db.py",
+          "content": "# BabyAGI checkout sentinel\n"
+        }
+      ],
+      "expect": {
+        "key": "babyagi",
+        "installed": true,
+        "executablePath": null,
+        "matchedPathIds": ["functionz-local-db-source"]
+      }
+    },
+    {
+      "id": "check-babyagi-functionz-database",
+      "operation": "checkHarness",
+      "input": "babyagi",
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": ""
+      },
+      "setup": [
+        {
+          "type": "file",
+          "path": "${CWD}/funztionz.db"
+        }
+      ],
+      "expect": {
+        "key": "babyagi",
+        "installed": true,
+        "executablePath": null,
+        "matchedPathIds": ["functionz-database"]
+      }
+    },
+    {
+      "id": "check-babyagi-archive-alias-script",
+      "operation": "checkHarness",
+      "input": "yoheinakajima/babyagi_archive",
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": ""
+      },
+      "setup": [
+        {
+          "type": "file",
+          "path": "${CWD}/babyagi.py",
+          "content": "#!/usr/bin/env python3\n"
+        }
+      ],
+      "expect": {
+        "key": "babyagi-archive",
+        "installed": true,
+        "executablePath": null,
+        "matchedPathIds": ["task-loop-script"]
+      }
+    },
+    {
+      "id": "check-babyagi-ignores-generic-markers",
+      "operation": "checkHarness",
+      "input": "babyagi",
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": ""
+      },
+      "setup": [
+        {
+          "type": "file",
+          "path": "${CWD}/.env",
+          "content": "OBJECTIVE=Solve world hunger\nINITIAL_TASK=Develop a task list\nRESULTS_STORE_NAME=baby-agi-test-table\nINSTANCE_NAME=BabyAGI\n"
+        },
+        {
+          "type": "dir",
+          "path": "${CWD}/chroma"
+        },
+        {
+          "type": "file",
+          "path": "${CWD}/encryption_key.json",
+          "content": "{}"
+        },
+        {
+          "type": "file",
+          "path": "${CWD}/database.sqlite"
+        },
+        {
+          "type": "file",
+          "path": "${CWD}/functions.db"
+        }
+      ],
+      "expect": {
+        "key": "babyagi",
+        "installed": false,
+        "executablePath": null,
+        "matchedPathIds": []
+      }
+    },
+    {
+      "id": "check-babyagi-archive-ignores-generic-markers",
+      "operation": "checkHarness",
+      "input": "babyagi-archive",
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": ""
+      },
+      "setup": [
+        {
+          "type": "file",
+          "path": "${CWD}/.env",
+          "content": "OBJECTIVE=Solve world hunger\nINITIAL_TASK=Develop a task list\nRESULTS_STORE_NAME=baby-agi-test-table\nINSTANCE_NAME=BabyAGI\n"
+        },
+        {
+          "type": "dir",
+          "path": "${CWD}/chroma"
+        },
+        {
+          "type": "file",
+          "path": "${CWD}/encryption_key.json",
+          "content": "{}"
+        },
+        {
+          "type": "file",
+          "path": "${CWD}/database.sqlite"
+        },
+        {
+          "type": "file",
+          "path": "${CWD}/functions.db"
+        }
+      ],
+      "expect": {
+        "key": "babyagi-archive",
+        "installed": false,
+        "executablePath": null,
+        "matchedPathIds": []
+      }
+    },
+    {
+      "id": "check-alias-void-project-voidrules",
+      "operation": "checkHarness",
+      "input": "voideditor/void",
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": ""
+      },
+      "setup": [
+        {
+          "type": "file",
+          "path": "${CWD}/.voidrules",
+          "content": "Use concise answers.\n"
+        }
+      ],
+      "expect": {
+        "key": "void",
+        "installed": true,
+        "executablePath": null,
+        "matchedPathIds": ["project-voidrules"]
+      }
+    },
+    {
+      "id": "check-executable-only-oi-oi",
+      "operation": "checkHarness",
+      "input": "oi",
+      "platforms": ["darwin", "linux"],
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": "${BIN}"
+      },
+      "setup": [
+        {
+          "type": "executable",
+          "path": "${BIN}/oi",
+          "content": "#!/bin/sh\nexit 0\n"
+        }
+      ],
+      "expect": {
+        "key": "oi",
+        "installed": true,
+        "executablePath": "${BIN}/oi",
+        "matchedPathIds": []
+      }
+    },
+    {
+      "id": "check-alias-oi-project-config",
+      "operation": "checkHarness",
+      "input": "egoist/oi",
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": ""
+      },
+      "setup": [
+        {
+          "type": "file",
+          "path": "${CWD}/.oi/config.json",
+          "content": "{}"
+        }
+      ],
+      "expect": {
+        "key": "oi",
+        "installed": true,
+        "executablePath": null,
+        "matchedPathIds": ["project-config"]
+      }
+    },
+    {
+      "id": "check-oi-default-global-config-and-database",
+      "operation": "checkHarness",
+      "input": "oi",
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${TMP}/oi-default-home",
+        "PATH": ""
+      },
+      "setup": [
+        {
+          "type": "file",
+          "path": "${TMP}/oi-default-home/.config/oi/config.json",
+          "content": "{}"
+        },
+        {
+          "type": "file",
+          "path": "${TMP}/oi-default-home/.local/share/oi/oi.db"
+        }
+      ],
+      "expect": {
+        "key": "oi",
+        "installed": true,
+        "executablePath": null,
+        "matchedPathIds": ["data-root", "db-file", "user-config"],
+        "pathAssertions": [
+          {
+            "id": "user-config",
+            "path": "${TMP}/oi-default-home/.config/oi/config.json",
+            "exists": true
+          },
+          {
+            "id": "data-root",
+            "path": "${TMP}/oi-default-home/.local/share/oi",
+            "exists": true
+          },
+          {
+            "id": "db-file",
+            "path": "${TMP}/oi-default-home/.local/share/oi/oi.db",
+            "exists": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-oi-db-override",
+      "operation": "checkHarness",
+      "input": "oi",
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${TMP}/oi-db-home",
+        "PATH": "",
+        "OI_DB": "${TMP}/oi-custom/oi.db"
+      },
+      "setup": [
+        {
+          "type": "file",
+          "path": "${TMP}/oi-custom/oi.db"
+        }
+      ],
+      "expect": {
+        "key": "oi",
+        "installed": true,
+        "executablePath": null,
+        "matchedPathIds": ["db-file"],
+        "pathAssertions": [
+          {
+            "id": "db-file",
+            "path": "${TMP}/oi-custom/oi.db",
+            "exists": true
+          },
+          {
+            "id": "data-root",
+            "path": "${TMP}/oi-db-home/.local/share/oi",
+            "exists": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-oi-default-unix-install-path",
+      "operation": "checkHarness",
+      "input": "oi",
+      "platforms": ["darwin", "linux"],
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": ""
+      },
+      "setup": [
+        {
+          "type": "executable",
+          "path": "${HOME}/.local/bin/oi",
+          "content": "#!/bin/sh\nexit 0\n"
+        }
+      ],
+      "expect": {
+        "key": "oi",
+        "installed": true,
+        "executablePath": null,
+        "matchedPathIds": ["install-script-unix"]
+      }
+    },
+    {
+      "id": "check-oi-shared-agents-skills-and-instructions-not-evidence",
+      "operation": "checkHarness",
+      "input": "oi",
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": ""
+      },
+      "setup": [
+        {
+          "type": "dir",
+          "path": "${HOME}/.agents/skills"
+        },
+        {
+          "type": "dir",
+          "path": "${CWD}/.agents/skills"
+        },
+        {
+          "type": "file",
+          "path": "${CWD}/AGENTS.md",
+          "content": "Use concise answers.\n"
+        }
+      ],
+      "expect": {
+        "key": "oi",
+        "installed": false,
+        "executablePath": null,
+        "matchedPathIds": [],
+        "pathAssertions": [
+          {
+            "id": "global-agents-skills",
+            "path": "${HOME}/.agents/skills",
+            "exists": true,
+            "shared": true
+          },
+          {
+            "id": "project-agents-skills",
+            "path": "${CWD}/.agents/skills",
+            "exists": true,
+            "shared": true
+          },
+          {
+            "id": "project-agents-instructions",
+            "path": "${CWD}/AGENTS.md",
+            "exists": true,
+            "shared": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-oi-xdg-config-and-data",
+      "operation": "checkHarness",
+      "input": "oi",
+      "platforms": ["linux"],
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": "",
+        "XDG_CONFIG_HOME": "${TMP}/oi-xdg-config",
+        "XDG_DATA_HOME": "${TMP}/oi-xdg-data"
+      },
+      "setup": [
+        {
+          "type": "file",
+          "path": "${TMP}/oi-xdg-config/oi/config.json",
+          "content": "{}"
+        },
+        {
+          "type": "file",
+          "path": "${TMP}/oi-xdg-data/oi/oi.db"
+        }
+      ],
+      "expect": {
+        "key": "oi",
+        "installed": true,
+        "executablePath": null,
+        "matchedPathIds": ["data-root", "db-file", "user-config"],
+        "pathAssertions": [
+          {
+            "id": "user-config",
+            "path": "${TMP}/oi-xdg-config/oi/config.json",
+            "exists": true
+          },
+          {
+            "id": "data-root",
+            "path": "${TMP}/oi-xdg-data/oi",
+            "exists": true
+          },
+          {
+            "id": "db-file",
+            "path": "${TMP}/oi-xdg-data/oi/oi.db",
+            "exists": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "translate-oi-native-servers",
+      "operation": "translateMcpJson",
+      "input": "oi",
+      "scope": "local",
+      "mcpJson": {
+        "mcpServers": {
+          "docs": {
+            "type": "http",
+            "url": "https://example.com/mcp",
+            "headers": {
+              "X-Tenant": "acme"
+            }
+          },
+          "legacy": {
+            "type": "sse",
+            "url": "https://example.com/sse"
+          },
+          "workspace": {
+            "command": "fixture-server",
+            "args": ["--stdio"],
+            "env": {
+              "MODE": "fixture"
+            }
+          }
+        }
+      },
+      "expect": {
+        "scope": "local",
+        "format": "json",
+        "keyPath": ["servers"],
+        "config": {
+          "servers": {
+            "docs": {
+              "url": "https://example.com/mcp",
+              "headers": {
+                "X-Tenant": "acme"
+              }
+            },
+            "workspace": {
+              "command": "fixture-server",
+              "args": ["--stdio"],
+              "env": {
+                "MODE": "fixture"
+              }
+            }
+          }
+        },
+        "skipped": [
+          {
+            "name": "legacy",
+            "reason": "unsupported transport: sse"
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-sweep-project-config",
+      "operation": "checkHarness",
+      "input": "sweepai",
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": ""
+      },
+      "setup": [
+        {
+          "type": "file",
+          "path": "${CWD}/sweep.yaml",
+          "content": "branch: main\n"
+        }
+      ],
+      "expect": {
+        "key": "sweep",
+        "installed": true,
+        "executablePath": null,
+        "matchedPathIds": ["project-config"]
+      }
+    },
+    {
+      "id": "check-sweep-ignores-ambiguous-executables",
+      "operation": "checkHarness",
+      "input": "sweep",
+      "platforms": ["darwin", "linux"],
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": "${BIN}"
+      },
+      "setup": [
+        {
+          "type": "executable",
+          "path": "${BIN}/sweep",
+          "content": "#!/bin/sh\nexit 0\n"
+        },
+        {
+          "type": "executable",
+          "path": "${BIN}/sweepai",
+          "content": "#!/bin/sh\nexit 0\n"
+        }
+      ],
+      "expect": {
+        "key": "sweep",
+        "installed": false,
+        "executablePath": null,
+        "matchedPathIds": []
+      }
+    },
+    {
       "id": "check-pearai-config-json",
       "operation": "checkHarness",
       "input": "pearai",
