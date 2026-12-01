@@ -16304,6 +16304,202 @@
       }
     },
     {
+      "id": "check-autobot-default-install-marker",
+      "operation": "checkHarness",
+      "input": "autobot",
+      "platforms": ["darwin"],
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": ""
+      },
+      "setup": [
+        {
+          "type": "file",
+          "path": "${HOME}/AutoAssist/.install-state/managed-by-autoassist",
+          "content": "managed-by=AutoAssist\n"
+        }
+      ],
+      "expect": {
+        "key": "autobot",
+        "installed": true,
+        "executablePath": null,
+        "matchedPathIds": ["default-install-marker"],
+        "pathAssertions": [
+          {
+            "id": "default-install-marker",
+            "path": "${HOME}/AutoAssist/.install-state/managed-by-autoassist",
+            "exists": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-autobot-default-first-time-complete",
+      "operation": "checkHarness",
+      "input": "autobot",
+      "platforms": ["darwin"],
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": ""
+      },
+      "setup": [
+        {
+          "type": "file",
+          "path": "${HOME}/AutoAssist/.install-state/first-time-complete",
+          "content": "schema=1\n"
+        }
+      ],
+      "expect": {
+        "key": "autobot",
+        "installed": true,
+        "executablePath": null,
+        "matchedPathIds": ["default-first-time-complete"],
+        "pathAssertions": [
+          {
+            "id": "default-first-time-complete",
+            "path": "${HOME}/AutoAssist/.install-state/first-time-complete",
+            "exists": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-autobot-project-install-alias",
+      "operation": "checkHarness",
+      "input": "autoassist",
+      "platforms": ["darwin"],
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": ""
+      },
+      "setup": [
+        {
+          "type": "file",
+          "path": "${CWD}/.install-state/managed-by-autoassist",
+          "content": "managed-by=AutoAssist\n"
+        }
+      ],
+      "expect": {
+        "key": "autobot",
+        "installed": true,
+        "executablePath": null,
+        "matchedPathIds": ["project-install-marker"],
+        "pathAssertions": [
+          {
+            "id": "project-install-marker",
+            "path": "${CWD}/.install-state/managed-by-autoassist",
+            "exists": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-autobot-release-tree-is-not-installation",
+      "operation": "checkHarness",
+      "input": "autobot",
+      "platforms": ["darwin"],
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": ""
+      },
+      "setup": [
+        {
+          "type": "file",
+          "path": "${CWD}/runtime/bin/autoassist",
+          "content": "#!/bin/zsh\n"
+        },
+        {
+          "type": "file",
+          "path": "${CWD}/skills/first-time/SKILL.md",
+          "content": "# AutoAssist First Time\n"
+        },
+        {
+          "type": "file",
+          "path": "${CWD}/AGENTS.md",
+          "content": "# AutoBot\n"
+        },
+        {
+          "type": "file",
+          "path": "${CWD}/config/profile.example.conf",
+          "content": "AUTOASSIST_USER_LABEL=example\n"
+        },
+        {
+          "type": "file",
+          "path": "${CWD}/config/profile.conf",
+          "content": "AUTOASSIST_USER_LABEL=generic\n"
+        }
+      ],
+      "expect": {
+        "key": "autobot",
+        "installed": false,
+        "executablePath": null,
+        "matchedPathIds": []
+      }
+    },
+    {
+      "id": "check-autobot-markers-ignored-off-darwin",
+      "operation": "checkHarness",
+      "input": "autobot",
+      "platforms": ["linux", "win32"],
+      "cwd": "${CWD}",
+      "env": {
+        "HOME": "${HOME}",
+        "PATH": ""
+      },
+      "setup": [
+        {
+          "type": "file",
+          "path": "${HOME}/AutoAssist/.install-state/managed-by-autoassist",
+          "content": "managed-by=AutoAssist\n"
+        },
+        {
+          "type": "file",
+          "path": "${HOME}/AutoAssist/config/profile.conf",
+          "content": "AUTOASSIST_USER_LABEL=example\n"
+        },
+        {
+          "type": "file",
+          "path": "${HOME}/AutoAssist/config/first-time.conf",
+          "content": "SETUP_VERSION=1\n"
+        },
+        {
+          "type": "file",
+          "path": "${HOME}/AutoAssist/.install-state/first-time-complete",
+          "content": "schema=1\n"
+        },
+        {
+          "type": "file",
+          "path": "${CWD}/.install-state/managed-by-autoassist",
+          "content": "managed-by=AutoAssist\n"
+        },
+        {
+          "type": "file",
+          "path": "${CWD}/config/first-time.conf",
+          "content": "SETUP_VERSION=1\n"
+        },
+        {
+          "type": "file",
+          "path": "${CWD}/.install-state/first-time-complete",
+          "content": "schema=1\n"
+        },
+        {
+          "type": "file",
+          "path": "${CWD}/.agents/skills/first-time/.autoassist-skill",
+          "content": "managed-by=AutoAssist\n"
+        }
+      ],
+      "expect": {
+        "key": "autobot",
+        "installed": false,
+        "executablePath": null,
+        "matchedPathIds": []
+      }
+    },
+    {
       "id": "resolve-template-claude-skills-default",
       "operation": "resolveHarnessTemplate",
       "input": "claude",
