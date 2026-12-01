@@ -46289,6 +46289,286 @@
         "confidence": "source",
         "notes": "Relay itself is an argv/environment CLI and HTTP/JSON relay with stdin/stdout forwarding to the child command, not an MCP client; no .mcp.json reader or native MCP server configuration is present."
       }
+    },
+    {
+      "key": "autogpt-classic",
+      "name": "AutoGPT Classic",
+      "version": "unknown",
+      "aliases": [
+        "auto-gpt",
+        "Significant-Gravitas/AutoGPT"
+      ],
+      "executables": [],
+      "paths": [
+        {
+          "id": "workspace-permissions",
+          "category": "project",
+          "kind": "file",
+          "template": "${CWD}/.autogpt/autogpt.yaml"
+        },
+        {
+          "id": "agents-state",
+          "category": "state",
+          "kind": "dir",
+          "template": "${CWD}/.autogpt/agents"
+        },
+        {
+          "id": "agent-protocol-db",
+          "category": "state",
+          "kind": "file",
+          "template": "${CWD}/.autogpt/ap_server.db"
+        },
+        {
+          "id": "user-env",
+          "category": "config",
+          "kind": "file",
+          "template": "${HOME}/.autogpt/.env"
+        },
+        {
+          "id": "xdg-user-env",
+          "category": "config",
+          "kind": "file",
+          "template": "${HOME}/.config/autogpt/.env"
+        }
+      ],
+      "env": [
+        {
+          "name": "FILE_STORAGE_BACKEND",
+          "description": "Selects local, S3, or GCS file storage. Remote backends can move agent and workspace files off the local filesystem."
+        },
+        {
+          "name": "AP_SERVER_DB_URL",
+          "description": "Overrides the default SQLite Agent Protocol database at .autogpt/ap_server.db."
+        },
+        {
+          "name": "AZURE_CONFIG_FILE",
+          "description": "Overrides the default workspace-relative azure.yaml Azure OpenAI configuration path."
+        }
+      ],
+      "sources": [
+        "https://github.com/Significant-Gravitas/AutoGPT/blob/0a0e0111fa9bca0bce3f932dfdde7c77338c96be/classic/pyproject.toml#L1-L37",
+        "https://github.com/Significant-Gravitas/AutoGPT/blob/0a0e0111fa9bca0bce3f932dfdde7c77338c96be/classic/README.md#L6-L47",
+        "https://github.com/Significant-Gravitas/AutoGPT/blob/0a0e0111fa9bca0bce3f932dfdde7c77338c96be/classic/README.md#L49-L133",
+        "https://github.com/Significant-Gravitas/AutoGPT/blob/0a0e0111fa9bca0bce3f932dfdde7c77338c96be/classic/original_autogpt/autogpt/app/config.py#L32-L48",
+        "https://github.com/Significant-Gravitas/AutoGPT/blob/0a0e0111fa9bca0bce3f932dfdde7c77338c96be/classic/original_autogpt/autogpt/app/config.py#L116-L143",
+        "https://github.com/Significant-Gravitas/AutoGPT/blob/0a0e0111fa9bca0bce3f932dfdde7c77338c96be/classic/original_autogpt/autogpt/app/cli.py#L120-L129",
+        "https://github.com/Significant-Gravitas/AutoGPT/blob/0a0e0111fa9bca0bce3f932dfdde7c77338c96be/classic/original_autogpt/autogpt/app/cli.py#L206-L238",
+        "https://github.com/Significant-Gravitas/AutoGPT/blob/0a0e0111fa9bca0bce3f932dfdde7c77338c96be/classic/forge/forge/config/workspace_settings.py#L43-L128",
+        "https://github.com/Significant-Gravitas/AutoGPT/blob/0a0e0111fa9bca0bce3f932dfdde7c77338c96be/classic/forge/forge/components/file_manager/file_manager.py#L50-L128",
+        "https://github.com/Significant-Gravitas/AutoGPT/blob/0a0e0111fa9bca0bce3f932dfdde7c77338c96be/classic/original_autogpt/autogpt/app/main.py#L92-L114",
+        "https://github.com/Significant-Gravitas/AutoGPT/blob/0a0e0111fa9bca0bce3f932dfdde7c77338c96be/classic/original_autogpt/autogpt/app/main.py#L520-L578",
+        "https://github.com/Significant-Gravitas/AutoGPT/blob/0a0e0111fa9bca0bce3f932dfdde7c77338c96be/classic/original_autogpt/autogpt/app/__init__.py#L6-L29",
+        "https://github.com/Significant-Gravitas/AutoGPT/blob/0a0e0111fa9bca0bce3f932dfdde7c77338c96be/classic/original_autogpt/autogpt/app/settings/env_file.py#L163-L192",
+        "https://github.com/Significant-Gravitas/AutoGPT/blob/0a0e0111fa9bca0bce3f932dfdde7c77338c96be/classic/forge/forge/config/base.py#L13-L16",
+        "https://github.com/Significant-Gravitas/AutoGPT/blob/0a0e0111fa9bca0bce3f932dfdde7c77338c96be/classic/original_autogpt/autogpt/agents/agent.py#L166-L228",
+        "https://github.com/Significant-Gravitas/AutoGPT/blob/0a0e0111fa9bca0bce3f932dfdde7c77338c96be/classic/forge/forge/components/skills/skill_parser.py#L42-L60",
+        "https://github.com/Significant-Gravitas/AutoGPT/blob/0a0e0111fa9bca0bce3f932dfdde7c77338c96be/classic/forge/forge/components/skills/skill_parser.py#L185-L234",
+        "https://pypi.org/project/autogpt/"
+      ],
+      "installations": [
+        {
+          "method": "manual",
+          "command": "git clone https://github.com/Significant-Gravitas/AutoGPT.git && cd AutoGPT/classic && poetry install",
+          "url": "https://github.com/Significant-Gravitas/AutoGPT/blob/0a0e0111fa9bca0bce3f932dfdde7c77338c96be/classic/README.md#L31-L47",
+          "notes": "Source-checkout install of the consolidated classic/ tree. It requires Python >=3.12 and Poetry, is explicitly unsupported upstream, and has no published consolidated package artifact; run it with `poetry run autogpt` or `poetry run serve`. The pyproject declares autogpt, serve, and direct-benchmark console scripts, but they are not detection evidence: autogpt collides with an unrelated PyPI package, while serve and direct-benchmark are generic or ancillary."
+        }
+      ],
+      "acp": {
+        "status": "unknown",
+        "sources": [
+          "https://github.com/Significant-Gravitas/AutoGPT/blob/0a0e0111fa9bca0bce3f932dfdde7c77338c96be/classic/original_autogpt/autogpt/app/cli.py#L224-L238",
+          "https://github.com/Significant-Gravitas/AutoGPT/blob/0a0e0111fa9bca0bce3f932dfdde7c77338c96be/classic/original_autogpt/README.md#L155-L173"
+        ],
+        "confidence": "unknown",
+        "notes": "The verified serve command exposes the REST Agent Protocol, not a verified Agent Client Protocol endpoint. No ACP adapter or agent-side ACP launch was verified; unknown is retained because that absence scan is not proof that no implementation exists."
+      },
+      "mcp": {
+        "status": "unsupported",
+        "mcpJson": "unsupported",
+        "global": {
+          "status": "unsupported",
+          "paths": [],
+          "sources": [
+            "https://github.com/Significant-Gravitas/AutoGPT/tree/0a0e0111fa9bca0bce3f932dfdde7c77338c96be/classic",
+            "https://github.com/Significant-Gravitas/AutoGPT/blob/0a0e0111fa9bca0bce3f932dfdde7c77338c96be/classic/pyproject.toml#L36-L107"
+          ],
+          "confidence": "source",
+          "notes": "No MCP dependency, client, or configuration surface was found in the pinned consolidated classic tree."
+        },
+        "local": {
+          "status": "unsupported",
+          "paths": [],
+          "sources": [
+            "https://github.com/Significant-Gravitas/AutoGPT/tree/0a0e0111fa9bca0bce3f932dfdde7c77338c96be/classic",
+            "https://github.com/Significant-Gravitas/AutoGPT/blob/0a0e0111fa9bca0bce3f932dfdde7c77338c96be/classic/pyproject.toml#L36-L107"
+          ],
+          "confidence": "source",
+          "notes": "No project-level MCP configuration or .mcp.json reader was found in the pinned consolidated classic tree."
+        },
+        "sources": [
+          "https://github.com/Significant-Gravitas/AutoGPT/tree/0a0e0111fa9bca0bce3f932dfdde7c77338c96be/classic",
+          "https://github.com/Significant-Gravitas/AutoGPT/blob/0a0e0111fa9bca0bce3f932dfdde7c77338c96be/classic/pyproject.toml#L36-L107"
+        ],
+        "confidence": "source",
+        "notes": "Unsupported based on a full-tree scan of the pinned consolidated classic source; recheck if upstream revives the tree."
+      },
+      "support": {
+        "config": {
+          "global": {
+            "status": "supported",
+            "paths": [
+              {
+                "id": "user-env",
+                "kind": "file",
+                "template": "${HOME}/.autogpt/.env"
+              },
+              {
+                "id": "xdg-user-env",
+                "kind": "file",
+                "template": "${HOME}/.config/autogpt/.env"
+              }
+            ],
+            "sources": [
+              "https://github.com/Significant-Gravitas/AutoGPT/blob/0a0e0111fa9bca0bce3f932dfdde7c77338c96be/classic/original_autogpt/autogpt/app/__init__.py#L6-L29",
+              "https://github.com/Significant-Gravitas/AutoGPT/blob/0a0e0111fa9bca0bce3f932dfdde7c77338c96be/classic/original_autogpt/autogpt/app/settings/env_file.py#L163-L192"
+            ],
+            "confidence": "source",
+            "notes": "The loader searches the current directory first and then these AutoGPT-specific user env files; the interactive config command uses ~/.autogpt/.env as its default output."
+          },
+          "local": {
+            "status": "supported",
+            "paths": [
+              {
+                "id": "workspace-permissions",
+                "kind": "file",
+                "template": "${CWD}/.autogpt/autogpt.yaml"
+              },
+              {
+                "id": "azure-config",
+                "kind": "file",
+                "template": "${CWD}/azure.yaml"
+              },
+              {
+                "id": "project-env",
+                "kind": "file",
+                "template": "${CWD}/.env",
+                "description": "Optional generic dotenv file searched before user-level env files."
+              }
+            ],
+            "sources": [
+              "https://github.com/Significant-Gravitas/AutoGPT/blob/0a0e0111fa9bca0bce3f932dfdde7c77338c96be/classic/forge/forge/config/workspace_settings.py#L43-L77",
+              "https://github.com/Significant-Gravitas/AutoGPT/blob/0a0e0111fa9bca0bce3f932dfdde7c77338c96be/classic/original_autogpt/autogpt/app/config.py#L32-L48",
+              "https://github.com/Significant-Gravitas/AutoGPT/blob/0a0e0111fa9bca0bce3f932dfdde7c77338c96be/classic/original_autogpt/autogpt/app/config.py#L116-L143",
+              "https://github.com/Significant-Gravitas/AutoGPT/blob/0a0e0111fa9bca0bce3f932dfdde7c77338c96be/classic/original_autogpt/autogpt/app/__init__.py#L6-L29"
+            ],
+            "confidence": "source",
+            "notes": "Generic .env files are descriptive only and are not detection evidence. azure.yaml is the default Azure OpenAI config path relative to the workspace and can be relocated by AZURE_CONFIG_FILE."
+          }
+        },
+        "skills": {
+          "global": {
+            "status": "supported",
+            "paths": [
+              {
+                "id": "user-skills",
+                "kind": "dir",
+                "template": "${HOME}/.autogpt/skills"
+              }
+            ],
+            "sources": [
+              "https://github.com/Significant-Gravitas/AutoGPT/blob/0a0e0111fa9bca0bce3f932dfdde7c77338c96be/classic/original_autogpt/autogpt/agents/agent.py#L220-L228",
+              "https://github.com/Significant-Gravitas/AutoGPT/blob/0a0e0111fa9bca0bce3f932dfdde7c77338c96be/classic/forge/forge/components/skills/skill_parser.py#L185-L234"
+            ],
+            "confidence": "source",
+            "notes": "Direct subdirectories containing SKILL.md are discovered after workspace skills; duplicate skill names resolve to the first occurrence."
+          },
+          "local": {
+            "status": "supported",
+            "paths": [
+              {
+                "id": "workspace-skills",
+                "kind": "dir",
+                "template": "${CWD}/.autogpt/skills"
+              }
+            ],
+            "sources": [
+              "https://github.com/Significant-Gravitas/AutoGPT/blob/0a0e0111fa9bca0bce3f932dfdde7c77338c96be/classic/original_autogpt/autogpt/agents/agent.py#L220-L228",
+              "https://github.com/Significant-Gravitas/AutoGPT/blob/0a0e0111fa9bca0bce3f932dfdde7c77338c96be/classic/forge/forge/components/skills/skill_parser.py#L42-L60",
+              "https://github.com/Significant-Gravitas/AutoGPT/blob/0a0e0111fa9bca0bce3f932dfdde7c77338c96be/classic/forge/forge/components/skills/skill_parser.py#L185-L234"
+            ],
+            "confidence": "source",
+            "notes": "Direct subdirectories containing SKILL.md are discovered from the workspace .autogpt/skills directory."
+          }
+        },
+        "commands": {
+          "global": {
+            "status": "unsupported",
+            "paths": [],
+            "sources": [
+              "https://github.com/Significant-Gravitas/AutoGPT/blob/0a0e0111fa9bca0bce3f932dfdde7c77338c96be/classic/original_autogpt/autogpt/agents/agent.py#L166-L228",
+              "https://github.com/Significant-Gravitas/AutoGPT/tree/0a0e0111fa9bca0bce3f932dfdde7c77338c96be/classic"
+            ],
+            "confidence": "source",
+            "notes": "Commands are built-in Python component commands wired in code; no file-based user command discovery was found in the pinned consolidated tree."
+          },
+          "local": {
+            "status": "unsupported",
+            "paths": [],
+            "sources": [
+              "https://github.com/Significant-Gravitas/AutoGPT/blob/0a0e0111fa9bca0bce3f932dfdde7c77338c96be/classic/original_autogpt/autogpt/agents/agent.py#L166-L228",
+              "https://github.com/Significant-Gravitas/AutoGPT/tree/0a0e0111fa9bca0bce3f932dfdde7c77338c96be/classic"
+            ],
+            "confidence": "source",
+            "notes": "Commands are built-in Python component commands wired in code; no project file-based command discovery was found in the pinned consolidated tree."
+          }
+        },
+        "agents": {
+          "global": {
+            "status": "unsupported",
+            "paths": [],
+            "sources": [
+              "https://github.com/Significant-Gravitas/AutoGPT/blob/0a0e0111fa9bca0bce3f932dfdde7c77338c96be/classic/README.md#L113-L133"
+            ],
+            "confidence": "official",
+            "notes": "Agent state and discovery are scoped to the selected workspace; no global agent directory is read."
+          },
+          "local": {
+            "status": "supported",
+            "paths": [
+              {
+                "id": "workspace-agents",
+                "kind": "dir",
+                "template": "${CWD}/.autogpt/agents"
+              }
+            ],
+            "sources": [
+              "https://github.com/Significant-Gravitas/AutoGPT/blob/0a0e0111fa9bca0bce3f932dfdde7c77338c96be/classic/README.md#L113-L133"
+            ],
+            "confidence": "official",
+            "notes": "Each agent has a workspace-scoped directory containing state.json, permissions.yaml, and in server mode a sandboxed workspace subdirectory."
+          }
+        },
+        "agentsSkills": {
+          "global": {
+            "status": "unsupported",
+            "paths": [],
+            "sources": [
+              "https://github.com/Significant-Gravitas/AutoGPT/blob/0a0e0111fa9bca0bce3f932dfdde7c77338c96be/classic/original_autogpt/autogpt/agents/agent.py#L220-L228"
+            ],
+            "confidence": "source",
+            "notes": "Skill discovery is hard-coded to .autogpt/skills directories and does not include the shared ~/.agents/skills directory."
+          },
+          "local": {
+            "status": "unsupported",
+            "paths": [],
+            "sources": [
+              "https://github.com/Significant-Gravitas/AutoGPT/blob/0a0e0111fa9bca0bce3f932dfdde7c77338c96be/classic/original_autogpt/autogpt/agents/agent.py#L220-L228"
+            ],
+            "confidence": "source",
+            "notes": "Skill discovery is hard-coded to .autogpt/skills directories and does not include the shared .agents/skills directory."
+          }
+        }
+      }
     }
   ]
 }
