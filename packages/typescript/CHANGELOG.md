@@ -1,5 +1,24 @@
 # Changelog
 
+## [0.7.0](https://github.com/auron-labs/harness-detect/compare/typescript-v0.6.0...typescript-v0.7.0) (2026-12-01)
+
+
+### Features
+
+* add AutoBot harness detection ([#195](https://github.com/auron-labs/harness-detect/issues/195)) ([7694e41](https://github.com/auron-labs/harness-detect/commit/7694e4106a24874ddc23f56a87ea6aa1f85dceba))
+* cover AutoGPT Classic workspaces ([#192](https://github.com/auron-labs/harness-detect/issues/192)) ([dbf5ebe](https://github.com/auron-labs/harness-detect/commit/dbf5ebea88d519ad82aa7eadd475023106264d8c))
+* detect Claw Code Agent harness ([#206](https://github.com/auron-labs/harness-detect/issues/206)) ([19f042f](https://github.com/auron-labs/harness-detect/commit/19f042f1959c7539a0e32ebbc18becf6fa6a669a))
+* exclude shared paths from installation evidence ([3405ae1](https://github.com/auron-labs/harness-detect/commit/3405ae19a7b6ce72534e24b15cdcc3043e7f117b))
+* mark read-only discovery paths as shared ([9baec62](https://github.com/auron-labs/harness-detect/commit/9baec62d9a13b27f3b67f12b4db4f1e4c1b9237f))
+* support egoist/oi harness detection ([f32258f](https://github.com/auron-labs/harness-detect/commit/f32258fcaaa14fbc2b308f1f5c0c2945f31c3866))
+* validate shared detection path ownership ([3639266](https://github.com/auron-labs/harness-detect/commit/3639266510fafef24eeb9788c06ff49b2a9d1bfc))
+
+
+### Bug Fixes
+
+* add augment aliases for auggie cli ([#207](https://github.com/auron-labs/harness-detect/issues/207)) ([907e95d](https://github.com/auron-labs/harness-detect/commit/907e95df03238e9f425ce74ec9c9e986aa493f7a))
+* recognize Warp macOS app bundle installs ([#184](https://github.com/auron-labs/harness-detect/issues/184)) ([66bfb8c](https://github.com/auron-labs/harness-detect/commit/66bfb8c68aad82798a17bdd79cc0a28f4609274a))
+
 ## [0.6.0](https://github.com/auron-labs/harness-detect/compare/typescript-v0.5.0...typescript-v0.6.0) (2026-11-25)
 
 
