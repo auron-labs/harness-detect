@@ -41,6 +41,8 @@ See [../../docs/maintainers.md](../../docs/maintainers.md) for the full command 
   - `listHarnessAcp()`
   - `getHarnessMcp(input)`
   - `listHarnessMcp()`
+  - `getHarnessModels(input)`
+  - `listHarnessModels()`
   - `translateMcpJson(input, mcpJson, options?)`
   - `detectInstalledAcpLaunches()`
   - `checkHarness()`

@@ -6,11 +6,11 @@ use std::time::{SystemTime, UNIX_EPOCH};
 
 use harness_detect::{
     check_harness, detect_harnesses, detect_installed_acp_launches, detect_installed_harnesses,
-    get_harness_acp, get_harness_matrix, get_harness_mcp, get_harness_support,
-    get_raw_harness_data, list_harness_acp, list_harness_mcp, list_harness_support, list_harnesses,
-    resolve_harness_template, translate_mcp_json, CheckOptions, HarnessCheckResult, HarnessSupport,
-    HarnessSupportArea, HarnessSupportPath, HarnessSupportRecord, HarnessSupportScope,
-    McpTranslateOptions,
+    get_harness_acp, get_harness_matrix, get_harness_mcp, get_harness_models, get_harness_support,
+    get_raw_harness_data, list_harness_acp, list_harness_mcp, list_harness_models,
+    list_harness_support, list_harnesses, resolve_harness_template, translate_mcp_json,
+    CheckOptions, HarnessCheckResult, HarnessSupport, HarnessSupportArea, HarnessSupportPath,
+    HarnessSupportRecord, HarnessSupportScope, McpTranslateOptions,
 };
 use serde_json::{json, Value};
 
@@ -191,6 +191,14 @@ fn run_case(raw_case: &Value, roots: &SandboxRoots) -> Result<Value, String> {
                 }
             }
             "listHarnessMcp" => to_value(list_harness_mcp())?,
+            "getHarnessModels" => {
+                let input = required_string(&expanded_case, "input")?;
+                match get_harness_models(&input) {
+                    Ok(record) => to_value(record)?,
+                    Err(error) => json!({ "error": error.to_string() }),
+                }
+            }
+            "listHarnessModels" => to_value(list_harness_models())?,
             "translateMcpJson" => snapshot_translation(raw_case)?,
             other => return Err(format!("Unsupported parity operation: {other}")),
         };

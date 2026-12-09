@@ -150,6 +150,10 @@ run = "node scripts/sync-registry.mjs"
 description = "Validate the registry against JSON Schema and semantic invariants"
 run = "node scripts/validate-registry.mjs"
 
+[tasks."models:sync"]
+description = "Regenerate first-party model lists from models.dev and Devin's docs, then sync registry copies"
+run = ["node scripts/sync-models.mjs", "mise run registry:sync"]
+
 [tasks."harness:new"]
 description = "Print an incomplete harness entry: <key> <name> [--alias <alias>]"
 run = "node scripts/scaffold-harness.mjs"

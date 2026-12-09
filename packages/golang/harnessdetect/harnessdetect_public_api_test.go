@@ -22,6 +22,8 @@ var (
 	_ func(harnessdetect.CheckOptions) ([]harnessdetect.InstalledACPLaunch, error)                  = harnessdetect.DetectInstalledACPLaunches
 	_ func(string) (harnessdetect.HarnessMCPRecord, error)                                          = harnessdetect.GetHarnessMCP
 	_ func() []harnessdetect.HarnessMCPRecord                                                       = harnessdetect.ListHarnessMCP
+	_ func(string) (harnessdetect.HarnessModelsRecord, error)                                       = harnessdetect.GetHarnessModels
+	_ func() []harnessdetect.HarnessModelsRecord                                                    = harnessdetect.ListHarnessModels
 	_ func(string, []byte, harnessdetect.MCPTranslateOptions) (harnessdetect.MCPTranslation, error) = harnessdetect.TranslateMCPJSON
 
 	_ = harnessdetect.HarnessEnvVar{Name: "NAME", Description: "desc"}
@@ -168,6 +170,7 @@ func TestPublicAPIExportedStructJSONTags(t *testing.T) {
 		"Support":       "support",
 		"ACP":           "acp,omitempty",
 		"MCP":           "mcp",
+		"Models":        "models",
 		"Env":           "env",
 		"Sources":       "sources",
 		"Installations": "installations",
@@ -179,6 +182,13 @@ func TestPublicAPIExportedStructJSONTags(t *testing.T) {
 	assertJSONTags(t, reflect.TypeOf(harnessdetect.HarnessMCP{}), map[string]string{
 		"Status": "status", "MCPJSON": "mcpJson", "Global": "global", "Local": "local",
 		"ServerFormat": "serverFormat,omitempty", "Sources": "sources", "Confidence": "confidence", "Notes": "notes,omitempty",
+	})
+	assertJSONTags(t, reflect.TypeOf(harnessdetect.HarnessModels{}), map[string]string{
+		"Status": "status", "ModelsDev": "modelsDev,omitempty", "FirstParty": "firstParty,omitempty",
+		"Sources": "sources", "Confidence": "confidence", "Notes": "notes,omitempty",
+	})
+	assertJSONTags(t, reflect.TypeOf(harnessdetect.HarnessModelsRecord{}), map[string]string{
+		"Key": "key", "Name": "name", "Models": "models",
 	})
 	assertJSONTags(t, reflect.TypeOf(harnessdetect.HarnessMCPServerFormat{}), map[string]string{
 		"Container": "container", "NameField": "nameField,omitempty", "TypeField": "typeField,omitempty",

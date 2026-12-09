@@ -50,6 +50,8 @@ There is no root `Cargo.toml`; always `cd` into `packages/rust` first.
   - `list_harness_acp()`
   - `get_harness_mcp(input)`
   - `list_harness_mcp()`
+  - `get_harness_models(input)`
+  - `list_harness_models()`
   - `translate_mcp_json(input, &mcp_json, &options)`
   - `detect_installed_acp_launches()`
   - `check_harness(input, options) -> Result<HarnessCheckResult, HarnessError>`

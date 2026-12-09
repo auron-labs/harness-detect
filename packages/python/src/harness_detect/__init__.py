@@ -42,6 +42,8 @@ __all__ = [
     "HarnessMcpScope",
     "HarnessMcpServerFormat",
     "HarnessMcpStdioFormat",
+    "HarnessModels",
+    "HarnessModelsRecord",
     "HarnessPathSpec",
     "HarnessRootDef",
     "HarnessSupport",
@@ -60,10 +62,12 @@ __all__ = [
     "get_harness_acp",
     "get_harness_matrix",
     "get_harness_mcp",
+    "get_harness_models",
     "get_harness_support",
     "get_raw_harness_data",
     "list_harness_acp",
     "list_harness_mcp",
+    "list_harness_models",
     "list_harness_support",
     "list_harnesses",
     "resolve_harness_template",
@@ -489,6 +493,43 @@ class HarnessMcpRecord:
 
 
 @dataclass(frozen=True)
+class HarnessModels:
+    """Models hosted by the company behind a harness.
+
+    ``models_dev`` lists the models.dev provider ids ``first_party`` is
+    generated from. ``first_party`` is non-empty only when ``status`` is
+    ``supported``.
+    """
+
+    status: str
+    sources: tuple[str, ...]
+    confidence: str
+    models_dev: tuple[str, ...] = ()
+    first_party: tuple[str, ...] = ()
+    notes: str = ""
+
+    @classmethod
+    def from_dict(cls, d: dict) -> HarnessModels:
+        return cls(
+            status=d["status"],
+            sources=tuple(d["sources"]),
+            confidence=d["confidence"],
+            models_dev=tuple(d.get("modelsDev", [])),
+            first_party=tuple(d.get("firstParty", [])),
+            notes=d.get("notes", ""),
+        )
+
+
+@dataclass(frozen=True)
+class HarnessModelsRecord:
+    """One harness first-party model entry."""
+
+    key: str
+    name: str
+    models: HarnessModels
+
+
+@dataclass(frozen=True)
 class McpSkippedServer:
     """A ``.mcp.json`` server the native format cannot represent."""
 
@@ -531,6 +572,7 @@ class HarnessDefinition:
     env: tuple[HarnessEnvVar, ...]
     sources: tuple[str, ...]
     mcp: HarnessMcp
+    models: HarnessModels
     acp: HarnessAcp | None = None
 
     @classmethod
@@ -549,6 +591,7 @@ class HarnessDefinition:
             support=HarnessSupport.from_dict(d["support"]),
             acp=HarnessAcp.from_dict(d["acp"]) if "acp" in d else None,
             mcp=HarnessMcp.from_dict(d["mcp"]),
+            models=HarnessModels.from_dict(d["models"]),
             env=tuple(HarnessEnvVar.from_dict(e) for e in d.get("env", [])),
             sources=tuple(d.get("sources", [])),
         )
@@ -684,6 +727,19 @@ def get_harness_mcp(input: str) -> HarnessMcpRecord:
 def list_harness_mcp() -> list[HarnessMcpRecord]:
     """Return MCP metadata for all harnesses (immutable)."""
     return [HarnessMcpRecord(h.key, h.name, h.mcp) for h in _matrix().harnesses]
+
+
+def get_harness_models(input: str) -> HarnessModelsRecord:
+    """Return first-party model metadata for one harness by key or alias."""
+    harness = _find_harness_definition(input)
+    if harness is None:
+        raise HarnessError(f"Unknown harness: {input}")
+    return HarnessModelsRecord(harness.key, harness.name, harness.models)
+
+
+def list_harness_models() -> list[HarnessModelsRecord]:
+    """Return first-party model metadata for all harnesses (immutable)."""
+    return [HarnessModelsRecord(h.key, h.name, h.models) for h in _matrix().harnesses]
 
 
 _MCP_TRANSPORTS = ("stdio", "http", "sse")

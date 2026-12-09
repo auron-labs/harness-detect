@@ -54,6 +54,7 @@ Paths marked `shared: true` are read/discovery locations owned by another tool o
 - `ListHarnessACP` returns ACP metadata for every harness; absent metadata is `unknown`.
 - `GetHarnessMCP` returns MCP metadata for one harness key or alias: MCP support, project-root `.mcp.json` support, and global/local config files, format, and server key path.
 - `ListHarnessMCP` returns MCP metadata for every harness.
+- `GetHarnessModels` returns the first-party models the company behind the harness hosts (`Status`, `FirstParty` ids, and the `ModelsDev` provider ids the list is generated from) for one harness key or alias; `ListHarnessModels` returns them for every harness.
 - `TranslateMCPJSON(input, mcpJSON, MCPTranslateOptions{Scope: "local"})` translates `.mcp.json` bytes into the harness's native server entries for one scope (empty scope means `local`), returning `Format`, `KeyPath`, `Servers`, `Config`, and `Skipped`. Nothing is read or written.
 - `GetHarnessSupport` returns the support metadata for one harness key or alias.
 - `ListHarnessSupport()` returns support metadata for every harness.

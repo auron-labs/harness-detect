@@ -303,6 +303,25 @@ export const getHarnessMcp = (input) => {
 
 export const listHarnessMcp = () => matrix.harnesses.map(cloneHarnessMcpRecord);
 
+const cloneHarnessModelsRecord = (harness) => ({
+  key: harness.key,
+  models: clone(harness.models),
+  name: harness.name,
+});
+
+export const getHarnessModels = (input) => {
+  const harness = getHarnessDefinition(input);
+
+  if (!harness) {
+    throw new Error(`Unknown harness: ${input}`);
+  }
+
+  return cloneHarnessModelsRecord(harness);
+};
+
+export const listHarnessModels = () =>
+  matrix.harnesses.map(cloneHarnessModelsRecord);
+
 const MCP_TRANSPORTS = new Set(["stdio", "http", "sse"]);
 
 const isPlainObject = (value) =>

@@ -45,6 +45,7 @@ A harness counts as installed when either a matching executable is found on `PAT
 - `list_harness_acp` returns ACP metadata for every harness; absent metadata is `unknown`.
 - `get_harness_mcp` returns MCP metadata for one harness key or alias: MCP support, project-root `.mcp.json` support, and global/local config files, format, and server key path.
 - `list_harness_mcp` returns MCP metadata for every harness.
+- `get_harness_models` returns the first-party models the company behind the harness hosts (`status`, `first_party` ids, and the `models_dev` provider ids the list is generated from) for one harness key or alias; `list_harness_models` returns them for every harness.
 - `translate_mcp_json(input, mcp_json, scope="local")` translates a `.mcp.json` mapping or JSON text into the harness's native server entries for one scope, returning `format`, `key_path`, `servers`, `config`, and `skipped`. Nothing is read or written.
 - `get_harness_support(input)` returns support metadata for one harness key or alias.
 - `list_harness_support()` returns support metadata for every harness.

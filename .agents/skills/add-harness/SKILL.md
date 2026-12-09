@@ -52,6 +52,10 @@ Read [the MCP workflow](../../../docs/harness-guide.md#finding-and-updating-mcp-
 
 Check the result with `translateMcpJson` from `packages/typescript/src/index.js` on a small `.mcp.json` and compare it with the docs' example. ACP adapter records normally keep MCP `unknown`, because ACP clients pass MCP servers per session. The `.mcp.json` translator is generic in every package, so a new harness should need no code; if the docs show a shape `serverFormat` cannot express, extend the schema and all four translators together and add parity cases.
 
+## Research first-party models
+
+Read [the first-party models workflow](../../../docs/harness-guide.md#finding-and-updating-first-party-model-records). `models` lists models the company behind the harness hosts, including third-party models it serves without the user's own key. If the vendor is a models.dev provider, set `modelsDev` and run `mise run models:sync`; otherwise list `firstParty` ids from the vendor's docs with sources. BYOK-only harnesses are `unsupported`; leave unclear cases `unknown`.
+
 ## Author the canonical entry
 
 Edit only `packages/data/harnesses.json`; generate all four package copies later. Preserve surrounding formatting and keep registry `version: 1` for a normal harness addition.

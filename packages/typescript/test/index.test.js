@@ -13,8 +13,10 @@ import {
   detectInstalledHarnesses,
   getHarnessMatrix,
   getHarnessMcp,
+  getHarnessModels,
   getHarnessSupport,
   listHarnessMcp,
+  listHarnessModels,
   translateMcpJson,
   getRawHarnessData,
   listHarnesses,
@@ -35,6 +37,8 @@ const LOCKED_RUNTIME_EXPORTS = [
   "listHarnesses",
   "getHarnessMcp",
   "listHarnessMcp",
+  "getHarnessModels",
+  "listHarnessModels",
   "translateMcpJson",
   "resolveHarnessTemplate",
 ];
@@ -1002,6 +1006,18 @@ test(
     }
   }
 );
+
+test("first-party model metadata", () => {
+  const claude = getHarnessModels(" Claude ");
+  assert.equal(claude.key, "claude-code");
+  assert.equal(claude.models.status, "supported");
+  assert.deepEqual(claude.models.modelsDev, ["anthropic"]);
+  assert.ok(claude.models.firstParty.length > 0);
+  claude.models.firstParty.length = 0;
+  assert.ok(getHarnessModels("claude-code").models.firstParty.length > 0);
+  assert.equal(listHarnessModels().length, listHarnesses().length);
+  assert.throws(() => getHarnessModels("not-a-harness"), /Unknown harness/u);
+});
 
 test("MCP metadata and .mcp.json translation", () => {
   const claude = getHarnessMcp(" Claude ");

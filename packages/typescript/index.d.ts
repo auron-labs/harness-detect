@@ -181,6 +181,24 @@ export interface HarnessMcpRecord {
   mcp: HarnessMcp;
 }
 
+/** Models hosted by the company behind the harness. */
+export interface HarnessModels {
+  status: HarnessSupportStatus;
+  /** models.dev provider ids that firstParty is generated from. */
+  modelsDev?: string[];
+  /** Present only when status is "supported". */
+  firstParty?: string[];
+  sources: string[];
+  confidence: HarnessSupportConfidence;
+  notes?: string;
+}
+
+export interface HarnessModelsRecord {
+  key: string;
+  name: string;
+  models: HarnessModels;
+}
+
 /** Any value representable in a JSON document. */
 export type McpJsonValue =
   | string
@@ -278,6 +296,7 @@ export interface HarnessDefinition {
   support: HarnessSupport;
   acp?: HarnessAcp;
   mcp: HarnessMcp;
+  models: HarnessModels;
   env: HarnessEnvVar[];
   sources: string[];
 }
@@ -321,6 +340,8 @@ export declare function getHarnessAcp(input: string): HarnessAcpRecord;
 export declare function listHarnessAcp(): HarnessAcpRecord[];
 export declare function getHarnessMcp(input: string): HarnessMcpRecord;
 export declare function listHarnessMcp(): HarnessMcpRecord[];
+export declare function getHarnessModels(input: string): HarnessModelsRecord;
+export declare function listHarnessModels(): HarnessModelsRecord[];
 export declare function translateMcpJson(
   input: string,
   mcpJson: McpJsonDocument | string,

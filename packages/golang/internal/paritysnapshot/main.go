@@ -357,6 +357,17 @@ func runCase(rawCase fixtureCase, roots sandboxRoots) (snapshotCase, error) {
 	case "listHarnessMcp":
 		result.Result = harnessdetect.ListHarnessMCP()
 		return result, nil
+	case "getHarnessModels":
+		actual, err := harnessdetect.GetHarnessModels(c.Input)
+		if err != nil {
+			result.Result = errorResult{Error: err.Error()}
+		} else {
+			result.Result = actual
+		}
+		return result, nil
+	case "listHarnessModels":
+		result.Result = harnessdetect.ListHarnessModels()
+		return result, nil
 	case "translateMcpJson":
 		result.Result = snapshotTranslation(c)
 		return result, nil

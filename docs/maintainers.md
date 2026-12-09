@@ -66,6 +66,7 @@ Run each command from the working directory shown. The repo root has no `package
 | Dependency/security audit | `mise run security:audit` |
 | Registry sync check | `mise run registry:check` |
 | Registry schema and semantic validation | `mise run registry:validate` |
+| Regenerate generated first-party model lists from models.dev and Devin's docs (network) | `mise run models:sync` |
 | Scaffold a harness draft | `mise run harness:new -- <key> "<name>" [--alias <alias>]` |
 | Validate, sync, and generate docs | `mise run harness:refresh` |
 | Check a harness change across all packages | `mise run harness:check` |

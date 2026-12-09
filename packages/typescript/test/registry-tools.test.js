@@ -8,6 +8,7 @@ import { fileURLToPath } from "node:url";
 
 import { scaffoldHarness } from "../../../scripts/scaffold-harness.mjs";
 import { summarizeHarnessChanges } from "../../../scripts/summarize-harness-changes.mjs";
+import { parseDevinModels, syncModels } from "../../../scripts/sync-models.mjs";
 import {
   registryPath,
   validateRegistry,
@@ -109,6 +110,25 @@ test("schema validation rejects invalid structure and evidence claims", () => {
         };
       },
       /sources|confidence/u,
+    ],
+    [
+      "supported models without a first-party list",
+      (h) => {
+        delete h.models.firstParty;
+      },
+      /firstParty/u,
+    ],
+    [
+      "first-party models on an unknown record",
+      (h) => {
+        h.models = {
+          confidence: "unknown",
+          firstParty: ["example"],
+          sources: [],
+          status: "unknown",
+        };
+      },
+      /must NOT be valid/u,
     ],
   ];
 
@@ -249,6 +269,52 @@ test("validation CLI rejects malformed and invalid files without changing them",
   } finally {
     fs.rmSync(dir, { force: true, recursive: true });
   }
+});
+
+test("models sync regenerates first-party lists from models.dev providers", () => {
+  const candidate = {
+    harnesses: [
+      {
+        key: "a",
+        models: {
+          firstParty: ["stale"],
+          modelsDev: ["p1", "p2"],
+          status: "supported",
+        },
+      },
+      { key: "b", models: { firstParty: ["manual"], status: "supported" } },
+    ],
+  };
+
+  const providers = {
+    p1: { models: { "z-model": {}, shared: {} } },
+    p2: { models: { "a-model": {}, shared: {} } },
+  };
+
+  syncModels(candidate, providers);
+  assert.deepEqual(candidate.harnesses[0].models.firstParty, [
+    "a-model",
+    "shared",
+    "z-model",
+  ]);
+  assert.deepEqual(candidate.harnesses[1].models.firstParty, ["manual"]);
+  syncModels(candidate, providers, { b: ["z-page", "a-page"] });
+  assert.deepEqual(candidate.harnesses[1].models.firstParty, [
+    "a-page",
+    "z-page",
+  ]);
+  candidate.harnesses[0].models.modelsDev.push("gone");
+  assert.throws(() => syncModels(candidate, providers), /a: gone/u);
+});
+
+test("Devin catalog parsing reads embedded model ids and rejects a changed page", () => {
+  // Mirrors the page source: escaped JSON keys with template-literal values.
+  const html =
+    '[{\\"tier\\":`PRO`,\\"model_uid\\":`swe-2-1`,\\"label\\":`SWE-2.1`},' +
+    '{\\"tier\\":`ENT`,\\"model_uid\\":`swe-2-1`},{\\"model_uid\\":`adaptive`}]';
+
+  assert.deepEqual(parseDevinModels(html), ["swe-2-1", "adaptive"]);
+  assert.throws(() => parseDevinModels("<html></html>"), /page changed/u);
 });
 
 test("scaffold emits an incomplete independent draft and rejects existing identifiers", () => {
