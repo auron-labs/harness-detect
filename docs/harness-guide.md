@@ -269,3 +269,12 @@ When researching or updating a record:
 - Derive `serverFormat` from the docs' own stdio and remote examples: field names, transport `type` values, argv-array commands, and `map` versus `array` containers. Omit transports, `env`, or `headers` the harness cannot express; translation then skips such servers instead of silently dropping fields.
 - ACP adapter records normally keep MCP `unknown`, because their MCP servers come from the ACP client per session.
 - Any new `serverFormat` behavior must be added to every package and exercised by `testdata/package-parity-cases.json`; the `translate-probe-every-harness` case already runs a probe document through every harness and scope.
+
+## Finding and updating first-party model records
+
+`harness.models` lists the models the company behind the harness hosts: its own models plus any third-party models it serves through its own account or subscription. Bring-your-own-key providers do not count. Use `getHarnessModels` / `listHarnessModels` (`GetHarnessModels` / `ListHarnessModels`, `get_harness_models` / `list_harness_models`).
+
+- If the vendor is a [models.dev](https://models.dev) provider (for example `anthropic`, `github-copilot`, `opencode`), set `modelsDev` to its provider ids and run `mise run models:sync` (it also syncs the package registry copies). Never hand-edit a synced `firstParty` list. Match providers by checking the provider's docs, not by name alone: many models.dev providers are third-party gateways.
+- Devin for Terminal and Windsurf are generated from the catalog embedded in [Devin's models docs page](https://docs.devin.ai/desktop/models), because Devin's List Models API needs a service-user key. `parseDevinModels` in `scripts/sync-models.mjs` fails the sync if the page format changes.
+- Otherwise maintain `firstParty` by hand from the vendor's docs, with `sources` and `confidence`. Prefer adding the provider upstream to models.dev, then switch the entry to `modelsDev`.
+- Harnesses that only accept user-supplied keys are `unsupported` with a source. Leave an entry `unknown` when the evidence is unclear, and say why in `notes`.

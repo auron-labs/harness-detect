@@ -1,6 +1,8 @@
 import {
   getHarnessMcp,
   listHarnessMcp,
+  getHarnessModels,
+  listHarnessModels,
   translateMcpJson,
   detectInstalledAcpLaunches,
   getHarnessAcp,
@@ -15,6 +17,7 @@ import {
 } from "@auron-labs/harness-detect";
 import type {
   HarnessMcp,
+  HarnessModels,
   McpTranslation,
   InstalledAcpLaunch,
   HarnessAcp,
@@ -253,6 +256,10 @@ const mcpJsonStatus: "supported" | "unsupported" | "unknown" =
 const mcpGlobalKeyPath: string[] | undefined = mcpMetadata.global.keyPath;
 const allMcp: string[] = listHarnessMcp().map((record) => record.key);
 
+const modelsMetadata: HarnessModels = getHarnessModels("codex").models;
+const firstPartyModels: string[] | undefined = modelsMetadata.firstParty;
+const allModels: string[] = listHarnessModels().map((record) => record.key);
+
 const translation: McpTranslation = translateMcpJson(
   "codex",
   { mcpServers: { fs: { command: "npx", args: ["-y", "fs"] } } },
@@ -280,6 +287,8 @@ void [
   mcpJsonStatus,
   mcpGlobalKeyPath,
   allMcp,
+  firstPartyModels,
+  allModels,
   translationFromText,
   translationSkipped,
   agentsSkillsStatus,

@@ -336,6 +336,62 @@
         ],
         "confidence": "official",
         "notes": "No project-root .mcp.json; Codex uses config.toml. Remote servers use streamable HTTP with no transport type field."
+      },
+      "models": {
+        "status": "supported",
+        "modelsDev": [
+          "openai"
+        ],
+        "firstParty": [
+          "gpt-4.1",
+          "gpt-4.1-mini",
+          "gpt-4o",
+          "gpt-4o-2024-08-06",
+          "gpt-4o-2024-11-20",
+          "gpt-4o-mini",
+          "gpt-5",
+          "gpt-5-mini",
+          "gpt-5-nano",
+          "gpt-5-pro",
+          "gpt-5.1",
+          "gpt-5.2",
+          "gpt-5.2-pro",
+          "gpt-5.3-codex",
+          "gpt-5.4",
+          "gpt-5.4-mini",
+          "gpt-5.4-nano",
+          "gpt-5.4-pro",
+          "gpt-5.5",
+          "gpt-5.5-pro",
+          "gpt-5.6",
+          "gpt-5.6-luna",
+          "gpt-5.6-sol",
+          "gpt-5.6-terra",
+          "gpt-6-astra",
+          "gpt-6-astra-healthcare",
+          "gpt-6-luna",
+          "gpt-6-sol",
+          "gpt-6.1-sol",
+          "gpt-6.1-sol-healthcare",
+          "gpt-6.1-terra",
+          "gpt-6.2-astra",
+          "gpt-6.2-astra-healthcare",
+          "gpt-6.2-sol",
+          "gpt-6.2-sol-healthcare",
+          "gpt-daybreak-blue-latest",
+          "gpt-daybreak-red-latest",
+          "gpt-image-2",
+          "o3",
+          "o3-pro",
+          "text-embedding-3-large",
+          "text-embedding-3-small",
+          "text-embedding-ada-002"
+        ],
+        "sources": [
+          "https://platform.openai.com/docs/models",
+          "https://models.dev"
+        ],
+        "confidence": "official"
       }
     },
     {
@@ -768,6 +824,193 @@
         ],
         "confidence": "official",
         "notes": "stdio command is an argv array. Remote uses Streamable HTTP only; no SSE type. Docs do not mention .mcp.json."
+      },
+      "models": {
+        "status": "supported",
+        "modelsDev": [
+          "opencode",
+          "opencode-go"
+        ],
+        "firstParty": [
+          "beam-contributor",
+          "beam-free",
+          "big-pickle",
+          "cat-jam-free",
+          "claude-3-5-haiku",
+          "claude-fable-5",
+          "claude-fable-5-1",
+          "claude-fable-5-2",
+          "claude-haiku-4-5",
+          "claude-haiku-5-5",
+          "claude-opus-4-1",
+          "claude-opus-4-5",
+          "claude-opus-4-6",
+          "claude-opus-4-7",
+          "claude-opus-4-8",
+          "claude-opus-5",
+          "claude-opus-5-5",
+          "claude-sonnet-4",
+          "claude-sonnet-4-5",
+          "claude-sonnet-4-6",
+          "claude-sonnet-5",
+          "claude-sonnet-5-5",
+          "crouton-alpha-free",
+          "deepseek-v4-flash",
+          "deepseek-v4-flash-free",
+          "deepseek-v4-flash-vision-exp",
+          "deepseek-v4-pro",
+          "deepseek-v4.1-flash",
+          "deepseek-v4.1-flash-free",
+          "exo-free",
+          "fledge-alpha-free",
+          "flint-40b-free",
+          "gemini-3-flash",
+          "gemini-3-pro",
+          "gemini-3.1-pro",
+          "gemini-3.5-flash",
+          "gemini-3.5-flash-lite",
+          "gemini-3.6-flash",
+          "gemini-3.7-flash",
+          "gemini-3.8-flash",
+          "gemini-4-argon",
+          "gemini-4-argon-contributor",
+          "gemini-4-carbon",
+          "gemini-4-hydrogen",
+          "gemini-4-neon",
+          "glm-4.6",
+          "glm-4.7",
+          "glm-4.7-free",
+          "glm-5",
+          "glm-5-free",
+          "glm-5.1",
+          "glm-5.2",
+          "glm-5.3",
+          "glm-5.3-flash",
+          "glm-5.3-flash-free",
+          "glm-5.4",
+          "gpt-5",
+          "gpt-5-codex",
+          "gpt-5-nano",
+          "gpt-5.1",
+          "gpt-5.1-codex",
+          "gpt-5.1-codex-max",
+          "gpt-5.1-codex-mini",
+          "gpt-5.2",
+          "gpt-5.2-codex",
+          "gpt-5.3-codex",
+          "gpt-5.3-codex-spark",
+          "gpt-5.4",
+          "gpt-5.4-mini",
+          "gpt-5.4-nano",
+          "gpt-5.4-pro",
+          "gpt-5.5",
+          "gpt-5.5-pro",
+          "gpt-5.6-luna",
+          "gpt-5.6-sol",
+          "gpt-5.6-terra",
+          "gpt-6-astra",
+          "gpt-6-luna",
+          "gpt-6-sol",
+          "gpt-6.1-sol",
+          "gpt-6.2-astra",
+          "gpt-6.2-sol",
+          "grok-4.5",
+          "grok-4.6",
+          "grok-4.7",
+          "grok-build-0.1",
+          "grok-code",
+          "hungerg-free",
+          "hy3",
+          "hy3-free",
+          "hy3-preview-free",
+          "hy4",
+          "hy4-flash",
+          "hy4-flash-free",
+          "hy4-preview",
+          "iceman-contributor-free",
+          "iceman-free",
+          "inkling-2-small-free",
+          "kimi-k2",
+          "kimi-k2-thinking",
+          "kimi-k2.5",
+          "kimi-k2.5-free",
+          "kimi-k2.6",
+          "kimi-k3",
+          "kimi-k3.1-pro",
+          "laguna-s-2.1-free",
+          "ling-2.6-flash-free",
+          "ling-3.0-flash-fin-free",
+          "ling-3.0-flash-free",
+          "ling-3.0-tiny-free",
+          "ling-3.1-flash-free",
+          "ll-alpha-free",
+          "longcat-2.0",
+          "longcat-2.0-free",
+          "longcat-2.5",
+          "longcat-2.5-free",
+          "longcat-2.5-preview-free",
+          "mimo-v2-flash-free",
+          "mimo-v2-omni-free",
+          "mimo-v2-pro-free",
+          "mimo-v2.5",
+          "mimo-v2.5-free",
+          "mimo-v2.5-pro",
+          "mimo-v2.6-flash",
+          "mimo-v2.6-flash-free",
+          "mimo-v2.6-pro",
+          "minimax-m2.1",
+          "minimax-m2.1-free",
+          "minimax-m2.5",
+          "minimax-m2.5-free",
+          "minimax-m2.7",
+          "minimax-m3",
+          "minimax-m3-free",
+          "minimax-m3.1-flash",
+          "minimax-m3.1-flash-free",
+          "minimax-m4",
+          "mistral-large-4",
+          "muse-ember-1.0",
+          "muse-spark-1.2",
+          "muse-spark-1.2-contributor",
+          "muse-spark-1.2-contributor-free",
+          "muse-spark-1.3",
+          "muse-spark-1.3-contributor",
+          "muse-spark-1.3-contributor-free",
+          "muse-wonder-1.0",
+          "nemotron-3-super-free",
+          "nemotron-3-ultra-free",
+          "nemotron-3.5-lightning-free",
+          "nemotron-3.5-super-vl-free",
+          "north-mini-code-free",
+          "pulse-alpha-free",
+          "qwen3-coder",
+          "qwen3.5-plus",
+          "qwen3.6-plus",
+          "qwen3.6-plus-free",
+          "qwen3.7-plus",
+          "qwen3.8-flash",
+          "qwen3.8-max",
+          "qwen4-max",
+          "qwen4-max-free",
+          "ring-2.6-1t-free",
+          "seaglass-alpha-free",
+          "space-bunny",
+          "space-bunny-free",
+          "step-5",
+          "step-5-preview",
+          "step-5-preview-free",
+          "subq-savant-1.4-free",
+          "tidepool-alpha-free",
+          "tinsel-alpha-free",
+          "trinity-large-preview-free",
+          "x-preview-f-free"
+        ],
+        "sources": [
+          "https://opencode.ai/v2/docs/console/models/",
+          "https://opencode.ai/v2/docs/console/go/",
+          "https://models.dev"
+        ],
+        "confidence": "official"
       }
     },
     {
@@ -1101,6 +1344,35 @@
         ],
         "confidence": "official",
         "notes": "Claude Code defines the .mcp.json format. stdio is the default when type is omitted."
+      },
+      "models": {
+        "status": "supported",
+        "modelsDev": [
+          "anthropic"
+        ],
+        "firstParty": [
+          "claude-fable-5",
+          "claude-fable-5-1",
+          "claude-fable-5-2",
+          "claude-haiku-4-5",
+          "claude-haiku-4-5-20251001",
+          "claude-haiku-5-5",
+          "claude-opus-4-5",
+          "claude-opus-4-5-20251101",
+          "claude-opus-4-6",
+          "claude-opus-4-7",
+          "claude-opus-4-8",
+          "claude-opus-5",
+          "claude-opus-5-5",
+          "claude-sonnet-4-6",
+          "claude-sonnet-5",
+          "claude-sonnet-5-5"
+        ],
+        "sources": [
+          "https://docs.anthropic.com/en/docs/about-claude/models",
+          "https://models.dev"
+        ],
+        "confidence": "official"
       }
     },
     {
@@ -1528,6 +1800,55 @@
         ],
         "confidence": "official",
         "notes": "Docs describe only settings.json mcpServers; root .mcp.json is not documented (unverified). Precedence httpUrl, then url, then command."
+      },
+      "models": {
+        "status": "supported",
+        "modelsDev": [
+          "google"
+        ],
+        "firstParty": [
+          "deep-research-max-preview-04-2026",
+          "deep-research-preview-04-2026",
+          "gemini-2.5-flash",
+          "gemini-2.5-flash-image",
+          "gemini-2.5-flash-lite",
+          "gemini-2.5-flash-preview-tts",
+          "gemini-2.5-pro",
+          "gemini-2.5-pro-preview-tts",
+          "gemini-3-flash-preview",
+          "gemini-3-pro-image",
+          "gemini-3.1-flash-image",
+          "gemini-3.1-flash-lite",
+          "gemini-3.1-flash-lite-image",
+          "gemini-3.1-flash-live-preview",
+          "gemini-3.1-flash-tts-preview",
+          "gemini-3.1-pro-preview",
+          "gemini-3.1-pro-preview-customtools",
+          "gemini-3.5-flash",
+          "gemini-3.5-flash-lite",
+          "gemini-3.5-live-translate-preview",
+          "gemini-3.6-flash",
+          "gemini-3.7-flash",
+          "gemini-3.8-flash",
+          "gemini-4-argon",
+          "gemini-4-carbon",
+          "gemini-4-hydrogen",
+          "gemini-4-neon",
+          "gemini-embedding-001",
+          "gemini-embedding-2",
+          "gemini-flash-latest",
+          "gemini-flash-lite-latest",
+          "gemini-pro-latest",
+          "gemma-4-26b-a4b-it",
+          "gemma-4-31b-it",
+          "lyria-3-clip-preview",
+          "lyria-3-pro-preview"
+        ],
+        "sources": [
+          "https://ai.google.dev/gemini-api/docs/models",
+          "https://models.dev"
+        ],
+        "confidence": "official"
       }
     },
     {
@@ -1779,6 +2100,11 @@
         ],
         "confidence": "source",
         "notes": "Unsupported based on source absence in 0.86.2; recheck on future releases."
+      },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
       }
     },
     {
@@ -2173,6 +2499,11 @@
         ],
         "confidence": "official",
         "notes": "Extensions also include builtin and platform types; SSE is not supported. No project-level MCP file documented."
+      },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
       }
     },
     {
@@ -2557,6 +2888,38 @@
         ],
         "confidence": "official",
         "notes": "No project-level MCP file documented. Omitted type on remote servers defaults to legacy sse."
+      },
+      "models": {
+        "status": "supported",
+        "modelsDev": [
+          "cline-pass"
+        ],
+        "firstParty": [
+          "cline-pass/deepseek-v4-flash",
+          "cline-pass/deepseek-v4-pro",
+          "cline-pass/deepseek-v4.1-flash",
+          "cline-pass/deepseek-v4.1-flash-1017",
+          "cline-pass/glm-5.2",
+          "cline-pass/glm-5.3",
+          "cline-pass/glm-5.3-flash",
+          "cline-pass/kimi-k2.6",
+          "cline-pass/kimi-k2.7-code",
+          "cline-pass/kimi-k3",
+          "cline-pass/kimi-k3.1-pro",
+          "cline-pass/mimo-v2.6-flash",
+          "cline-pass/mimo-v2.6-pro",
+          "cline-pass/minimax-m3",
+          "cline-pass/minimax-m3.1-flash",
+          "cline-pass/muse-spark-1.3-contributor",
+          "cline-pass/qwen3.7-max",
+          "cline-pass/qwen3.7-plus",
+          "cline-pass/qwen3.8-max"
+        ],
+        "sources": [
+          "https://docs.cline.bot/getting-started/clinepass",
+          "https://models.dev"
+        ],
+        "confidence": "official"
       }
     },
     {
@@ -2882,6 +3245,11 @@
         ],
         "confidence": "source",
         "notes": "Product was sunset on 2026-05-15; v3.54.0 is the final release. Root .mcp.json not referenced in McpHub.ts."
+      },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
       }
     },
     {
@@ -3262,6 +3630,11 @@
         ],
         "confidence": "source",
         "notes": "Loader reads only .continue/mcpServers (workspace and global); root .mcp.json is not read. Servers can also be defined in config.yaml (mcpServers list) or YAML blocks."
+      },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
       }
     },
     {
@@ -3604,6 +3977,11 @@
         ],
         "confidence": "source",
         "notes": "Transport types are stdio (default) and http (custom_tool.rs). Root .mcp.json is not referenced."
+      },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
       }
     },
     {
@@ -4042,6 +4420,52 @@
         ],
         "confidence": "official",
         "notes": "Stdio servers use type 'local'; entries also take a 'tools' allowlist."
+      },
+      "models": {
+        "status": "supported",
+        "modelsDev": [
+          "github-copilot"
+        ],
+        "firstParty": [
+          "claude-fable-5",
+          "claude-fable-5.1",
+          "claude-fable-5.2",
+          "claude-haiku-4.5",
+          "claude-haiku-5.5",
+          "claude-opus-4.8",
+          "claude-opus-5.5",
+          "claude-sonnet-4.6",
+          "claude-sonnet-5",
+          "claude-sonnet-5.5",
+          "gemini-3.8-flash",
+          "gemini-4-argon",
+          "gemini-4-carbon",
+          "gemini-4-hydrogen",
+          "gemini-4-neon",
+          "gpt-5.3-codex",
+          "gpt-5.4-nano",
+          "gpt-5.6-luna",
+          "gpt-5.6-sol",
+          "gpt-6-astra",
+          "gpt-6-luna",
+          "gpt-6-sol",
+          "gpt-6.1-sol",
+          "gpt-6.1-terra",
+          "gpt-6.2-astra",
+          "gpt-6.2-sol",
+          "grok-4.5",
+          "grok-4.6",
+          "grok-4.7",
+          "kimi-k3",
+          "mai-code-1.1-flash",
+          "mai-code-2",
+          "mai-code-2-flash"
+        ],
+        "sources": [
+          "https://docs.github.com/en/copilot",
+          "https://models.dev"
+        ],
+        "confidence": "official"
       }
     },
     {
@@ -4368,6 +4792,11 @@
         ],
         "confidence": "official",
         "notes": "No root .mcp.json documented. Remote definitions may also be stored on ampcode.com."
+      },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
       }
     },
     {
@@ -4862,6 +5291,11 @@
         ],
         "confidence": "official",
         "notes": "No root .mcp.json support found in the loader."
+      },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
       }
     },
     {
@@ -5268,6 +5702,11 @@
         ],
         "confidence": "official",
         "notes": "Docs examples omit type; transport is inferred from command vs url. No root .mcp.json documented."
+      },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
       }
     },
     {
@@ -5504,6 +5943,11 @@
             "env": "env"
           }
         }
+      },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
       }
     },
     {
@@ -5919,6 +6363,302 @@
         ],
         "confidence": "official",
         "notes": "Remote servers accept serverUrl or url. Windsurf docs now redirect to Devin Desktop docs. No root .mcp.json documented."
+      },
+      "models": {
+        "status": "supported",
+        "firstParty": [
+          "MODEL_GPT_OSS_120B",
+          "adaptive",
+          "arena-fast",
+          "arena-mixed",
+          "arena-smart",
+          "claude-5-fable-high",
+          "claude-5-fable-low",
+          "claude-5-fable-max",
+          "claude-5-fable-medium",
+          "claude-5-fable-xhigh",
+          "claude-fable-5-1-high",
+          "claude-fable-5-1-low",
+          "claude-fable-5-1-max",
+          "claude-fable-5-1-medium",
+          "claude-fable-5-1-xhigh",
+          "claude-fable-5-2-high",
+          "claude-fable-5-2-high-fast",
+          "claude-fable-5-2-low",
+          "claude-fable-5-2-low-fast",
+          "claude-fable-5-2-max",
+          "claude-fable-5-2-max-fast",
+          "claude-fable-5-2-medium",
+          "claude-fable-5-2-medium-fast",
+          "claude-fable-5-2-xhigh",
+          "claude-fable-5-2-xhigh-fast",
+          "claude-haiku-5-5-high",
+          "claude-haiku-5-5-low",
+          "claude-haiku-5-5-max",
+          "claude-haiku-5-5-medium",
+          "claude-haiku-5-5-xhigh",
+          "claude-opus-4-6",
+          "claude-opus-4-6-1m",
+          "claude-opus-4-6-thinking",
+          "claude-opus-4-6-thinking-1m",
+          "claude-opus-4-7-high",
+          "claude-opus-4-7-low",
+          "claude-opus-4-7-max",
+          "claude-opus-4-7-medium",
+          "claude-opus-4-7-xhigh",
+          "claude-opus-4-8-high",
+          "claude-opus-4-8-high-fast",
+          "claude-opus-4-8-low",
+          "claude-opus-4-8-low-fast",
+          "claude-opus-4-8-max",
+          "claude-opus-4-8-max-fast",
+          "claude-opus-4-8-medium",
+          "claude-opus-4-8-medium-fast",
+          "claude-opus-4-8-xhigh",
+          "claude-opus-4-8-xhigh-fast",
+          "claude-opus-5-5-high",
+          "claude-opus-5-5-high-fast",
+          "claude-opus-5-5-low",
+          "claude-opus-5-5-low-fast",
+          "claude-opus-5-5-max",
+          "claude-opus-5-5-max-fast",
+          "claude-opus-5-5-medium",
+          "claude-opus-5-5-medium-fast",
+          "claude-opus-5-5-xhigh",
+          "claude-opus-5-5-xhigh-fast",
+          "claude-opus-5-high",
+          "claude-opus-5-high-fast",
+          "claude-opus-5-low",
+          "claude-opus-5-low-fast",
+          "claude-opus-5-max",
+          "claude-opus-5-max-fast",
+          "claude-opus-5-medium",
+          "claude-opus-5-medium-fast",
+          "claude-opus-5-xhigh",
+          "claude-opus-5-xhigh-fast",
+          "claude-sonnet-4-6",
+          "claude-sonnet-4-6-1m",
+          "claude-sonnet-4-6-thinking",
+          "claude-sonnet-4-6-thinking-1m",
+          "claude-sonnet-5-5-high",
+          "claude-sonnet-5-5-low",
+          "claude-sonnet-5-5-max",
+          "claude-sonnet-5-5-medium",
+          "claude-sonnet-5-5-xhigh",
+          "claude-sonnet-5-high",
+          "claude-sonnet-5-low",
+          "claude-sonnet-5-max",
+          "claude-sonnet-5-medium",
+          "claude-sonnet-5-xhigh",
+          "deepseek-v4-1-flash-1017-high",
+          "deepseek-v4-1-flash-1017-low",
+          "deepseek-v4-1-flash-1017-max",
+          "deepseek-v4-1-flash-1017-none",
+          "deepseek-v4-flash-high",
+          "deepseek-v4-flash-max",
+          "deepseek-v4-pro-high",
+          "deepseek-v4-pro-max",
+          "gemini-3-5-flash-high",
+          "gemini-3-5-flash-low",
+          "gemini-3-5-flash-medium",
+          "gemini-3-5-flash-minimal",
+          "gemini-3-6-flash-high",
+          "gemini-3-6-flash-low",
+          "gemini-3-6-flash-medium",
+          "gemini-3-6-flash-minimal",
+          "gemini-3-7-flash-high",
+          "gemini-3-7-flash-low",
+          "gemini-3-7-flash-medium",
+          "gemini-3-8-flash-high",
+          "gemini-3-8-flash-low",
+          "gemini-3-8-flash-medium",
+          "gemini-4-argon-high",
+          "gemini-4-argon-low",
+          "gemini-4-argon-medium",
+          "gemini-4-neon-high",
+          "gemini-4-neon-low",
+          "gemini-4-neon-medium",
+          "gemini-4-neon-xhigh",
+          "glm-5-2",
+          "glm-5-2-1m",
+          "glm-5-2-max",
+          "glm-5-2-max-1m",
+          "glm-5-2-none",
+          "glm-5-2-none-1m",
+          "glm-5-3-flash-high",
+          "glm-5-3-flash-low",
+          "glm-5-3-flash-max",
+          "glm-5-3-high",
+          "glm-5-3-low",
+          "glm-5-3-max",
+          "gpt-5-4-high",
+          "gpt-5-4-high-priority",
+          "gpt-5-4-low",
+          "gpt-5-4-low-priority",
+          "gpt-5-4-medium",
+          "gpt-5-4-medium-priority",
+          "gpt-5-4-mini-high",
+          "gpt-5-4-mini-low",
+          "gpt-5-4-mini-medium",
+          "gpt-5-4-mini-xhigh",
+          "gpt-5-4-none",
+          "gpt-5-4-none-priority",
+          "gpt-5-4-xhigh",
+          "gpt-5-4-xhigh-priority",
+          "gpt-5-5-high",
+          "gpt-5-5-high-priority",
+          "gpt-5-5-low",
+          "gpt-5-5-low-priority",
+          "gpt-5-5-medium",
+          "gpt-5-5-medium-priority",
+          "gpt-5-5-none",
+          "gpt-5-5-none-priority",
+          "gpt-5-5-review",
+          "gpt-5-5-xhigh",
+          "gpt-5-5-xhigh-priority",
+          "gpt-5-6-luna-high",
+          "gpt-5-6-luna-high-priority",
+          "gpt-5-6-luna-low",
+          "gpt-5-6-luna-low-priority",
+          "gpt-5-6-luna-max",
+          "gpt-5-6-luna-max-priority",
+          "gpt-5-6-luna-medium",
+          "gpt-5-6-luna-medium-priority",
+          "gpt-5-6-luna-none",
+          "gpt-5-6-luna-none-priority",
+          "gpt-5-6-luna-xhigh",
+          "gpt-5-6-luna-xhigh-priority",
+          "gpt-5-6-sol-high",
+          "gpt-5-6-sol-high-priority",
+          "gpt-5-6-sol-low",
+          "gpt-5-6-sol-low-priority",
+          "gpt-5-6-sol-max",
+          "gpt-5-6-sol-max-priority",
+          "gpt-5-6-sol-medium",
+          "gpt-5-6-sol-medium-priority",
+          "gpt-5-6-sol-none",
+          "gpt-5-6-sol-none-priority",
+          "gpt-5-6-sol-xhigh",
+          "gpt-5-6-sol-xhigh-priority",
+          "gpt-5-6-terra-high",
+          "gpt-5-6-terra-high-priority",
+          "gpt-5-6-terra-low",
+          "gpt-5-6-terra-low-priority",
+          "gpt-5-6-terra-max",
+          "gpt-5-6-terra-max-priority",
+          "gpt-5-6-terra-medium",
+          "gpt-5-6-terra-medium-priority",
+          "gpt-5-6-terra-none",
+          "gpt-5-6-terra-none-priority",
+          "gpt-5-6-terra-xhigh",
+          "gpt-5-6-terra-xhigh-priority",
+          "gpt-6-1-sol-high",
+          "gpt-6-1-sol-high-priority",
+          "gpt-6-1-sol-low",
+          "gpt-6-1-sol-low-priority",
+          "gpt-6-1-sol-max",
+          "gpt-6-1-sol-max-priority",
+          "gpt-6-1-sol-medium",
+          "gpt-6-1-sol-medium-priority",
+          "gpt-6-1-sol-xhigh",
+          "gpt-6-1-sol-xhigh-priority",
+          "gpt-6-1-terra-high",
+          "gpt-6-1-terra-high-priority",
+          "gpt-6-1-terra-low",
+          "gpt-6-1-terra-low-priority",
+          "gpt-6-1-terra-max",
+          "gpt-6-1-terra-max-priority",
+          "gpt-6-1-terra-medium",
+          "gpt-6-1-terra-medium-priority",
+          "gpt-6-1-terra-xhigh",
+          "gpt-6-1-terra-xhigh-priority",
+          "gpt-6-astra-high",
+          "gpt-6-astra-high-priority",
+          "gpt-6-astra-low",
+          "gpt-6-astra-low-priority",
+          "gpt-6-astra-max",
+          "gpt-6-astra-max-priority",
+          "gpt-6-astra-medium",
+          "gpt-6-astra-medium-priority",
+          "gpt-6-astra-xhigh",
+          "gpt-6-astra-xhigh-priority",
+          "gpt-6-luna-high",
+          "gpt-6-luna-high-priority",
+          "gpt-6-luna-low",
+          "gpt-6-luna-low-priority",
+          "gpt-6-luna-max",
+          "gpt-6-luna-max-priority",
+          "gpt-6-luna-medium",
+          "gpt-6-luna-medium-priority",
+          "gpt-6-luna-none",
+          "gpt-6-luna-none-priority",
+          "gpt-6-luna-xhigh",
+          "gpt-6-luna-xhigh-priority",
+          "gpt-6-sol-high",
+          "gpt-6-sol-high-priority",
+          "gpt-6-sol-low",
+          "gpt-6-sol-low-priority",
+          "gpt-6-sol-max",
+          "gpt-6-sol-max-priority",
+          "gpt-6-sol-medium",
+          "gpt-6-sol-medium-priority",
+          "gpt-6-sol-none",
+          "gpt-6-sol-none-priority",
+          "gpt-6-sol-xhigh",
+          "gpt-6-sol-xhigh-priority",
+          "grok-4-6-high",
+          "grok-4-6-low",
+          "grok-4-6-medium",
+          "grok-4-6-xhigh",
+          "grok-4-7-high",
+          "grok-4-7-low",
+          "grok-4-7-medium",
+          "grok-4-7-xhigh",
+          "kimi-k2-6",
+          "kimi-k2-7",
+          "kimi-k3-1-pro-high",
+          "kimi-k3-1-pro-low",
+          "kimi-k3-1-pro-max",
+          "kimi-k3-1-pro-medium",
+          "kimi-k3-high",
+          "kimi-k3-low",
+          "kimi-k3-max",
+          "nemotron-3-5-super-high",
+          "nemotron-3-5-super-medium",
+          "nemotron-3-5-super-none",
+          "nemotron-3-ultra-high",
+          "nemotron-3-ultra-medium",
+          "nemotron-3-ultra-none",
+          "opus-4-7-review",
+          "swe-1-6",
+          "swe-1-7",
+          "swe-1-7-medium",
+          "swe-2-1",
+          "swe-2-1-high",
+          "swe-2-1-high-lightning",
+          "swe-2-1-lightning",
+          "swe-2-1-low",
+          "swe-2-1-low-lightning",
+          "swe-2-1-max",
+          "swe-2-1-max-lightning",
+          "swe-2-1-medium",
+          "swe-2-1-medium-lightning",
+          "swe-2-1-xhigh",
+          "swe-2-1-xhigh-lightning",
+          "swe-2-flash-high",
+          "swe-2-flash-max",
+          "swe-2-flash-medium",
+          "swe-2-high",
+          "swe-2-max",
+          "swe-2-medium",
+          "swe-check"
+        ],
+        "sources": [
+          "https://docs.devin.ai/desktop/models",
+          "https://docs.devin.ai/cli/models"
+        ],
+        "confidence": "official",
+        "notes": "Generated by `mise run models:sync` from the model catalog embedded in the Devin models docs page (Devin Desktop, formerly Windsurf, and Devin CLI share it). Includes Cognition's own SWE models and the third-party models Cognition hosts. Ids are the catalog's model_uid values; the CLI also accepts aliases such as swe, opus, and gpt. Team settings can restrict the list."
       }
     },
     {
@@ -6199,6 +6939,11 @@
           "sources": [],
           "confidence": "unknown"
         },
+        "sources": [],
+        "confidence": "unknown"
+      },
+      "models": {
+        "status": "unknown",
         "sources": [],
         "confidence": "unknown"
       }
@@ -6487,6 +7232,11 @@
         ],
         "confidence": "official",
         "notes": "No project-root .mcp.json reading documented."
+      },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
       }
     },
     {
@@ -6879,6 +7629,11 @@
         ],
         "confidence": "official",
         "notes": "Docs say the CLI uses the FastMCP configuration format; remote url/headers field names are inferred from that format. Docs state the CLI is no longer actively maintained."
+      },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
       }
     },
     {
@@ -7225,6 +7980,11 @@
         ],
         "confidence": "official",
         "notes": "Stdio uses command/args/env; HTTP uses url/headers with no explicit type field."
+      },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
       }
     },
     {
@@ -7602,6 +8362,11 @@
         ],
         "confidence": "official",
         "notes": "Servers live under mcp.servers keyed by name; transport defaults to sse when omitted for URL servers."
+      },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
       }
     },
     {
@@ -7810,6 +8575,11 @@
         ],
         "confidence": "inferred",
         "notes": "MCP support is inferred from autogen-ext[mcp] dependency and McpWorkbench components; the usage docs do not mention MCP."
+      },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
       }
     },
     {
@@ -8115,6 +8885,11 @@
         ],
         "confidence": "source",
         "notes": "The v0.5.0 release tree has no AutoBot MCP client configuration or .mcp.json reader. MCP references describe host ChatGPT/Codex tools and connectors, not an AutoBot-native MCP surface."
+      },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
       }
     },
     {
@@ -8409,6 +9184,11 @@
         ],
         "confidence": "official",
         "notes": "Transport is inferred from the field used. Remote servers must use Streamable HTTP (serverUrl, url also works); legacy SSE and httpUrl are unsupported. Docs do not mention root .mcp.json."
+      },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
       }
     },
     {
@@ -8912,6 +9692,11 @@
         ],
         "confidence": "official",
         "notes": "Servers are a map under mcpServers in settings.json. Docs' stdio example omits type; add-json examples use type stdio. Root .mcp.json is read only inside plugins."
+      },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
       }
     },
     {
@@ -9464,6 +10249,302 @@
         ],
         "confidence": "official",
         "notes": "Transport is inferred (command=stdio, url=Streamable HTTP with SSE fallback); `transport` can be http or sse. Root .mcp.json is imported through read_config_from (all imports enabled by default), not a native path."
+      },
+      "models": {
+        "status": "supported",
+        "firstParty": [
+          "MODEL_GPT_OSS_120B",
+          "adaptive",
+          "arena-fast",
+          "arena-mixed",
+          "arena-smart",
+          "claude-5-fable-high",
+          "claude-5-fable-low",
+          "claude-5-fable-max",
+          "claude-5-fable-medium",
+          "claude-5-fable-xhigh",
+          "claude-fable-5-1-high",
+          "claude-fable-5-1-low",
+          "claude-fable-5-1-max",
+          "claude-fable-5-1-medium",
+          "claude-fable-5-1-xhigh",
+          "claude-fable-5-2-high",
+          "claude-fable-5-2-high-fast",
+          "claude-fable-5-2-low",
+          "claude-fable-5-2-low-fast",
+          "claude-fable-5-2-max",
+          "claude-fable-5-2-max-fast",
+          "claude-fable-5-2-medium",
+          "claude-fable-5-2-medium-fast",
+          "claude-fable-5-2-xhigh",
+          "claude-fable-5-2-xhigh-fast",
+          "claude-haiku-5-5-high",
+          "claude-haiku-5-5-low",
+          "claude-haiku-5-5-max",
+          "claude-haiku-5-5-medium",
+          "claude-haiku-5-5-xhigh",
+          "claude-opus-4-6",
+          "claude-opus-4-6-1m",
+          "claude-opus-4-6-thinking",
+          "claude-opus-4-6-thinking-1m",
+          "claude-opus-4-7-high",
+          "claude-opus-4-7-low",
+          "claude-opus-4-7-max",
+          "claude-opus-4-7-medium",
+          "claude-opus-4-7-xhigh",
+          "claude-opus-4-8-high",
+          "claude-opus-4-8-high-fast",
+          "claude-opus-4-8-low",
+          "claude-opus-4-8-low-fast",
+          "claude-opus-4-8-max",
+          "claude-opus-4-8-max-fast",
+          "claude-opus-4-8-medium",
+          "claude-opus-4-8-medium-fast",
+          "claude-opus-4-8-xhigh",
+          "claude-opus-4-8-xhigh-fast",
+          "claude-opus-5-5-high",
+          "claude-opus-5-5-high-fast",
+          "claude-opus-5-5-low",
+          "claude-opus-5-5-low-fast",
+          "claude-opus-5-5-max",
+          "claude-opus-5-5-max-fast",
+          "claude-opus-5-5-medium",
+          "claude-opus-5-5-medium-fast",
+          "claude-opus-5-5-xhigh",
+          "claude-opus-5-5-xhigh-fast",
+          "claude-opus-5-high",
+          "claude-opus-5-high-fast",
+          "claude-opus-5-low",
+          "claude-opus-5-low-fast",
+          "claude-opus-5-max",
+          "claude-opus-5-max-fast",
+          "claude-opus-5-medium",
+          "claude-opus-5-medium-fast",
+          "claude-opus-5-xhigh",
+          "claude-opus-5-xhigh-fast",
+          "claude-sonnet-4-6",
+          "claude-sonnet-4-6-1m",
+          "claude-sonnet-4-6-thinking",
+          "claude-sonnet-4-6-thinking-1m",
+          "claude-sonnet-5-5-high",
+          "claude-sonnet-5-5-low",
+          "claude-sonnet-5-5-max",
+          "claude-sonnet-5-5-medium",
+          "claude-sonnet-5-5-xhigh",
+          "claude-sonnet-5-high",
+          "claude-sonnet-5-low",
+          "claude-sonnet-5-max",
+          "claude-sonnet-5-medium",
+          "claude-sonnet-5-xhigh",
+          "deepseek-v4-1-flash-1017-high",
+          "deepseek-v4-1-flash-1017-low",
+          "deepseek-v4-1-flash-1017-max",
+          "deepseek-v4-1-flash-1017-none",
+          "deepseek-v4-flash-high",
+          "deepseek-v4-flash-max",
+          "deepseek-v4-pro-high",
+          "deepseek-v4-pro-max",
+          "gemini-3-5-flash-high",
+          "gemini-3-5-flash-low",
+          "gemini-3-5-flash-medium",
+          "gemini-3-5-flash-minimal",
+          "gemini-3-6-flash-high",
+          "gemini-3-6-flash-low",
+          "gemini-3-6-flash-medium",
+          "gemini-3-6-flash-minimal",
+          "gemini-3-7-flash-high",
+          "gemini-3-7-flash-low",
+          "gemini-3-7-flash-medium",
+          "gemini-3-8-flash-high",
+          "gemini-3-8-flash-low",
+          "gemini-3-8-flash-medium",
+          "gemini-4-argon-high",
+          "gemini-4-argon-low",
+          "gemini-4-argon-medium",
+          "gemini-4-neon-high",
+          "gemini-4-neon-low",
+          "gemini-4-neon-medium",
+          "gemini-4-neon-xhigh",
+          "glm-5-2",
+          "glm-5-2-1m",
+          "glm-5-2-max",
+          "glm-5-2-max-1m",
+          "glm-5-2-none",
+          "glm-5-2-none-1m",
+          "glm-5-3-flash-high",
+          "glm-5-3-flash-low",
+          "glm-5-3-flash-max",
+          "glm-5-3-high",
+          "glm-5-3-low",
+          "glm-5-3-max",
+          "gpt-5-4-high",
+          "gpt-5-4-high-priority",
+          "gpt-5-4-low",
+          "gpt-5-4-low-priority",
+          "gpt-5-4-medium",
+          "gpt-5-4-medium-priority",
+          "gpt-5-4-mini-high",
+          "gpt-5-4-mini-low",
+          "gpt-5-4-mini-medium",
+          "gpt-5-4-mini-xhigh",
+          "gpt-5-4-none",
+          "gpt-5-4-none-priority",
+          "gpt-5-4-xhigh",
+          "gpt-5-4-xhigh-priority",
+          "gpt-5-5-high",
+          "gpt-5-5-high-priority",
+          "gpt-5-5-low",
+          "gpt-5-5-low-priority",
+          "gpt-5-5-medium",
+          "gpt-5-5-medium-priority",
+          "gpt-5-5-none",
+          "gpt-5-5-none-priority",
+          "gpt-5-5-review",
+          "gpt-5-5-xhigh",
+          "gpt-5-5-xhigh-priority",
+          "gpt-5-6-luna-high",
+          "gpt-5-6-luna-high-priority",
+          "gpt-5-6-luna-low",
+          "gpt-5-6-luna-low-priority",
+          "gpt-5-6-luna-max",
+          "gpt-5-6-luna-max-priority",
+          "gpt-5-6-luna-medium",
+          "gpt-5-6-luna-medium-priority",
+          "gpt-5-6-luna-none",
+          "gpt-5-6-luna-none-priority",
+          "gpt-5-6-luna-xhigh",
+          "gpt-5-6-luna-xhigh-priority",
+          "gpt-5-6-sol-high",
+          "gpt-5-6-sol-high-priority",
+          "gpt-5-6-sol-low",
+          "gpt-5-6-sol-low-priority",
+          "gpt-5-6-sol-max",
+          "gpt-5-6-sol-max-priority",
+          "gpt-5-6-sol-medium",
+          "gpt-5-6-sol-medium-priority",
+          "gpt-5-6-sol-none",
+          "gpt-5-6-sol-none-priority",
+          "gpt-5-6-sol-xhigh",
+          "gpt-5-6-sol-xhigh-priority",
+          "gpt-5-6-terra-high",
+          "gpt-5-6-terra-high-priority",
+          "gpt-5-6-terra-low",
+          "gpt-5-6-terra-low-priority",
+          "gpt-5-6-terra-max",
+          "gpt-5-6-terra-max-priority",
+          "gpt-5-6-terra-medium",
+          "gpt-5-6-terra-medium-priority",
+          "gpt-5-6-terra-none",
+          "gpt-5-6-terra-none-priority",
+          "gpt-5-6-terra-xhigh",
+          "gpt-5-6-terra-xhigh-priority",
+          "gpt-6-1-sol-high",
+          "gpt-6-1-sol-high-priority",
+          "gpt-6-1-sol-low",
+          "gpt-6-1-sol-low-priority",
+          "gpt-6-1-sol-max",
+          "gpt-6-1-sol-max-priority",
+          "gpt-6-1-sol-medium",
+          "gpt-6-1-sol-medium-priority",
+          "gpt-6-1-sol-xhigh",
+          "gpt-6-1-sol-xhigh-priority",
+          "gpt-6-1-terra-high",
+          "gpt-6-1-terra-high-priority",
+          "gpt-6-1-terra-low",
+          "gpt-6-1-terra-low-priority",
+          "gpt-6-1-terra-max",
+          "gpt-6-1-terra-max-priority",
+          "gpt-6-1-terra-medium",
+          "gpt-6-1-terra-medium-priority",
+          "gpt-6-1-terra-xhigh",
+          "gpt-6-1-terra-xhigh-priority",
+          "gpt-6-astra-high",
+          "gpt-6-astra-high-priority",
+          "gpt-6-astra-low",
+          "gpt-6-astra-low-priority",
+          "gpt-6-astra-max",
+          "gpt-6-astra-max-priority",
+          "gpt-6-astra-medium",
+          "gpt-6-astra-medium-priority",
+          "gpt-6-astra-xhigh",
+          "gpt-6-astra-xhigh-priority",
+          "gpt-6-luna-high",
+          "gpt-6-luna-high-priority",
+          "gpt-6-luna-low",
+          "gpt-6-luna-low-priority",
+          "gpt-6-luna-max",
+          "gpt-6-luna-max-priority",
+          "gpt-6-luna-medium",
+          "gpt-6-luna-medium-priority",
+          "gpt-6-luna-none",
+          "gpt-6-luna-none-priority",
+          "gpt-6-luna-xhigh",
+          "gpt-6-luna-xhigh-priority",
+          "gpt-6-sol-high",
+          "gpt-6-sol-high-priority",
+          "gpt-6-sol-low",
+          "gpt-6-sol-low-priority",
+          "gpt-6-sol-max",
+          "gpt-6-sol-max-priority",
+          "gpt-6-sol-medium",
+          "gpt-6-sol-medium-priority",
+          "gpt-6-sol-none",
+          "gpt-6-sol-none-priority",
+          "gpt-6-sol-xhigh",
+          "gpt-6-sol-xhigh-priority",
+          "grok-4-6-high",
+          "grok-4-6-low",
+          "grok-4-6-medium",
+          "grok-4-6-xhigh",
+          "grok-4-7-high",
+          "grok-4-7-low",
+          "grok-4-7-medium",
+          "grok-4-7-xhigh",
+          "kimi-k2-6",
+          "kimi-k2-7",
+          "kimi-k3-1-pro-high",
+          "kimi-k3-1-pro-low",
+          "kimi-k3-1-pro-max",
+          "kimi-k3-1-pro-medium",
+          "kimi-k3-high",
+          "kimi-k3-low",
+          "kimi-k3-max",
+          "nemotron-3-5-super-high",
+          "nemotron-3-5-super-medium",
+          "nemotron-3-5-super-none",
+          "nemotron-3-ultra-high",
+          "nemotron-3-ultra-medium",
+          "nemotron-3-ultra-none",
+          "opus-4-7-review",
+          "swe-1-6",
+          "swe-1-7",
+          "swe-1-7-medium",
+          "swe-2-1",
+          "swe-2-1-high",
+          "swe-2-1-high-lightning",
+          "swe-2-1-lightning",
+          "swe-2-1-low",
+          "swe-2-1-low-lightning",
+          "swe-2-1-max",
+          "swe-2-1-max-lightning",
+          "swe-2-1-medium",
+          "swe-2-1-medium-lightning",
+          "swe-2-1-xhigh",
+          "swe-2-1-xhigh-lightning",
+          "swe-2-flash-high",
+          "swe-2-flash-max",
+          "swe-2-flash-medium",
+          "swe-2-high",
+          "swe-2-max",
+          "swe-2-medium",
+          "swe-check"
+        ],
+        "sources": [
+          "https://docs.devin.ai/desktop/models",
+          "https://docs.devin.ai/cli/models"
+        ],
+        "confidence": "official",
+        "notes": "Generated by `mise run models:sync` from the model catalog embedded in the Devin models docs page (Devin Desktop, formerly Windsurf, and Devin CLI share it). Includes Cognition's own SWE models and the third-party models Cognition hosts. Ids are the catalog's model_uid values; the CLI also accepts aliases such as swe, opus, and gpt. Team settings can restrict the list."
       }
     },
     {
@@ -9899,6 +10980,11 @@
         ],
         "confidence": "official",
         "notes": "Array under mcp.servers; supports stdio and Streamable HTTP; SSE is not supported. Root .mcp.json is not a documented source. Streamable HTTP entries (transport http, url) have no documented headers field, so servers that set headers cannot be translated."
+      },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
       }
     },
     {
@@ -10262,6 +11348,11 @@
         ],
         "confidence": "official",
         "notes": "TOML tables [mcp_servers.<name>]; transport inferred from command vs url. Project .mcp.json files are loaded by default (compat, disable with [compat.claude] mcps = false), merged below config.toml."
+      },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
       }
     },
     {
@@ -10471,6 +11562,11 @@
         ],
         "confidence": "source",
         "notes": "No MCP client code in the repository source."
+      },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
       }
     },
     {
@@ -10767,6 +11863,11 @@
         ],
         "confidence": "official",
         "notes": "Transports are stdio, http and websocket; websocket is not mapped."
+      },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
       }
     },
     {
@@ -11075,6 +12176,11 @@
         ],
         "confidence": "official",
         "notes": "Supports stdio, Streamable HTTP and SSE; type field is optional."
+      },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
       }
     },
     {
@@ -11360,6 +12466,11 @@
         ],
         "confidence": "official",
         "notes": "Disable servers via mcp.disabledMcpServers in config.yml."
+      },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
       }
     },
     {
@@ -11554,6 +12665,11 @@
         ],
         "confidence": "source",
         "notes": "Toad is an ACP client UI, not an MCP client with its own server config."
+      },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
       }
     },
     {
@@ -11951,6 +13067,11 @@
         ],
         "confidence": "official",
         "notes": "Remote servers use url without a type field; optional timeout in milliseconds. SSE not documented."
+      },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
       }
     },
     {
@@ -12459,6 +13580,474 @@
         ],
         "confidence": "official",
         "notes": "stdio command is an argv array (no separate args field); mcpJson (.mcp.json) is not read natively."
+      },
+      "models": {
+        "status": "supported",
+        "modelsDev": [
+          "kilo"
+        ],
+        "firstParty": [
+          "aion-labs/aion-2.0",
+          "aion-labs/aion-3.0",
+          "aion-labs/aion-3.0-mini",
+          "aion-labs/aion-3.5",
+          "aion-labs/aion-3.5-mini",
+          "aion-labs/aion-rp-llama-3.1-8b",
+          "amazon/ergo-1.0",
+          "amazon/nova-2-lite-v1",
+          "amazon/nova-lite",
+          "amazon/nova-lite-v1",
+          "amazon/nova-micro",
+          "amazon/nova-micro-v1",
+          "amazon/nova-premier-v1",
+          "amazon/nova-pro",
+          "amazon/nova-pro-v1",
+          "anthropic/claude-fable-5",
+          "anthropic/claude-fable-5.1",
+          "anthropic/claude-fable-5.2",
+          "anthropic/claude-haiku-4.5",
+          "anthropic/claude-haiku-5.5",
+          "anthropic/claude-mythos-5",
+          "anthropic/claude-mythos-5.1",
+          "anthropic/claude-mythos-5.2",
+          "anthropic/claude-opus-4.1",
+          "anthropic/claude-opus-4.5",
+          "anthropic/claude-opus-4.6",
+          "anthropic/claude-opus-4.7",
+          "anthropic/claude-opus-4.8",
+          "anthropic/claude-opus-5",
+          "anthropic/claude-opus-5.5",
+          "anthropic/claude-sonnet-4.5",
+          "anthropic/claude-sonnet-4.6",
+          "anthropic/claude-sonnet-5",
+          "anthropic/claude-sonnet-5.5",
+          "baidu/ernie-5.5-flash-preview:free",
+          "baidu/ernie-light-dt-1.0-intl",
+          "bytedance-seed/seed-2-1-turbo",
+          "bytedance-seed/seed-2.0-lite",
+          "bytedance-seed/seed-2.0-mini",
+          "bytedance/ui-tars-1.5-7b",
+          "callstack/apex",
+          "cognitivecomputations/dolphin-mistral-24b-venice-edition",
+          "cohere/command-a",
+          "cohere/command-a-plus",
+          "cohere/command-r-08-2024",
+          "cohere/command-r-plus-08-2024",
+          "cohere/command-r7b-12-2024",
+          "deepseek/deepseek-chat",
+          "deepseek/deepseek-chat-v3-0324",
+          "deepseek/deepseek-chat-v3.1",
+          "deepseek/deepseek-r1",
+          "deepseek/deepseek-r1-0528",
+          "deepseek/deepseek-v3.1-terminus",
+          "deepseek/deepseek-v3.2",
+          "deepseek/deepseek-v3.2-exp",
+          "deepseek/deepseek-v3.2-thinking",
+          "deepseek/deepseek-v4-flash",
+          "deepseek/deepseek-v4-flash-0731",
+          "deepseek/deepseek-v4-flash-vision-exp",
+          "deepseek/deepseek-v4-pro",
+          "deepseek/deepseek-v4-pro-0813",
+          "deepseek/deepseek-v4.1-flash",
+          "deepseek/deepseek-v4.1-flash-1017",
+          "deepseek/deepseek-v4.1-flash-1017-fast",
+          "deepseek/deepseek-v4.1-flash-1017-ultrafast",
+          "deepseek/deepseek-v4.1-flash-1017:tee",
+          "deepseek/deepseek-v4.1-flash-fast",
+          "elorian/glimpse",
+          "fireworks/ember-1",
+          "google/gemini-2.5-flash",
+          "google/gemini-2.5-flash-image",
+          "google/gemini-2.5-flash-lite",
+          "google/gemini-2.5-pro",
+          "google/gemini-2.5-pro-preview",
+          "google/gemini-3-flash",
+          "google/gemini-3-flash-preview",
+          "google/gemini-3-pro-image",
+          "google/gemini-3-pro-image-preview",
+          "google/gemini-3.1-flash-image",
+          "google/gemini-3.1-flash-image-preview",
+          "google/gemini-3.1-flash-lite",
+          "google/gemini-3.1-flash-lite-image",
+          "google/gemini-3.1-flash-lite-preview",
+          "google/gemini-3.1-pro-preview",
+          "google/gemini-3.1-pro-preview-customtools",
+          "google/gemini-3.5-flash",
+          "google/gemini-3.5-flash-lite",
+          "google/gemini-3.6-flash",
+          "google/gemini-3.7-flash",
+          "google/gemini-3.8-flash",
+          "google/gemini-4-argon",
+          "google/gemini-4-carbon",
+          "google/gemini-4-hydrogen",
+          "google/gemini-4-neon",
+          "google/gemini-4-neon-fast",
+          "google/gemini-nano-banana-2.1",
+          "google/gemini-omni-1.1-flash",
+          "google/gemini-omni-1.2-flash",
+          "google/gemini-omni-flash-preview",
+          "google/gemma-2-27b-it",
+          "google/gemma-3-12b-it",
+          "google/gemma-3-27b-it",
+          "google/gemma-3-4b-it",
+          "google/gemma-4-26b-a4b-it",
+          "google/gemma-4-31b-it",
+          "google/lyria-3-clip-preview",
+          "google/lyria-3-pro-preview",
+          "gryphe/mythomax-l2-13b",
+          "humansand/ampersand-v0.1",
+          "ibm-granite/granite-4.2-8b",
+          "inclusionai/ling-3.0-flash",
+          "inclusionai/ling-3.0-flash-fin",
+          "inclusionai/ling-3.0-flash-sante",
+          "inclusionai/ling-3.0-flash-vl",
+          "inclusionai/ling-3.1-flash",
+          "inclusionai/ling-3.1-flash-1019",
+          "inclusionai/ling-3.2-air",
+          "inclusionai/lingsante-3.1-air-vl",
+          "inference-net/schematron-v2-small",
+          "inference-net/schematron-v2-turbo",
+          "interfaze/interfaze-beta",
+          "kilo-auto/balanced",
+          "kilo-auto/efficient",
+          "kilo-auto/free",
+          "kilo-auto/frontier",
+          "kilo-auto/small",
+          "kt/midm-k-3.0-pro",
+          "liquid/lfm-2.5-24b-a2b",
+          "liquid/lfm-3-1.7b",
+          "liquid/lfm-3-1.7b:free",
+          "meituan/longcat-2.5",
+          "meta-llama/llama-3.1-70b-instruct",
+          "meta-llama/llama-3.1-8b-instruct",
+          "meta-llama/llama-3.2-3b-instruct",
+          "meta-llama/llama-3.3-70b-instruct",
+          "meta-llama/llama-4-maverick",
+          "meta-llama/llama-4-scout",
+          "meta-llama/llama-guard-4-12b",
+          "meta/muse-ember",
+          "meta/muse-glimmer-30b",
+          "meta/muse-spark-1.1",
+          "meta/muse-spark-1.2",
+          "meta/muse-spark-1.2-contributor",
+          "meta/muse-spark-1.3",
+          "meta/muse-spark-1.3-contributor",
+          "meta/muse-spark-open",
+          "meta/muse-wonder",
+          "microsoft/phi-4",
+          "minimax/minimax-m2.1",
+          "minimax/minimax-m2.5",
+          "minimax/minimax-m2.7",
+          "minimax/minimax-m3",
+          "minimax/minimax-m3.1-flash",
+          "minimax/minimax-m4",
+          "mistralai/codestral",
+          "mistralai/codestral-2508",
+          "mistralai/ministral-14b",
+          "mistralai/ministral-14b-2512",
+          "mistralai/ministral-3b",
+          "mistralai/ministral-3b-2512",
+          "mistralai/ministral-8b",
+          "mistralai/ministral-8b-2512",
+          "mistralai/mistral-large-2512",
+          "mistralai/mistral-large-4-0",
+          "mistralai/mistral-medium-3-5",
+          "mistralai/mistral-nemo",
+          "mistralai/mistral-small",
+          "mistralai/mistral-small-24b-instruct-2501",
+          "mistralai/mistral-small-2603",
+          "mistralai/mistral-small-3.1-24b-instruct",
+          "mistralai/mistral-small-3.2-24b-instruct",
+          "mistralai/pixtral-large-2502",
+          "mistralai/voxtral-small-24b-2507",
+          "mixedbread/toast-1",
+          "moonshotai/kimi-k2",
+          "moonshotai/kimi-k2.5",
+          "moonshotai/kimi-k2.6",
+          "moonshotai/kimi-k2.7-code",
+          "moonshotai/kimi-k2.7-code-highspeed",
+          "moonshotai/kimi-k3",
+          "moonshotai/kimi-k3-fast",
+          "moonshotai/kimi-k3.1-pro",
+          "moonshotai/kimi-k3.1-pro-highspeed",
+          "morph/morph-v3-fast",
+          "morph/morph-v3-large",
+          "motif-technologies/motif-3",
+          "nousresearch/hermes-4-405b",
+          "nvidia/nemotron-3-nano-30b-a3b",
+          "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+          "nvidia/nemotron-3-super-120b-a12b",
+          "nvidia/nemotron-3-ultra-550b-a55b",
+          "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "nvidia/nemotron-3.5-lightning",
+          "nvidia/nemotron-3.5-lightning:free",
+          "nvidia/nemotron-3.5-super-vl",
+          "nvidia/nemotron-3.5-super-vl:free",
+          "nvidia/nemotron-nano-12b-v2-vl",
+          "nvidia/nemotron-nano-9b-v2",
+          "openai/gpt-4.1",
+          "openai/gpt-4.1-fast",
+          "openai/gpt-4.1-mini",
+          "openai/gpt-4.1-mini-fast",
+          "openai/gpt-4.1-nano",
+          "openai/gpt-4o",
+          "openai/gpt-4o-2024-05-13",
+          "openai/gpt-4o-2024-08-06",
+          "openai/gpt-4o-2024-11-20",
+          "openai/gpt-4o-fast",
+          "openai/gpt-4o-mini",
+          "openai/gpt-4o-mini-2024-07-18",
+          "openai/gpt-4o-mini-fast",
+          "openai/gpt-5",
+          "openai/gpt-5-codex",
+          "openai/gpt-5-fast",
+          "openai/gpt-5-image",
+          "openai/gpt-5-mini",
+          "openai/gpt-5-mini-fast",
+          "openai/gpt-5-nano",
+          "openai/gpt-5-pro",
+          "openai/gpt-5.1",
+          "openai/gpt-5.1-codex",
+          "openai/gpt-5.1-codex-max",
+          "openai/gpt-5.1-codex-mini",
+          "openai/gpt-5.1-thinking",
+          "openai/gpt-5.1-thinking-fast",
+          "openai/gpt-5.2",
+          "openai/gpt-5.2-codex",
+          "openai/gpt-5.2-fast",
+          "openai/gpt-5.2-pro",
+          "openai/gpt-5.3-codex",
+          "openai/gpt-5.3-codex-fast",
+          "openai/gpt-5.4",
+          "openai/gpt-5.4-fast",
+          "openai/gpt-5.4-image-2",
+          "openai/gpt-5.4-mini",
+          "openai/gpt-5.4-mini-fast",
+          "openai/gpt-5.4-nano",
+          "openai/gpt-5.4-pro",
+          "openai/gpt-5.5",
+          "openai/gpt-5.5-fast",
+          "openai/gpt-5.5-pro",
+          "openai/gpt-5.6-luna",
+          "openai/gpt-5.6-luna-fast",
+          "openai/gpt-5.6-luna-pro",
+          "openai/gpt-5.6-sol",
+          "openai/gpt-5.6-sol-fast",
+          "openai/gpt-5.6-sol-pro",
+          "openai/gpt-5.6-terra",
+          "openai/gpt-5.6-terra-fast",
+          "openai/gpt-5.6-terra-pro",
+          "openai/gpt-6-astra",
+          "openai/gpt-6-astra-fast",
+          "openai/gpt-6-astra-pro",
+          "openai/gpt-6-luna",
+          "openai/gpt-6-luna-fast",
+          "openai/gpt-6-luna-pro",
+          "openai/gpt-6-sol",
+          "openai/gpt-6-sol-fast",
+          "openai/gpt-6-sol-pro",
+          "openai/gpt-6.1-sol",
+          "openai/gpt-6.1-sol-fast",
+          "openai/gpt-6.1-sol-pro",
+          "openai/gpt-6.1-terra",
+          "openai/gpt-6.1-terra-fast",
+          "openai/gpt-6.1-terra-pro",
+          "openai/gpt-6.2-astra",
+          "openai/gpt-6.2-astra-fast",
+          "openai/gpt-6.2-astra-pro",
+          "openai/gpt-6.2-sol",
+          "openai/gpt-6.2-sol-fast",
+          "openai/gpt-6.2-sol-pro",
+          "openai/gpt-audio",
+          "openai/gpt-audio-mini",
+          "openai/gpt-chat-latest",
+          "openai/gpt-oss-120b",
+          "openai/gpt-oss-20b",
+          "openai/gpt-oss-safeguard-120b",
+          "openai/gpt-oss-safeguard-20b",
+          "openai/o1",
+          "openai/o3",
+          "openai/o3-fast",
+          "openai/o3-mini",
+          "openai/o3-pro",
+          "openai/o4-mini",
+          "openrouter/auto",
+          "openrouter/free",
+          "openrouter/pareto-code",
+          "paperinstruments/ultramarine-1-flash",
+          "particle-ai/particle-1",
+          "particle-ai/particle-1:free",
+          "particle/particle-1",
+          "perceptron/perceptron-mk1",
+          "perceptron/perceptron-mk1.5",
+          "perplexity/sonar",
+          "perplexity/sonar-deep-research",
+          "perplexity/sonar-pro",
+          "perplexity/sonar-pro-search",
+          "perplexity/sonar-reasoning-pro",
+          "prism-ml/ternary-bonsai-2-27b",
+          "prism-ml/ternary-bonsai-2-9b",
+          "quiverai/arrow-2",
+          "quiverai/arrow-2-telos",
+          "qwen/qwen-2.5-72b-instruct",
+          "qwen/qwen-2.5-coder-32b-instruct",
+          "qwen/qwen-plus",
+          "qwen/qwen2.5-vl-72b-instruct",
+          "qwen/qwen3-14b",
+          "qwen/qwen3-235b-a22b-2507",
+          "qwen/qwen3-30b-a3b",
+          "qwen/qwen3-30b-a3b-instruct-2507",
+          "qwen/qwen3-32b",
+          "qwen/qwen3-coder",
+          "qwen/qwen3-coder-30b-a3b-instruct",
+          "qwen/qwen3-coder-flash",
+          "qwen/qwen3-coder-next",
+          "qwen/qwen3-next-80b-a3b-instruct",
+          "qwen/qwen3-vl-235b-a22b-instruct",
+          "qwen/qwen3-vl-30b-a3b-instruct",
+          "qwen/qwen3-vl-8b-instruct",
+          "qwen/qwen3.5-122b-a10b",
+          "qwen/qwen3.5-27b",
+          "qwen/qwen3.5-35b-a3b",
+          "qwen/qwen3.5-397b-a17b",
+          "qwen/qwen3.5-9b",
+          "qwen/qwen3.5-flash",
+          "qwen/qwen3.5-flash-02-23",
+          "qwen/qwen3.5-plus",
+          "qwen/qwen3.5-plus-02-15",
+          "qwen/qwen3.5-plus-20260420",
+          "qwen/qwen3.6-27b",
+          "qwen/qwen3.6-35b-a3b",
+          "qwen/qwen3.6-flash",
+          "qwen/qwen3.6-plus",
+          "qwen/qwen3.7-flash",
+          "qwen/qwen3.7-max",
+          "qwen/qwen3.7-plus",
+          "qwen/qwen3.8-2.4t-a95b",
+          "qwen/qwen3.8-27b",
+          "qwen/qwen3.8-flash",
+          "qwen/qwen3.8-max",
+          "qwen/qwen3.8-max-0902",
+          "qwen/qwen3.8-max-prime",
+          "qwen/qwen3.8-omni-flash",
+          "qwen/qwen4-35b-a3b",
+          "qwen/qwen4-max",
+          "radixark/daisyrose-27b",
+          "recursive/flint-v1.1",
+          "recursive/flint-v1.1:free",
+          "reflection/beam-1.0-501b-a23b",
+          "reflection/beam-contributor",
+          "rekaai/reka-edge",
+          "rekaai/reka-flash-3",
+          "relace/relace-apply-3",
+          "relace/relace-search",
+          "ricursiveai/ripple-65b-preview",
+          "sakana/fugu-max",
+          "sakana/fugu-ultra",
+          "sakana/fugu-ultra-v2",
+          "sakana/sakana-namazu",
+          "sao10k/l3-lunaris-8b",
+          "scaledown/extract",
+          "scaledown/scaledown-extract-1",
+          "scaledown/scaledown-summarize-1",
+          "scaledown/summarize",
+          "scaledown/toolcall",
+          "scaledown/toolcall:free",
+          "stealth/glyph-cluster",
+          "stealth/tinsel-alpha",
+          "stepfun/step-3.7-flash",
+          "stepfun/step-5",
+          "stepfun/step-5-preview",
+          "subquadratic/subq-savant-1.4",
+          "tencent/hy-mt2-1.8b",
+          "tencent/hy-mt2-30b-a3b",
+          "tencent/hy-mt2-7b",
+          "tencent/hy-mt2-lite",
+          "tencent/hy-mt2-plus",
+          "tencent/hy-mt2-pro",
+          "tencent/hy3",
+          "tencent/hy4",
+          "tencent/hy4-flash",
+          "tencent/hy4-preview",
+          "thedrummer/cydonia-24b-v4.1",
+          "thedrummer/skyfall-36b-v2",
+          "thedrummer/unslopnemo-12b",
+          "thinkingmachines/inkling",
+          "thinkingmachines/inkling-2-mini",
+          "thinkingmachines/inkling-2-small",
+          "thinkingmachines/inkling-small",
+          "tngtech/deepseek-r1t2-chimera",
+          "upstage/solar-mini-4-5",
+          "upstage/solar-pro-4-contributor",
+          "upstage/solar-pro4",
+          "writer/palmyra-x5",
+          "x-ai/grok-4.20",
+          "x-ai/grok-4.20-multi-agent",
+          "x-ai/grok-4.20-multi-agent-beta",
+          "x-ai/grok-4.20-non-reasoning",
+          "x-ai/grok-4.20-non-reasoning-beta",
+          "x-ai/grok-4.20-reasoning",
+          "x-ai/grok-4.20-reasoning-beta",
+          "x-ai/grok-4.3",
+          "x-ai/grok-4.5",
+          "x-ai/grok-4.6",
+          "x-ai/grok-4.7",
+          "xiaomi/mimo-v2.6-flash",
+          "xiaomi/mimo-v2.6-flash-mopd",
+          "xiaomi/mimo-v2.6-pro",
+          "xiaomi/mimo-v2.6-pro-ultraspeed",
+          "z-ai/glm-4.5",
+          "z-ai/glm-4.5-air",
+          "z-ai/glm-4.5v",
+          "z-ai/glm-4.6",
+          "z-ai/glm-4.6v",
+          "z-ai/glm-4.7",
+          "z-ai/glm-4.7-flash",
+          "z-ai/glm-4.7-flashx",
+          "z-ai/glm-5",
+          "z-ai/glm-5-turbo",
+          "z-ai/glm-5.1",
+          "z-ai/glm-5.2",
+          "z-ai/glm-5.2-fast",
+          "z-ai/glm-5.3",
+          "z-ai/glm-5.3-fast",
+          "z-ai/glm-5.3-flash",
+          "z-ai/glm-5.3-flash:tee",
+          "z-ai/glm-5.3-flashx",
+          "z-ai/glm-5.3-flashx-legal",
+          "z-ai/glm-5.3-prime",
+          "z-ai/glm-5.4",
+          "z-ai/glm-5v-turbo",
+          "~anthropic/claude-fable-latest",
+          "~anthropic/claude-haiku-latest",
+          "~anthropic/claude-opus-latest",
+          "~anthropic/claude-sonnet-latest",
+          "~deepseek/deepseek-flash-latest",
+          "~deepseek/deepseek-flash-latest:tee",
+          "~deepseek/deepseek-pro-latest",
+          "~deepseek/deepseek-v4-flash-latest",
+          "~google/gemini-carbon-latest",
+          "~google/gemini-flash-latest",
+          "~google/gemini-hydrogen-latest",
+          "~google/gemini-neon-latest",
+          "~google/gemini-pro-latest",
+          "~moonshotai/kimi-latest",
+          "~moonshotai/kimi-pro-latest",
+          "~openai/gpt-astra-latest",
+          "~openai/gpt-luna-latest",
+          "~openai/gpt-mini-latest",
+          "~openai/gpt-sol-latest",
+          "~openai/gpt-terra-latest",
+          "~x-ai/grok-latest",
+          "~z-ai/glm-flash-latest",
+          "~z-ai/glm-flash-latest:tee",
+          "~z-ai/glm-latest"
+        ],
+        "sources": [
+          "https://kilo.ai",
+          "https://models.dev"
+        ],
+        "confidence": "official"
       }
     },
     {
@@ -12888,6 +14477,11 @@
         ],
         "confidence": "official",
         "notes": "Legacy SSE entries need an explicit transport: \"sse\" field; not modeled here."
+      },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
       }
     },
     {
@@ -13228,6 +14822,11 @@
         ],
         "confidence": "official",
         "notes": "No transport type field; remote entries are identified by url. Root .mcp.json is not documented."
+      },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
       }
     },
     {
@@ -13567,6 +15166,11 @@
         ],
         "confidence": "source",
         "notes": "No reference to .mcp.json in the published package source; MCP servers are managed per agent via the /mcp command and stored server-side, not in a user or project file."
+      },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
       }
     },
     {
@@ -13896,6 +15500,14 @@
         ],
         "confidence": "official",
         "notes": "Built-in extension; type is optional (command selects stdio, url selects streamable HTTP). SSE is not supported. Root .mcp.json is not read."
+      },
+      "models": {
+        "status": "unknown",
+        "sources": [
+          "https://pi.dev/docs/latest/providers"
+        ],
+        "confidence": "unknown",
+        "notes": "Earendil Works hosts Radius, an AI gateway for Pi with an organization-configurable model catalog. Radius is not on models.dev."
       }
     },
     {
@@ -14274,6 +15886,11 @@
         ],
         "confidence": "official",
         "notes": "stdio is the default when type is omitted; also supports ws and sdk types."
+      },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
       }
     },
     {
@@ -14677,6 +16294,109 @@
         ],
         "confidence": "official",
         "notes": "Server entries use a transport field (http or stdio) and optional enabled; SSE is documented as supported. Manage with cmd mcp add or /mcp."
+      },
+      "models": {
+        "status": "supported",
+        "modelsDev": [
+          "commandcode"
+        ],
+        "firstParty": [
+          "MiniMaxAI/MiniMax-M2.5",
+          "MiniMaxAI/MiniMax-M2.7",
+          "MiniMaxAI/MiniMax-M3",
+          "Qwen/Qwen3.6-Plus",
+          "Qwen/Qwen3.7-Flash",
+          "Qwen/Qwen3.7-Max",
+          "Qwen/Qwen3.7-Plus",
+          "Qwen/Qwen3.8-27B",
+          "Qwen/Qwen3.8-Flash",
+          "Qwen/Qwen3.8-Max",
+          "Qwen/Qwen3.8-Max-0902",
+          "Qwen/Qwen3.8-Max-Prime",
+          "Qwen/Qwen3.8-Omni-Flash",
+          "claude-fable-5",
+          "claude-fable-5-1",
+          "claude-haiku-4-5-20251001",
+          "claude-haiku-5-5",
+          "claude-opus-4-7",
+          "claude-opus-4-8",
+          "claude-opus-5",
+          "claude-opus-5-5",
+          "claude-sonnet-4-6",
+          "claude-sonnet-5",
+          "claude-sonnet-5-5",
+          "deepseek/deepseek-v4-flash",
+          "deepseek/deepseek-v4-flash-fast",
+          "deepseek/deepseek-v4-flash-vision-exp",
+          "deepseek/deepseek-v4-pro",
+          "deepseek/deepseek-v4.1-flash",
+          "deepseek/deepseek-v4.1-flash-fast",
+          "google/gemini-3.1-flash-lite",
+          "google/gemini-3.5-flash",
+          "google/gemini-3.5-flash-lite",
+          "google/gemini-3.6-flash",
+          "google/gemini-3.7-flash",
+          "google/gemini-3.8-flash",
+          "google/gemini-4-argon",
+          "gpt-5.3-codex",
+          "gpt-5.4",
+          "gpt-5.4-mini",
+          "gpt-5.5",
+          "gpt-5.6-luna",
+          "gpt-5.6-sol",
+          "gpt-5.6-terra",
+          "gpt-6-astra",
+          "gpt-6-luna",
+          "gpt-6-sol",
+          "gpt-6.1-sol",
+          "gpt-6.1-terra",
+          "inclusionai/ling-3.1-flash",
+          "meituan/LongCat-2.0",
+          "meta/muse-spark-1.1",
+          "meta/muse-spark-1.2",
+          "meta/muse-spark-1.2-contributor",
+          "meta/muse-spark-1.3",
+          "meta/muse-spark-1.3-contributor",
+          "meta/muse-spark-open",
+          "meta/muse-wonder-1.0",
+          "minimax/minimax-m3.1-flash",
+          "mistral/mistral-large-4",
+          "moonshotai/Kimi-K2.5",
+          "moonshotai/Kimi-K2.6",
+          "moonshotai/Kimi-K2.7-Code",
+          "moonshotai/Kimi-K2.7-Code-Highspeed",
+          "moonshotai/Kimi-K3",
+          "moonshotai/Kimi-K3.1-Pro",
+          "nvidia/nemotron-3-ultra-550b-a55b",
+          "nvidia/nemotron-3.5-super-vl",
+          "ornith/ornith-1.5-122b",
+          "sakana/fugu-ultra",
+          "stealth/glyph-cluster:free",
+          "stepfun/Step-3.5-Flash",
+          "stepfun/Step-3.7-Flash",
+          "stepfun/Step-5-Preview",
+          "tencent/hy3-paid",
+          "tencent/hy4-preview",
+          "thinkingmachines/inkling",
+          "thinkingmachines/inkling-small",
+          "xai/grok-4.5",
+          "xai/grok-4.6",
+          "xai/grok-4.7",
+          "xiaomi/mimo-v2.6-flash",
+          "xiaomi/mimo-v2.6-pro",
+          "xiaomi/mimo-v2.6-pro-ultraspeed",
+          "z-ai/glm-5.3-flash",
+          "z-ai/glm-5.3-flashx",
+          "zai-org/GLM-5",
+          "zai-org/GLM-5.2",
+          "zai-org/GLM-5.2-Fast",
+          "zai-org/GLM-5.3"
+        ],
+        "sources": [
+          "https://commandcode.ai/docs/provider",
+          "https://models.dev"
+        ],
+        "confidence": "official"
       }
     },
     {
@@ -15054,6 +16774,11 @@
         ],
         "confidence": "official",
         "notes": "Transport inferred from field: command=stdio, httpUrl=streamable HTTP, url=SSE. Project-root .mcp.json is read per upstream source (servers need user approval before connecting)."
+      },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
       }
     },
     {
@@ -15562,6 +17287,44 @@
         ],
         "confidence": "source",
         "notes": "[[mcp_servers]] array of tables with name and transport (stdio, http, streamable-http). Remote entries put headers under a nested auth.headers table, which serverFormat cannot express, so servers that set headers cannot be translated. No project-root .mcp.json reader found (plugin roots only)."
+      },
+      "models": {
+        "status": "supported",
+        "modelsDev": [
+          "mistral"
+        ],
+        "firstParty": [
+          "codestral-2508",
+          "codestral-latest",
+          "deepseek-v4-1-flash-1017",
+          "magistral-medium-latest",
+          "ministral-14b-2512",
+          "ministral-14b-latest",
+          "ministral-3b-2512",
+          "ministral-3b-latest",
+          "ministral-8b-2512",
+          "ministral-8b-latest",
+          "mistral-embed",
+          "mistral-large-2512",
+          "mistral-large-4",
+          "mistral-large-latest",
+          "mistral-medium-2604",
+          "mistral-medium-latest",
+          "mistral-small-2603",
+          "mistral-small-latest",
+          "voxtral-mini-latest",
+          "voxtral-mini-tts-latest",
+          "voxtral-small-2507",
+          "voxtral-small-latest",
+          "zai-glm-5-3",
+          "zai-glm-5-3-flash",
+          "zai-glm-5-4"
+        ],
+        "sources": [
+          "https://docs.mistral.ai/getting-started/models/",
+          "https://models.dev"
+        ],
+        "confidence": "official"
       }
     },
     {
@@ -15807,6 +17570,11 @@
         "sources": [],
         "confidence": "unknown",
         "notes": "No MCP client support found in upstream source or docs (absence-based), so left unknown."
+      },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
       }
     },
     {
@@ -16176,6 +17944,11 @@
         ],
         "confidence": "official",
         "notes": "Project-root .mcp.json (Claude Code) is imported only when a third-party-agent toggle is enabled, so mcpJson is unsupported by default. Transport inferred from command vs url."
+      },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
       }
     },
     {
@@ -16654,6 +18427,11 @@
         ],
         "confidence": "source",
         "notes": "Loader reads ~/.san/mcp.json, ./.san/mcp.json and ./.san/mcp.local.json; project-root .mcp.json is not read (only inside plugin directories). Docs list mcp.json as project-scope only, but the loader also reads the user file."
+      },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
       }
     },
     {
@@ -17107,6 +18885,11 @@
         ],
         "confidence": "official",
         "notes": "Docs describe only ~/.factory/mcp.json and .factory/mcp.json; root .mcp.json is not mentioned."
+      },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
       }
     },
     {
@@ -17585,6 +19368,11 @@
         ],
         "confidence": "official",
         "notes": "Root mcp.json and .mcp.json are read as lowest-priority fallbacks. OMP also imports servers from other tools' configs."
+      },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
       }
     },
     {
@@ -17943,6 +19731,11 @@
         ],
         "confidence": "source",
         "notes": "Only .agents/mcp.json is searched; root .mcp.json is not read. Env values starting with $ are resolved from process.env."
+      },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
       }
     },
     {
@@ -18207,6 +20000,11 @@
         ],
         "confidence": "source",
         "notes": "Stdio only: url and http_url transports raise NotImplementedError in mcp_client.py."
+      },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
       }
     },
     {
@@ -18437,6 +20235,11 @@
         ],
         "confidence": "source",
         "notes": "Absence-based: no MCP client code or docs found upstream."
+      },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
       }
     },
     {
@@ -18777,6 +20580,11 @@
         ],
         "confidence": "official",
         "notes": "Transport is inferred from command vs url. Docs do not mention a root .mcp.json."
+      },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
       }
     },
     {
@@ -19076,6 +20884,11 @@
         ],
         "confidence": "source",
         "notes": "Transport inferred: command is stdio; url defaults to streamable HTTP unless type is sse. No root .mcp.json reader found."
+      },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
       }
     },
     {
@@ -19358,6 +21171,11 @@
         ],
         "confidence": "source",
         "notes": "Absence-based: bash-only design and no MCP code in the upstream tree."
+      },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
       }
     },
     {
@@ -19653,6 +21471,11 @@
         ],
         "confidence": "official",
         "notes": "Stdio is the default when no url is set; streamable_http is accepted as an alias for http."
+      },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
       }
     },
     {
@@ -19909,6 +21732,11 @@
         ],
         "confidence": "source",
         "notes": "Source defines only command/args for stdio and url for http/sse (HTTP has optional OAuth token fields); servers that set env or headers cannot be translated."
+      },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
       }
     },
     {
@@ -20174,6 +22002,11 @@
         ],
         "confidence": "official",
         "notes": "Project .mcp.json servers require approval (enableAllProjectMcpServers / enabledMcpjsonServers settings)."
+      },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
       }
     },
     {
@@ -20460,6 +22293,11 @@
         ],
         "confidence": "official",
         "notes": "Docs describe only ~/.perch/mcp.json and .perch/mcp.json; the published bundle has no .mcp.json reference. Remote entry field names are not shown in a docs JSON example."
+      },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
       }
     },
     {
@@ -20742,6 +22580,11 @@
         ],
         "confidence": "official",
         "notes": "The Settings UI writes to the selected coding agent's configuration. The agent, not Vibe Kanban, acts as the MCP client."
+      },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
       }
     },
     {
@@ -21006,6 +22849,11 @@
         ],
         "confidence": "official",
         "notes": "The Cordis overlay is not supported by the file translator. ACP clients can also pass session MCP declarations."
+      },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
       }
     },
     {
@@ -21282,6 +23130,11 @@
         ],
         "confidence": "source",
         "notes": "Reads the desktop storage MCP configuration, not a project-root .mcp.json."
+      },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
       }
     },
     {
@@ -21571,6 +23424,11 @@
         ],
         "confidence": "unknown",
         "notes": "The CLI exposes a stdio MCP server and can use page-provided WebMCP tools. Neither establishes support for configuring external MCP servers."
+      },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
       }
     },
     {
@@ -21731,6 +23589,11 @@
         "sources": [],
         "confidence": "unknown",
         "notes": "The bundled happy-mcp executable is a bridge for provider sessions, not a verified Happy-native server configuration."
+      },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
       },
       "acp": {
         "status": "unknown",
@@ -22059,6 +23922,11 @@
         "confidence": "source",
         "notes": "Emdash manages MCP server configuration for selected provider agents; those agents are the MCP clients."
       },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
+      },
       "acp": {
         "status": "unknown",
         "sources": [],
@@ -22373,6 +24241,11 @@
         ],
         "confidence": "official",
         "notes": "No .mcp.json support found in source or docs. No SSE transport; HTTP entries may add oauth or bearerTokenEnvVar. Stdio env values are env references, not plain strings."
+      },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
       }
     },
     {
@@ -22722,6 +24595,11 @@
         ],
         "confidence": "source",
         "notes": "Project-root .mcp.json is loaded by default, as is the legacy .claude/mcp.json. Neither shared file identifies a jcode installation."
+      },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
       }
     },
     {
@@ -22925,6 +24803,11 @@
         ],
         "confidence": "official",
         "notes": "Instance config is distinct from a project workspace. Enabled plugins can supply additional MCP servers; OAuth credential storage is not a detection signal."
+      },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
       }
     },
     {
@@ -23105,6 +24988,11 @@
         ],
         "confidence": "official",
         "notes": "Browser Use provides an MCP server. The former MCP client API was removed; using MCP through a custom Python tool is not native MCP configuration."
+      },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
       },
       "acp": {
         "status": "unknown",
@@ -23388,6 +25276,11 @@
           "https://github.com/HKUDS/OpenHarness/blob/v0.1.9/src/openharness/mcp/client.py#L218-L230"
         ],
         "confidence": "source"
+      },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
       }
     },
     {
@@ -23749,6 +25642,11 @@
           "https://github.com/evalstate/fast-agent/blob/v0.10.65/docs/docs/ref/config_file.md#L763-L805"
         ],
         "confidence": "official"
+      },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
       }
     },
     {
@@ -24059,6 +25957,11 @@
         "sources": [],
         "confidence": "unknown",
         "notes": "Paradev publishes an MCP server and provisions other agents' MCP settings. The bundled, separately versioned pdev agent's settings are not workspace CLI settings."
+      },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
       }
     },
     {
@@ -24285,6 +26188,11 @@
         "sources": [],
         "confidence": "unknown",
         "notes": "MCP is handled by the delegated Codex app server; no independent native MCP settings were verified."
+      },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
       }
     },
     {
@@ -24540,6 +26448,11 @@
           "https://github.com/agent0ai/agent-zero/blob/v2.16/docs/developer/mcp-configuration.md#L11-L48"
         ],
         "confidence": "source"
+      },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
       }
     },
     {
@@ -24757,6 +26670,11 @@
           "https://github.com/camel-ai/camel/blob/v0.2.91a7/camel/utils/mcp_client.py#L159-L167"
         ],
         "confidence": "source"
+      },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
       }
     },
     {
@@ -25245,6 +27163,11 @@
           ],
           "confidence": "official"
         }
+      },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
       }
     },
     {
@@ -25533,6 +27456,11 @@
           ],
           "confidence": "official"
         }
+      },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
       }
     },
     {
@@ -25773,6 +27701,11 @@
           "sources": [],
           "confidence": "unknown"
         }
+      },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
       },
       "acp": {
         "status": "unknown",
@@ -26043,6 +27976,11 @@
         "confidence": "source",
         "notes": "Pipali stores stdio and HTTP MCP servers in its app database, not .mcp.json; there is no file translation target."
       },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
+      },
       "acp": {
         "status": "unknown",
         "sources": [],
@@ -26309,6 +28247,11 @@
         ],
         "confidence": "source",
         "notes": "The Console persists a YAML DriverCard per server rather than a single MCP file; legacy agent.json entries are migrated. This layout has no translation target."
+      },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
       },
       "acp": {
         "status": "supported",
@@ -26689,6 +28632,11 @@
           ]
         }
       },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
+      },
       "acp": {
         "status": "unknown",
         "sources": [],
@@ -27014,6 +28962,11 @@
         "confidence": "source",
         "notes": "Automatic translation is not offered because OpenDesign rejects IDs outside its 1–64 character identifier rule, which the shared translator cannot enforce."
       },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
+      },
       "acp": {
         "status": "unknown",
         "sources": [],
@@ -27234,6 +29187,11 @@
         ],
         "confidence": "source",
         "notes": "No fixed translation target. The generated group container.json is not the source of truth; the template format is not a project-root .mcp.json."
+      },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
       },
       "acp": {
         "status": "unknown",
@@ -27493,6 +29451,11 @@
           "confidence": "source",
           "notes": "The mcpServers table is read from mcp.toml or mcp.json under ~/.stakpak if no project file is found."
         }
+      },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
       },
       "acp": {
         "status": "supported",
@@ -27789,6 +29752,11 @@
         "confidence": "source",
         "notes": "Translation is unavailable: each entry requires a nested transport object, with environment and headers represented as string lists rather than maps."
       },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
+      },
       "acp": {
         "status": "unknown",
         "sources": [],
@@ -27992,6 +29960,11 @@
         ],
         "confidence": "source",
         "notes": "Swarm-managed servers are passed to worker harnesses; Agent Swarm also exposes its own MCP endpoint. There is no single native file-based target for translating project MCP configuration."
+      },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
       },
       "acp": {
         "status": "unknown",
@@ -28206,6 +30179,11 @@
         ],
         "confidence": "official",
         "notes": "Translation is unavailable because Kit rejects configurations with overlapping server-name prefixes. The registry cannot check constraints across entries."
+      },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
       },
       "acp": {
         "status": "supported",
@@ -28472,6 +30450,11 @@
           "notes": "The [tools.mcp].servers TOML field is a string containing JSON or a path to an optional JSON file."
         }
       },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
+      },
       "acp": {
         "status": "unknown",
         "sources": [],
@@ -28690,6 +30673,11 @@
         ],
         "confidence": "source",
         "notes": "Provider-specific configuration; there is no single native file-based translation target for the desktop app."
+      },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
       },
       "acp": {
         "status": "unknown",
@@ -28923,6 +30911,11 @@
           "sources": [],
           "confidence": "unknown"
         }
+      },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
       },
       "acp": {
         "status": "unknown",
@@ -29168,6 +31161,11 @@
           "confidence": "source",
           "notes": "The bridge uses mcp_servers.yaml in the Ouroboros home, or an existing file explicitly selected by OUROBOROS_MCP_CONFIG."
         }
+      },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
       },
       "acp": {
         "status": "unknown",
@@ -29567,6 +31565,11 @@
         "confidence": "source",
         "notes": "Translation is unavailable because cc-haha rejects the reserved names claude-in-chrome and computer-use when writing config and connects them to built-ins instead of running the configured stdio commands. The registry cannot express these reserved names."
       },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
+      },
       "acp": {
         "status": "unknown",
         "sources": [],
@@ -29858,6 +31861,11 @@
         "confidence": "source",
         "notes": "Direct local runs support stdio and Streamable HTTP. SSH runs only connect to Streamable HTTP servers."
       },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
+      },
       "acp": {
         "status": "unknown",
         "sources": [],
@@ -30067,6 +32075,11 @@
         ],
         "confidence": "source",
         "notes": "OpenRig serves its own MCP endpoint and can project MCP resources into downstream agents. Neither is a verified OpenRig-native MCP client config."
+      },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
       },
       "acp": {
         "status": "supported",
@@ -30316,6 +32329,11 @@
         ],
         "confidence": "source",
         "notes": "An agent may declare inline YAML tools or individual server files under tools/mcp/. No single portable translation target is modeled."
+      },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
       },
       "acp": {
         "status": "unknown",
@@ -30576,6 +32594,11 @@
         ],
         "confidence": "source"
       },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
+      },
       "acp": {
         "status": "unknown",
         "sources": [
@@ -30726,6 +32749,11 @@
         "sources": [],
         "confidence": "unknown",
         "notes": "MCP servers are supplied by the ACP client per session; the adapter documents no native config file."
+      },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
       }
     },
     {
@@ -30869,6 +32897,11 @@
         "sources": [],
         "confidence": "unknown",
         "notes": "MCP servers are supplied by the ACP client per session; the adapter documents no native config file."
+      },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
       }
     },
     {
@@ -31003,6 +33036,11 @@
         "sources": [],
         "confidence": "unknown",
         "notes": "Adapter neither documents nor references MCP config; underlying aider has no MCP client."
+      },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
       }
     },
     {
@@ -31151,6 +33189,11 @@
           "sources": [],
           "confidence": "unknown"
         },
+        "sources": [],
+        "confidence": "unknown"
+      },
+      "models": {
+        "status": "unknown",
         "sources": [],
         "confidence": "unknown"
       }
@@ -31305,6 +33348,11 @@
           "sources": [],
           "confidence": "unknown"
         },
+        "sources": [],
+        "confidence": "unknown"
+      },
+      "models": {
+        "status": "unknown",
         "sources": [],
         "confidence": "unknown"
       }
@@ -31511,6 +33559,11 @@
         ],
         "confidence": "source",
         "notes": "Servers (stdio, HTTP, SSE) are passed by the ACP client in session/new and session/load; no adapter config file."
+      },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
       }
     },
     {
@@ -31710,6 +33763,11 @@
         ],
         "confidence": "source",
         "notes": "MCP servers passed by ACP clients are stored in session state but not wired through to pi."
+      },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
       }
     },
     {
@@ -31859,6 +33917,11 @@
           "https://github.com/tariqwest/commandcode-acp"
         ],
         "confidence": "unknown"
+      },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
       }
     },
     {
@@ -31988,6 +34051,11 @@
           "sources": [],
           "confidence": "unknown"
         },
+        "sources": [],
+        "confidence": "unknown"
+      },
+      "models": {
+        "status": "unknown",
         "sources": [],
         "confidence": "unknown"
       }
@@ -32304,6 +34372,11 @@
           "notes": "Config is .ekko/config/config.json under Studio's data root. MCP servers live at mcp.profiles.<profile>.servers; translation does not choose a profile."
         }
       },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
+      },
       "acp": {
         "status": "unknown",
         "sources": [],
@@ -32519,6 +34592,11 @@
           "confidence": "unknown"
         }
       },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
+      },
       "acp": {
         "status": "unknown",
         "sources": [],
@@ -32686,6 +34764,11 @@
           "https://github.com/stackblitz-labs/bolt.diy/blob/v1.0.3/app/lib/services/mcpService.ts#L65-L75"
         ],
         "confidence": "source"
+      },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
       },
       "acp": {
         "status": "unknown",
@@ -32957,6 +35040,11 @@
         ],
         "confidence": "source"
       },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
+      },
       "acp": {
         "status": "unknown",
         "sources": [],
@@ -33122,6 +35210,11 @@
           "https://github.com/assafelovic/gpt-researcher/blob/v3.8.0/gpt_researcher/agent.py#L173-L180"
         ],
         "confidence": "official"
+      },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
       },
       "acp": {
         "status": "unknown",
@@ -33321,6 +35414,11 @@
         ],
         "confidence": "source"
       },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
+      },
       "acp": {
         "status": "unknown",
         "sources": [],
@@ -33467,6 +35565,11 @@
           "https://github.com/FoundationAgents/OpenManus/blob/v0.3.0/app/config.py#L101-L106"
         ],
         "confidence": "source"
+      },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
       },
       "acp": {
         "status": "unknown",
@@ -33659,6 +35762,11 @@
         "sources": [],
         "confidence": "unknown"
       },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
+      },
       "acp": {
         "status": "unknown",
         "sources": [],
@@ -33841,6 +35949,11 @@
           "sources": [],
           "confidence": "unknown"
         }
+      },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
       },
       "acp": {
         "status": "unknown",
@@ -34040,6 +36153,11 @@
           "confidence": "unknown"
         }
       },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
+      },
       "acp": {
         "status": "unknown",
         "sources": [],
@@ -34218,6 +36336,11 @@
           "confidence": "source",
           "notes": "Hydra presets select built-in tool IDs. The client maps those IDs to code-defined stdio servers; there is no direct translation target for arbitrary servers."
         }
+      },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
       },
       "acp": {
         "status": "unknown",
@@ -34456,6 +36579,11 @@
         },
         "notes": "Coder serves MCP tools to other clients. Configurable MCP client files were not verified for the standalone CLI."
       },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
+      },
       "acp": {
         "status": "supported",
         "sources": [
@@ -34638,6 +36766,11 @@
           "confidence": "unknown"
         },
         "notes": "The MCP agent is a work in progress and is not wired into the checked CLI or web runner."
+      },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
       },
       "acp": {
         "status": "unknown",
@@ -34877,6 +37010,11 @@
         },
         "notes": "Workkit runs within Claude Code; the host's MCP configuration is not a Workkit-native translation target."
       },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
+      },
       "acp": {
         "status": "unknown",
         "sources": [],
@@ -35114,6 +37252,11 @@
           "confidence": "source",
           "notes": "Custom MCP is configured through a workflow node; there is no file target for translating a standalone server list."
         }
+      },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
       },
       "acp": {
         "status": "unknown",
@@ -35353,6 +37496,11 @@
           "confidence": "source",
           "notes": "The MCP Client Tool reads connection and credential settings from a workflow node; a standalone mcpServers file is not a workflow import."
         }
+      },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
       },
       "acp": {
         "status": "unknown",
@@ -35681,6 +37829,11 @@
         },
         "notes": "AIWG exposes an MCP server and can configure host providers for it. A native general-purpose MCP client config was not verified."
       },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
+      },
       "acp": {
         "status": "unknown",
         "sources": [],
@@ -35930,6 +38083,11 @@
           "notes": "Project edges are only read by callers that explicitly trust workspace settings, not the default CLI."
         },
         "notes": "No translation: the native format pairs an edges.sources array with explicit access grants, which a .mcp.json server list cannot express."
+      },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
       },
       "acp": {
         "status": "unknown",
@@ -36231,6 +38389,11 @@
           "sources": [],
           "confidence": "unknown"
         }
+      },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
       },
       "acp": {
         "status": "unknown",
@@ -36632,6 +38795,11 @@
           "notes": "Use a trusted project's .rivet-config.json."
         }
       },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
+      },
       "acp": {
         "status": "unknown",
         "sources": [],
@@ -36980,6 +39148,11 @@
         "confidence": "source",
         "notes": "Reasonix reads the project-root .mcp.json directly; no separate translation target is advertised."
       },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
+      },
       "acp": {
         "status": "supported",
         "launches": [
@@ -37114,7 +39287,7 @@
               {
                 "id": "macos-desktop-user-config",
                 "kind": "file",
-              "template": "${HOME}/.cow/config.json",
+                "template": "${HOME}/.cow/config.json",
                 "platforms": [
                   "darwin"
                 ]
@@ -37122,7 +39295,7 @@
               {
                 "id": "windows-desktop-user-config",
                 "kind": "file",
-              "template": "${USERPROFILE}/.cow/config.json",
+                "template": "${USERPROFILE}/.cow/config.json",
                 "platforms": [
                   "win32"
                 ]
@@ -37300,6 +39473,11 @@
         ],
         "confidence": "source",
         "notes": "The established target belongs to a configured CowAgent workspace, not the caller's project root. The desktop runtime skips MCP startup warmup; automatic translation is not advertised."
+      },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
       },
       "acp": {
         "status": "unknown",
@@ -37494,6 +39672,11 @@
         ],
         "confidence": "official",
         "notes": "Disabled by default; requires the agentic-context-mcp-enabled Enterprise Sourcegraph feature flag. Detection does not imply MCP or terminal access is enabled. No automated translation is advertised."
+      },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
       },
       "acp": {
         "status": "unknown",
@@ -37746,6 +39929,11 @@
         "confidence": "official",
         "notes": "MCP is supported in agent mode. The standalone IDE and extensions have different setup instructions; automated translation is not advertised."
       },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
+      },
       "acp": {
         "status": "unknown",
         "sources": [],
@@ -37988,6 +40176,11 @@
         ],
         "confidence": "source",
         "notes": "Orkas exposes MCP through its connector registry; its managed records are not advertised as an MCP translation target."
+      },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
       },
       "acp": {
         "status": "unknown",
@@ -38297,6 +40490,11 @@
         "confidence": "official",
         "notes": "Empryo reads both array and map forms. Automated translation is not advertised because equivalent behavior for server and tool names is unverified."
       },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
+      },
       "acp": {
         "status": "unknown",
         "sources": [
@@ -38458,6 +40656,11 @@
         ],
         "confidence": "official",
         "notes": "No file-based translation target: admin registration controls the destination, credential scope, and approval policy."
+      },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
       },
       "acp": {
         "status": "unknown",
@@ -38710,6 +40913,11 @@
           "confidence": "unknown"
         }
       },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
+      },
       "acp": {
         "status": "unknown",
         "sources": [
@@ -38945,6 +41153,11 @@
           "https://github.com/EverMind-AI/Raven/blob/v0.2.8/raven/config/schema.py#L1589-L1599"
         ],
         "confidence": "official"
+      },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
       },
       "acp": {
         "status": "supported",
@@ -39236,6 +41449,11 @@
         "confidence": "official",
         "notes": "Delegates to Pi's MCP client."
       },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
+      },
       "acp": {
         "status": "unknown",
         "sources": [],
@@ -39456,6 +41674,11 @@
         ],
         "confidence": "unknown",
         "notes": "5dive registers declared plugin MCP capabilities for underlying runtimes. Direct 5dive MCP client support and configuration were not verified."
+      },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
       },
       "acp": {
         "status": "supported",
@@ -39689,6 +41912,11 @@
         ],
         "confidence": "unknown",
         "notes": "Orbi launches Pi; Pi MCP configuration is not a separate verified Orbi translation target."
+      },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
       },
       "acp": {
         "status": "unknown",
@@ -39925,6 +42153,11 @@
         "status": "unknown",
         "notes": "MCP client support was not verified for the native runner. Capabilities of managed adapters are not Reef-native configuration."
       },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
+      },
       "acp": {
         "status": "unknown",
         "sources": [],
@@ -40086,6 +42319,11 @@
         "status": "unknown",
         "notes": "The agent-qa mcp command exposes QA tools to other clients. Native MCP client configuration was not verified."
       },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
+      },
       "acp": {
         "status": "unknown",
         "sources": [],
@@ -40149,6 +42387,11 @@
         ],
         "status": "supported",
         "notes": "OpenCompany loads HTTP MCP servers from instance defaults, a selected company bundle, or operator-managed settings. Bundle mcp.json is not a project-root .mcp.json. The native formats use separate secret references and tool grants; no automatic translation is offered."
+      },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
       },
       "name": "OpenCompany",
       "paths": [
@@ -40346,6 +42589,11 @@
         ],
         "status": "unsupported",
         "notes": "Tale offers an inbound MCP endpoint for external clients; it does not register outbound MCP servers for its project agents."
+      },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
       },
       "name": "Tale",
       "paths": [
@@ -40550,6 +42798,11 @@
         ],
         "status": "supported",
         "notes": "Nod mounts project MCP servers through its Claude and Copilot engines. Other GraphCode loops delegate MCP behavior to their underlying CLI."
+      },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
       },
       "name": "GraphCode",
       "paths": [
@@ -40792,6 +43045,11 @@
         ],
         "status": "supported",
         "notes": "Global mcp_servers supports stdio and HTTP. Automatic translation is withheld because differently named servers can normalize to the same tool prefix."
+      },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
       },
       "name": "OpenAmer",
       "paths": [
@@ -41084,6 +43342,11 @@
         ],
         "status": "supported",
         "notes": "MCP supports stdio and streamable HTTP. User servers are managed through the App Server; plugin manifests are not a standalone project .mcp.json target."
+      },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
       },
       "name": "Lime",
       "paths": [
@@ -41501,6 +43764,11 @@
         "status": "unknown",
         "notes": "BOSS exposes tools to connected agents through its local MCP server. No standalone native MCP client config was verified."
       },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
+      },
       "name": "BossConsole",
       "paths": [
         {
@@ -41901,6 +44169,11 @@
         "status": "supported",
         "notes": "Talon can connect to standalone MCP servers via installed plugins. No general .mcp.json translation target is verified."
       },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
+      },
       "name": "Talon",
       "paths": [
         {
@@ -42253,6 +44526,11 @@
         ],
         "status": "supported",
         "notes": "Agent definitions declare MCP servers; live agent records are persisted in SQLite. A project-wide .mcp.json import or lossless translation target is not verified."
+      },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
       },
       "name": "SandBase Harness",
       "paths": [
@@ -42675,6 +44953,11 @@
         "confidence": "source",
         "notes": "The workspace registry supports local command and remote URL servers. Standalone and app-owned servers use different sections and tool access can be managed separately; no automatic .mcp.json translation is offered."
       },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
+      },
       "support": {
         "config": {
           "global": {
@@ -43040,6 +45323,11 @@
         "sources": [],
         "confidence": "unknown"
       },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
+      },
       "support": {
         "config": {
           "global": {
@@ -43380,6 +45668,11 @@
         ],
         "confidence": "source",
         "notes": "Absence-based: no MCP client, MCP configuration file, or project-root .mcp.json support was found in the archived v0.3.1 source or documentation."
+      },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
       }
     },
     {
@@ -43714,6 +46007,11 @@
         ],
         "confidence": "unknown",
         "notes": "Upstream documents nh mcp-serve as an MCP server consumed by other agents. No evidence was verified for no_human acting as a configurable MCP client or reading project .mcp.json files."
+      },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
       }
     },
     {
@@ -43860,6 +46158,11 @@
           "sources": [],
           "confidence": "unknown"
         },
+        "sources": [],
+        "confidence": "unknown"
+      },
+      "models": {
+        "status": "unknown",
         "sources": [],
         "confidence": "unknown"
       },
@@ -44127,6 +46430,11 @@
         ],
         "confidence": "source",
         "notes": "The current backend type and schema accept only shell, and upstream error-compatibility comments say the MCP system has been removed. Legacy mcpTimeout/mcpRetries/mcpServerPath/mcpServerName keys are vestigial compatibility settings, not MCP server configuration."
+      },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
       }
     },
     {
@@ -44279,6 +46587,11 @@
         ],
         "confidence": "official",
         "notes": "AIlice supports stdio and SSE MCP servers through manual ailice_mcp_wrapper service entries under services in config.json. It does not read project-root .mcp.json, and automatic translation is not modeled because each wrapper needs a unique user-selected address/port."
+      },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
       },
       "support": {
         "config": {
@@ -44552,6 +46865,11 @@
         ],
         "confidence": "source",
         "notes": "Upstream also accepts a top-level servers array, but translation emits the representable mcpServers map. Stdio is the default transport and non-stdio entries are dropped upstream, so no remote transports are modeled."
+      },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
       },
       "support": {
         "config": {
@@ -44833,6 +47151,11 @@
         },
         "sources": [],
         "confidence": "unknown"
+      },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
       }
     },
     {
@@ -44985,6 +47308,11 @@
           "sources": [],
           "confidence": "unknown"
         },
+        "sources": [],
+        "confidence": "unknown"
+      },
+      "models": {
+        "status": "unknown",
         "sources": [],
         "confidence": "unknown"
       }
@@ -45282,6 +47610,11 @@
         ],
         "confidence": "source",
         "notes": "A URL entry is tried as streamable HTTP first and falls back to SSE. The TypeScript config interface declares headers, but mcpChannel.ts does not pass them to either remote transport, so headers are intentionally absent from serverFormat and header-bearing servers are skipped rather than silently dropping credentials. Void does not read the project-root .mcp.json or a project-local MCP config."
+      },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
       }
     },
     {
@@ -45865,6 +48198,11 @@
         ],
         "confidence": "official",
         "notes": "oi does not read the project-root .mcp.json; configure .oi/mcp.json or the user mcp.json instead. Remote servers use streamable HTTP(S), and legacy HTTP+SSE is explicitly rejected. Secret-looking plaintext env or header values are rejected, although non-secret literals such as hostnames and tenants are valid; credentials must be env or keychain object references, which generic .mcp.json translation cannot emit."
+      },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
       }
     },
     {
@@ -46013,6 +48351,11 @@
         },
         "sources": [],
         "confidence": "unknown"
+      },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
       }
     },
     {
@@ -46151,6 +48494,11 @@
         ],
         "confidence": "source",
         "notes": "MCP support belongs to the bundled PearAI Agent fork (pearai-roo-cline), distinct from standalone Roo Code/Cline. The loader checks .pearai-agent/mcp.json, not project-root .mcp.json; the schema and transports allow stdio and SSE only, with no streamable HTTP transport."
+      },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
       },
       "support": {
         "config": {
@@ -46593,6 +48941,11 @@
         ],
         "confidence": "source",
         "notes": "Relay itself is an argv/environment CLI and HTTP/JSON relay with stdin/stdout forwarding to the child command, not an MCP client; no .mcp.json reader or native MCP server configuration is present."
+      },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
       }
     },
     {
@@ -46716,6 +49069,11 @@
         ],
         "confidence": "source",
         "notes": "Unsupported based on a full-tree scan of the pinned consolidated classic source; recheck if upstream revives the tree."
+      },
+      "models": {
+        "status": "unknown",
+        "sources": [],
+        "confidence": "unknown"
       },
       "support": {
         "config": {

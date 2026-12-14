@@ -38,6 +38,8 @@ See [../../docs/maintainers.md](../../docs/maintainers.md) for the full command 
   - `ListHarnessACP()`
   - `GetHarnessMCP(input)`
   - `ListHarnessMCP()`
+  - `GetHarnessModels(input)`
+  - `ListHarnessModels()`
   - `TranslateMCPJSON(input, mcpJSON, options)`
   - `DetectInstalledACPLaunches()`
   - `CheckHarness()`

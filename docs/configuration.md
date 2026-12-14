@@ -62,6 +62,7 @@ A machine-checked JSON Schema (draft 2020-12) is published at `packages/data/har
 | `acp` | object | no | Local stdio ACP launch or adapter metadata; optional in stored definitions; current entries populate it explicitly. |
 | `support` | object | yes | Required additive support metadata contract. Every category and both scopes must be explicit. |
 | `mcp` | object | yes | MCP client metadata: MCP support, project-root `.mcp.json` support, MCP config locations per scope, and the native server shape. Never detection evidence. |
+| `models` | object | yes | First-party models hosted by the company behind the harness. Never detection evidence. |
 | `installations` | object[] | yes | Descriptive install metadata only; not detection evidence. |
 
 ### ACP metadata (`acp`)
@@ -157,6 +158,31 @@ Omitting `env` or `headers` means servers that set them are skipped rather than 
   "sse": { "url": "url", "headers": "headers" }
 }
 ```
+
+### First-party models (`models`)
+
+First-party models are the models the company behind the harness hosts and serves to its users, including third-party models it proxies through its own account or subscription. Providers the user brings their own key for are not first-party.
+
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| `status` | `supported` \| `unsupported` \| `unknown` | yes | Whether the company hosts models for the harness. `unknown` is not `unsupported`. |
+| `firstParty` | string[] | when `supported` | Model ids as the harness or its models.dev provider names them. Omitted otherwise. |
+| `modelsDev` | string[] | no | [models.dev](https://models.dev) provider ids. When set, `mise run models:sync` regenerates `firstParty` from them; do not hand-edit that list. Omit it for harnesses whose provider is not on models.dev. |
+| `sources` | string[] | yes | Evidence URLs; at least one unless `status` is `unknown`. |
+| `confidence` | enum | yes | Same enum as `support`; not `unknown` unless `status` is `unknown`. |
+| `notes` | string | no | Caveats, such as plan-gated models. |
+
+```json
+"models": {
+  "status": "supported",
+  "modelsDev": ["opencode", "opencode-go"],
+  "firstParty": ["big-pickle", "..."],
+  "sources": ["https://opencode.ai/v2/docs/console/models/", "https://models.dev"],
+  "confidence": "official"
+}
+```
+
+Devin for Terminal and Windsurf (now Devin Desktop) are not on models.dev; `mise run models:sync` generates their `firstParty` from the catalog embedded in [Devin's models docs page](https://docs.devin.ai/desktop/models). Every other entry without `modelsDev` keeps a hand-maintained `firstParty`.
 
 ### Support metadata fields (`support`)
 

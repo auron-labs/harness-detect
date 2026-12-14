@@ -4310,6 +4310,26 @@
       "operation": "listHarnessMcp"
     },
     {
+      "id": "models-record-alias",
+      "operation": "getHarnessModels",
+      "input": " Claude ",
+      "expect": {
+        "key": "claude-code"
+      }
+    },
+    {
+      "id": "models-record-unknown",
+      "operation": "getHarnessModels",
+      "input": "not-a-harness",
+      "expect": {
+        "error": "Unknown harness: not-a-harness"
+      }
+    },
+    {
+      "id": "models-list",
+      "operation": "listHarnessModels"
+    },
+    {
       "id": "translate-agent-zero-project",
       "operation": "translateMcpJson",
       "input": "agent-zero",

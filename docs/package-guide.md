@@ -90,14 +90,28 @@ Every package must expose the same ten public operations already locked by `test
 - Rust: `list_harness_mcp`
 - Python: `list_harness_mcp`
 
-14. translate a project `.mcp.json` document into a harness's native MCP config
+14. get first-party model metadata for one harness by key or alias
+
+- TypeScript: `getHarnessModels`
+- Go: `GetHarnessModels`
+- Rust: `get_harness_models`
+- Python: `get_harness_models`
+
+15. list first-party model metadata for every harness
+
+- TypeScript: `listHarnessModels`
+- Go: `ListHarnessModels`
+- Rust: `list_harness_models`
+- Python: `list_harness_models`
+
+16. translate a project `.mcp.json` document into a harness's native MCP config
 
 - TypeScript: `translateMcpJson`
 - Go: `TranslateMCPJSON`
 - Rust: `translate_mcp_json`
 - Python: `translate_mcp_json`
 
-15. resolve a registry path template (support, MCP, or detection path) for one harness by key or alias, using the same variables and harness roots as detection; unresolved placeholders yield null (`""` in Go)
+17. resolve a registry path template (support, MCP, or detection path) for one harness by key or alias, using the same variables and harness roots as detection; unresolved placeholders yield null (`""` in Go)
 
 - TypeScript: `resolveHarnessTemplate`
 - Go: `ResolveHarnessTemplate`
@@ -129,6 +143,7 @@ The package must preserve the shared registry schema and the JSON/result fields 
    - `support`
    - `acp`
    - `mcp`
+   - `models`
 3. Raw-registry, harness-list, and detection-result `harness` surfaces must expose `support` anywhere they expose a full harness definition.
 4. `getHarnessSupport`/`GetHarnessSupport` and `listHarnessSupport`/`ListHarnessSupport` must expose the support subset only.
 5. `getHarnessMatrix`/`GetHarnessMatrix` must remain a compatibility alias for the raw-registry accessor, not a divergent data shape.

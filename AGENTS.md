@@ -70,6 +70,10 @@ Translation is generic: it interprets `serverFormat`, so new harnesses need no c
 
 Each harness also records the upstream `version` its data was verified against, and `support.agentsSkills` reports discovery of the shared `.agents/skills` directory.
 
+## Finding first-party models
+
+`models` in each harness lists models hosted by the company behind the harness (`status`, `firstParty` ids, and the `modelsDev` provider ids the list is generated from). Read it with `getHarnessModels` / `listHarnessModels` (Go `GetHarnessModels` / `ListHarnessModels`, Rust/Python `get_harness_models` / `list_harness_models`). Regenerate the models.dev- and Devin-backed lists with `mise run models:sync`. See [the models workflow](docs/harness-guide.md#finding-and-updating-first-party-model-records).
+
 ## Resolving support and MCP paths
 
 Detection resolves only `paths[]`. Support and MCP path templates such as `${CLAUDE_ROOT}/skills` come back unresolved; resolve them with `resolveHarnessTemplate(input, template, options?)` (Go `ResolveHarnessTemplate`, Rust/Python `resolve_harness_template`). It applies the same base variables and harness `roots` as detection, returns null (`""` in Go) for an unresolvable placeholder, and does not touch the disk. Filter by the path's `platforms` first. Consumers must not reimplement root resolution.

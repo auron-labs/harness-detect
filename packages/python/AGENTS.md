@@ -52,6 +52,8 @@ There is no root `pyproject.toml`; always `cd` into `packages/python` first.
   - `list_harness_acp()`
   - `get_harness_mcp(input)`
   - `list_harness_mcp()`
+  - `get_harness_models(input)`
+  - `list_harness_models()`
   - `translate_mcp_json(input, mcp_json, scope="local")`
   - `detect_installed_acp_launches(options=None)`
   - `check_harness(input, options=None)`

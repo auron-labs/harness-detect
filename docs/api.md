@@ -124,6 +124,23 @@ console.log(
 // "${CODEX_ROOT}/config.toml" "toml" ["mcp_servers"]
 ```
 
+### `getHarnessModels(input)` and `listHarnessModels()`
+
+```ts
+function getHarnessModels(input: string): HarnessModelsRecord;
+function listHarnessModels(): HarnessModelsRecord[];
+```
+
+Return `{key, name, models}` records with the same key/alias normalization, unknown-harness error, and independent copies as the other metadata getters. `models.status` says whether the company behind the harness hosts models for it; when `supported`, `models.firstParty` lists their ids and `models.modelsDev` names the [models.dev](https://models.dev) providers the list was generated from. Join on those provider ids to read pricing, limits, or capabilities from models.dev. The list reflects the registry at release time. See [first-party model fields](./configuration.md#first-party-models-models).
+
+```ts
+import { getHarnessModels } from "@auron-labs/harness-detect";
+
+const { models } = getHarnessModels("claude-code");
+console.log(models.status, models.modelsDev, models.firstParty?.length);
+// "supported" ["anthropic"] 16
+```
+
 ### `translateMcpJson(input, mcpJson, options?)`
 
 ```ts

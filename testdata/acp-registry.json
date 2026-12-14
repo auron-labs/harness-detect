@@ -105,6 +105,7 @@
           }
         ]
       },
+      "models": { "status": "unknown", "sources": [], "confidence": "unknown" },
       "mcp": {
         "status": "unknown",
         "mcpJson": "unknown",
@@ -222,6 +223,7 @@
           }
         ]
       },
+      "models": { "status": "unknown", "sources": [], "confidence": "unknown" },
       "mcp": {
         "status": "unknown",
         "mcpJson": "unknown",
@@ -334,6 +336,7 @@
         "confidence": "official",
         "adapter": "bridge"
       },
+      "models": { "status": "unknown", "sources": [], "confidence": "unknown" },
       "mcp": {
         "status": "unknown",
         "mcpJson": "unknown",
@@ -445,6 +448,7 @@
         "sources": ["https://example.com/acp"],
         "confidence": "source"
       },
+      "models": { "status": "unknown", "sources": [], "confidence": "unknown" },
       "mcp": {
         "status": "unknown",
         "mcpJson": "unknown",
@@ -556,6 +560,7 @@
         "sources": [],
         "confidence": "unknown"
       },
+      "models": { "status": "unknown", "sources": [], "confidence": "unknown" },
       "mcp": {
         "status": "unknown",
         "mcpJson": "unknown",
@@ -662,6 +667,7 @@
           }
         }
       },
+      "models": { "status": "unknown", "sources": [], "confidence": "unknown" },
       "mcp": {
         "status": "unknown",
         "mcpJson": "unknown",

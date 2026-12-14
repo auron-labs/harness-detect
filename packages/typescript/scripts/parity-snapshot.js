@@ -10,10 +10,12 @@ import {
   getHarnessAcp,
   getHarnessMatrix,
   getHarnessMcp,
+  getHarnessModels,
   getHarnessSupport,
   getRawHarnessData,
   listHarnessAcp,
   listHarnessMcp,
+  listHarnessModels,
   listHarnessSupport,
   listHarnesses,
   resolveHarnessTemplate,
@@ -512,6 +514,22 @@ const runCase = (rawCase, roots) => {
         id: testCase.id,
         operation: testCase.operation,
         result: listHarnessMcp(),
+      };
+    }
+
+    if (testCase.operation === "getHarnessModels") {
+      return {
+        id: testCase.id,
+        operation: testCase.operation,
+        result: errorResult(() => getHarnessModels(testCase.input)),
+      };
+    }
+
+    if (testCase.operation === "listHarnessModels") {
+      return {
+        id: testCase.id,
+        operation: testCase.operation,
+        result: listHarnessModels(),
       };
     }
 

@@ -62,6 +62,7 @@ export const scaffoldHarness = (registry, key, name, aliases = []) => {
       sources: [],
       status: "unknown",
     },
+    models: { confidence: "unknown", sources: [], status: "unknown" },
     name,
     paths: [],
     sources: [],

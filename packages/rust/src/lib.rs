@@ -278,6 +278,30 @@ pub struct HarnessMcpRecord {
     pub mcp: HarnessMcp,
 }
 
+/// Models hosted by the company behind a harness.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct HarnessModels {
+    pub status: String,
+    /// models.dev provider ids that `first_party` is generated from.
+    #[serde(rename = "modelsDev", default, skip_serializing_if = "Vec::is_empty")]
+    pub models_dev: Vec<String>,
+    /// Present only when `status` is `supported`.
+    #[serde(rename = "firstParty", default, skip_serializing_if = "Vec::is_empty")]
+    pub first_party: Vec<String>,
+    pub sources: Vec<String>,
+    pub confidence: String,
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub notes: String,
+}
+
+/// One harness first-party model entry.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct HarnessModelsRecord {
+    pub key: String,
+    pub name: String,
+    pub models: HarnessModels,
+}
+
 /// Options for [`translate_mcp_json`].
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct McpTranslateOptions {
@@ -372,6 +396,7 @@ pub struct HarnessDefinition {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub acp: Option<HarnessAcp>,
     pub mcp: HarnessMcp,
+    pub models: HarnessModels,
     pub env: Vec<HarnessEnvVar>,
     pub sources: Vec<String>,
 }
@@ -500,6 +525,30 @@ pub fn list_harness_mcp() -> Vec<HarnessMcpRecord> {
             key: harness.key.clone(),
             name: harness.name.clone(),
             mcp: harness.mcp.clone(),
+        })
+        .collect()
+}
+
+/// Returns first-party model metadata for one harness by key or alias.
+pub fn get_harness_models(input: &str) -> Result<HarnessModelsRecord, HarnessError> {
+    let harness = find_harness_definition(input)
+        .ok_or_else(|| HarnessError(format!("Unknown harness: {}", input)))?;
+    Ok(HarnessModelsRecord {
+        key: harness.key.clone(),
+        name: harness.name.clone(),
+        models: harness.models.clone(),
+    })
+}
+
+/// Returns first-party model metadata for all harnesses.
+pub fn list_harness_models() -> Vec<HarnessModelsRecord> {
+    matrix()
+        .harnesses
+        .iter()
+        .map(|harness| HarnessModelsRecord {
+            key: harness.key.clone(),
+            name: harness.name.clone(),
+            models: harness.models.clone(),
         })
         .collect()
 }

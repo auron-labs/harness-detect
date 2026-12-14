@@ -224,6 +224,7 @@ type HarnessDefinition struct {
 	Support       HarnessSupport        `json:"support"`
 	ACP           *HarnessACP           `json:"acp,omitempty"`
 	MCP           HarnessMCP            `json:"mcp"`
+	Models        HarnessModels         `json:"models"`
 	Env           []HarnessEnvVar       `json:"env"`
 	Sources       []string              `json:"sources"`
 	Installations []HarnessInstallation `json:"installations"`
@@ -466,6 +467,7 @@ func cloneHarnessDefinition(h HarnessDefinition) HarnessDefinition {
 		Support:       cloneSupport(h.Support),
 		ACP:           cloneACP(h.ACP),
 		MCP:           cloneMCP(h.MCP),
+		Models:        cloneModels(h.Models),
 		Env:           slices.Clone(h.Env),
 		Sources:       slices.Clone(h.Sources),
 		Installations: cloneInstallations(h.Installations),
