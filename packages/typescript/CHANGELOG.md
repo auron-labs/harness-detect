@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.8.0](https://github.com/auron-labs/harness-detect/compare/typescript-v0.7.0...typescript-v0.8.0) (2026-12-14)
+
+
+### Features
+
+* add model providers ([9b0d238](https://github.com/auron-labs/harness-detect/commit/9b0d2384e2221f6ac25159e45d4026435e1c40cc))
+* add model providers ([844dbcb](https://github.com/auron-labs/harness-detect/commit/844dbcba8d48c581041bdd19ffcd03d5b1f7fcc6))
+
 ## [0.7.0](https://github.com/auron-labs/harness-detect/compare/typescript-v0.6.0...typescript-v0.7.0) (2026-12-01)
 
 
